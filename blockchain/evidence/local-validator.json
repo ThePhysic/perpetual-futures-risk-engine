@@ -9,7 +9,7 @@
   ],
   "index_before_interruption": {
     "market": {
-      "authority": "4BGV2Wq2ZZxoRKhVu22ecTpaVq5R5vHCDBoB4eTnN3yr",
+      "authority": "2RYkW49VpzWgRGNNNHQhck4z75YEvY4gVmNdNaMAon5R",
       "fee_bps": 10,
       "fees": 200000,
       "fresh": true,
@@ -20,28 +20,14 @@
       "maintenance_bps": 1000,
       "mark": 10000000,
       "max_age": 128,
-      "mint": "HAdy2RtFDcgU9oLyR8LxCFipkC1xp2DE3KFnxRXMCKoR",
+      "mint": "8AD5DkbbB83VxKYYHjG8yZHRvQdKQrTXxG7Cxf4tkci7",
       "observed_slot": 3,
       "revision": 2,
-      "vault": "GUupLgT1LTHhji6GWXye2K7fsuXXwPs3RwJskZoC12sV"
+      "vault": "7JmwuKevHgpGuKoetnhcfuUdM8PoE3spNw46zJr2ZjGD"
     },
     "slot": 20,
     "traders": {
-      "A8pufqiUchUz2fx2MEkjC5fDcp8Nwk7RAzMXYgzBTs7e": {
-        "basis": 100000000,
-        "cash": 49900000,
-        "equity": 49900000,
-        "funding_index": 0,
-        "initial": 20000000,
-        "liquidation_eligible": false,
-        "maintenance": 10000000,
-        "owner": "D7pKzqg4fGPJDu3skTf3Uo4Vf9VdQvA57D8Y3BdPEgDs",
-        "pending_funding": 0,
-        "qty": -10,
-        "revision": 3,
-        "unrealized": 0
-      },
-      "BSkE1ELZHcEFCADTw1s7oWNVHF119gTTqpev1P371kgd": {
+      "3mEC8tiYDABXMcYC2LWBKdW7MWHCppFuUTFSL5iSWtsF": {
         "basis": 100000000,
         "cash": 24900000,
         "equity": 24900000,
@@ -49,9 +35,23 @@
         "initial": 20000000,
         "liquidation_eligible": false,
         "maintenance": 10000000,
-        "owner": "J6aA7cZfEhePxBoxbF1cTv2zocd4fxpLvUo6UWDACssV",
+        "owner": "FGz8fJu2F9BmmHJX1N7zVDAmYtsd85EjX1zcKzLRGSX4",
         "pending_funding": 0,
         "qty": 10,
+        "revision": 3,
+        "unrealized": 0
+      },
+      "DSizSPE8ugAU1iio6rzFRSV2Uev4tJLq5gFKAoEqJMCg": {
+        "basis": 100000000,
+        "cash": 49900000,
+        "equity": 49900000,
+        "funding_index": 0,
+        "initial": 20000000,
+        "liquidation_eligible": false,
+        "maintenance": 10000000,
+        "owner": "7UEPpxk4xMvJ3qTURuQ1vZy2X6cbD4Cze3o3iNuRD1z2",
+        "pending_funding": 0,
+        "qty": -10,
         "revision": 3,
         "unrealized": 0
       }
@@ -60,20 +60,20 @@
   "recovery": {
     "binding": {
       "accounts": [
-        "6U5NBhpeBg4E4XTP2oPhNMnczy2YazZAyehAe5N6UgFL",
-        "BSkE1ELZHcEFCADTw1s7oWNVHF119gTTqpev1P371kgd",
-        "A8pufqiUchUz2fx2MEkjC5fDcp8Nwk7RAzMXYgzBTs7e"
+        "HjkYWCBnHZujpTyVfrvnt6qUDfHYCQTo2M3nzoZRCV58",
+        "3mEC8tiYDABXMcYC2LWBKdW7MWHCppFuUTFSL5iSWtsF",
+        "DSizSPE8ugAU1iio6rzFRSV2Uev4tJLq5gFKAoEqJMCg"
       ],
-      "genesis": "oTo7FgPc6swAEmF6LcMeAt2cViLL6PZrAnydVr2fR8i",
-      "program": "7Ltovzp4apg9awPfRUXGXQauwbeWqjRupFACxouWY3iq",
+      "genesis": "79NqmjaivRMe6FEHjHpGP5yDaKHm1z2Sg58gqkhv5UeH",
+      "program": "8NPLYFppsFqC9e6X3hB4Kqo7jCBjmXAveRdnmgjKmoxM",
       "schema": 1
     },
     "reconciliation": {
       "changes": [
         {
-          "account": "6U5NBhpeBg4E4XTP2oPhNMnczy2YazZAyehAe5N6UgFL",
+          "account": "HjkYWCBnHZujpTyVfrvnt6qUDfHYCQTo2M3nzoZRCV58",
           "authoritative": {
-            "authority": "4BGV2Wq2ZZxoRKhVu22ecTpaVq5R5vHCDBoB4eTnN3yr",
+            "authority": "2RYkW49VpzWgRGNNNHQhck4z75YEvY4gVmNdNaMAon5R",
             "fee_bps": 10,
             "fees": 200000,
             "fresh": true,
@@ -84,13 +84,13 @@
             "maintenance_bps": 1000,
             "mark": 8000000,
             "max_age": 128,
-            "mint": "HAdy2RtFDcgU9oLyR8LxCFipkC1xp2DE3KFnxRXMCKoR",
+            "mint": "8AD5DkbbB83VxKYYHjG8yZHRvQdKQrTXxG7Cxf4tkci7",
             "observed_slot": 54,
             "revision": 4,
-            "vault": "GUupLgT1LTHhji6GWXye2K7fsuXXwPs3RwJskZoC12sV"
+            "vault": "7JmwuKevHgpGuKoetnhcfuUdM8PoE3spNw46zJr2ZjGD"
           },
           "indexed": {
-            "authority": "4BGV2Wq2ZZxoRKhVu22ecTpaVq5R5vHCDBoB4eTnN3yr",
+            "authority": "2RYkW49VpzWgRGNNNHQhck4z75YEvY4gVmNdNaMAon5R",
             "fee_bps": 10,
             "fees": 200000,
             "fresh": true,
@@ -101,14 +101,14 @@
             "maintenance_bps": 1000,
             "mark": 10000000,
             "max_age": 128,
-            "mint": "HAdy2RtFDcgU9oLyR8LxCFipkC1xp2DE3KFnxRXMCKoR",
+            "mint": "8AD5DkbbB83VxKYYHjG8yZHRvQdKQrTXxG7Cxf4tkci7",
             "observed_slot": 3,
             "revision": 2,
-            "vault": "GUupLgT1LTHhji6GWXye2K7fsuXXwPs3RwJskZoC12sV"
+            "vault": "7JmwuKevHgpGuKoetnhcfuUdM8PoE3spNw46zJr2ZjGD"
           }
         },
         {
-          "account": "BSkE1ELZHcEFCADTw1s7oWNVHF119gTTqpev1P371kgd",
+          "account": "3mEC8tiYDABXMcYC2LWBKdW7MWHCppFuUTFSL5iSWtsF",
           "authoritative": {
             "basis": 100000000,
             "cash": 23900000,
@@ -117,7 +117,7 @@
             "initial": 16000000,
             "liquidation_eligible": true,
             "maintenance": 8000000,
-            "owner": "J6aA7cZfEhePxBoxbF1cTv2zocd4fxpLvUo6UWDACssV",
+            "owner": "FGz8fJu2F9BmmHJX1N7zVDAmYtsd85EjX1zcKzLRGSX4",
             "pending_funding": 0,
             "qty": 10,
             "revision": 4,
@@ -131,7 +131,7 @@
             "initial": 20000000,
             "liquidation_eligible": false,
             "maintenance": 10000000,
-            "owner": "J6aA7cZfEhePxBoxbF1cTv2zocd4fxpLvUo6UWDACssV",
+            "owner": "FGz8fJu2F9BmmHJX1N7zVDAmYtsd85EjX1zcKzLRGSX4",
             "pending_funding": 0,
             "qty": 10,
             "revision": 3,
@@ -139,7 +139,7 @@
           }
         },
         {
-          "account": "A8pufqiUchUz2fx2MEkjC5fDcp8Nwk7RAzMXYgzBTs7e",
+          "account": "DSizSPE8ugAU1iio6rzFRSV2Uev4tJLq5gFKAoEqJMCg",
           "authoritative": {
             "basis": 100000000,
             "cash": 49900000,
@@ -148,7 +148,7 @@
             "initial": 16000000,
             "liquidation_eligible": false,
             "maintenance": 8000000,
-            "owner": "D7pKzqg4fGPJDu3skTf3Uo4Vf9VdQvA57D8Y3BdPEgDs",
+            "owner": "7UEPpxk4xMvJ3qTURuQ1vZy2X6cbD4Cze3o3iNuRD1z2",
             "pending_funding": 1000000,
             "qty": -10,
             "revision": 3,
@@ -162,7 +162,7 @@
             "initial": 20000000,
             "liquidation_eligible": false,
             "maintenance": 10000000,
-            "owner": "D7pKzqg4fGPJDu3skTf3Uo4Vf9VdQvA57D8Y3BdPEgDs",
+            "owner": "7UEPpxk4xMvJ3qTURuQ1vZy2X6cbD4Cze3o3iNuRD1z2",
             "pending_funding": 0,
             "qty": -10,
             "revision": 3,
@@ -176,7 +176,7 @@
     },
     "state": {
       "market": {
-        "authority": "4BGV2Wq2ZZxoRKhVu22ecTpaVq5R5vHCDBoB4eTnN3yr",
+        "authority": "2RYkW49VpzWgRGNNNHQhck4z75YEvY4gVmNdNaMAon5R",
         "fee_bps": 10,
         "fees": 200000,
         "fresh": true,
@@ -187,28 +187,14 @@
         "maintenance_bps": 1000,
         "mark": 8000000,
         "max_age": 128,
-        "mint": "HAdy2RtFDcgU9oLyR8LxCFipkC1xp2DE3KFnxRXMCKoR",
+        "mint": "8AD5DkbbB83VxKYYHjG8yZHRvQdKQrTXxG7Cxf4tkci7",
         "observed_slot": 54,
         "revision": 4,
-        "vault": "GUupLgT1LTHhji6GWXye2K7fsuXXwPs3RwJskZoC12sV"
+        "vault": "7JmwuKevHgpGuKoetnhcfuUdM8PoE3spNw46zJr2ZjGD"
       },
       "slot": 55,
       "traders": {
-        "A8pufqiUchUz2fx2MEkjC5fDcp8Nwk7RAzMXYgzBTs7e": {
-          "basis": 100000000,
-          "cash": 49900000,
-          "equity": 70900000,
-          "funding_index": 0,
-          "initial": 16000000,
-          "liquidation_eligible": false,
-          "maintenance": 8000000,
-          "owner": "D7pKzqg4fGPJDu3skTf3Uo4Vf9VdQvA57D8Y3BdPEgDs",
-          "pending_funding": 1000000,
-          "qty": -10,
-          "revision": 3,
-          "unrealized": 20000000
-        },
-        "BSkE1ELZHcEFCADTw1s7oWNVHF119gTTqpev1P371kgd": {
+        "3mEC8tiYDABXMcYC2LWBKdW7MWHCppFuUTFSL5iSWtsF": {
           "basis": 100000000,
           "cash": 23900000,
           "equity": 3900000,
@@ -216,18 +202,32 @@
           "initial": 16000000,
           "liquidation_eligible": true,
           "maintenance": 8000000,
-          "owner": "J6aA7cZfEhePxBoxbF1cTv2zocd4fxpLvUo6UWDACssV",
+          "owner": "FGz8fJu2F9BmmHJX1N7zVDAmYtsd85EjX1zcKzLRGSX4",
           "pending_funding": 0,
           "qty": 10,
           "revision": 4,
           "unrealized": -20000000
+        },
+        "DSizSPE8ugAU1iio6rzFRSV2Uev4tJLq5gFKAoEqJMCg": {
+          "basis": 100000000,
+          "cash": 49900000,
+          "equity": 70900000,
+          "funding_index": 0,
+          "initial": 16000000,
+          "liquidation_eligible": false,
+          "maintenance": 8000000,
+          "owner": "7UEPpxk4xMvJ3qTURuQ1vZy2X6cbD4Cze3o3iNuRD1z2",
+          "pending_funding": 1000000,
+          "qty": -10,
+          "revision": 3,
+          "unrealized": 20000000
         }
       }
     }
   },
   "final_state": {
     "market": {
-      "authority": "4BGV2Wq2ZZxoRKhVu22ecTpaVq5R5vHCDBoB4eTnN3yr",
+      "authority": "2RYkW49VpzWgRGNNNHQhck4z75YEvY4gVmNdNaMAon5R",
       "fee_bps": 0,
       "fees": 358000,
       "fresh": true,
@@ -238,28 +238,14 @@
       "maintenance_bps": 1000,
       "mark": 100,
       "max_age": 128,
-      "mint": "HAdy2RtFDcgU9oLyR8LxCFipkC1xp2DE3KFnxRXMCKoR",
+      "mint": "8AD5DkbbB83VxKYYHjG8yZHRvQdKQrTXxG7Cxf4tkci7",
       "observed_slot": 220,
       "revision": 13,
-      "vault": "GUupLgT1LTHhji6GWXye2K7fsuXXwPs3RwJskZoC12sV"
+      "vault": "7JmwuKevHgpGuKoetnhcfuUdM8PoE3spNw46zJr2ZjGD"
     },
     "slot": 221,
     "traders": {
-      "A8pufqiUchUz2fx2MEkjC5fDcp8Nwk7RAzMXYgzBTs7e": {
-        "basis": 0,
-        "cash": 71821006,
-        "equity": 71821006,
-        "funding_index": 100000,
-        "initial": 0,
-        "liquidation_eligible": false,
-        "maintenance": 0,
-        "owner": "D7pKzqg4fGPJDu3skTf3Uo4Vf9VdQvA57D8Y3BdPEgDs",
-        "pending_funding": 0,
-        "qty": 0,
-        "revision": 9,
-        "unrealized": 0
-      },
-      "BSkE1ELZHcEFCADTw1s7oWNVHF119gTTqpev1P371kgd": {
+      "3mEC8tiYDABXMcYC2LWBKdW7MWHCppFuUTFSL5iSWtsF": {
         "basis": 0,
         "cash": 1820994,
         "equity": 1820994,
@@ -267,10 +253,24 @@
         "initial": 0,
         "liquidation_eligible": false,
         "maintenance": 0,
-        "owner": "J6aA7cZfEhePxBoxbF1cTv2zocd4fxpLvUo6UWDACssV",
+        "owner": "FGz8fJu2F9BmmHJX1N7zVDAmYtsd85EjX1zcKzLRGSX4",
         "pending_funding": 0,
         "qty": 0,
         "revision": 11,
+        "unrealized": 0
+      },
+      "DSizSPE8ugAU1iio6rzFRSV2Uev4tJLq5gFKAoEqJMCg": {
+        "basis": 0,
+        "cash": 71821006,
+        "equity": 71821006,
+        "funding_index": 100000,
+        "initial": 0,
+        "liquidation_eligible": false,
+        "maintenance": 0,
+        "owner": "7UEPpxk4xMvJ3qTURuQ1vZy2X6cbD4Cze3o3iNuRD1z2",
+        "pending_funding": 0,
+        "qty": 0,
+        "revision": 9,
         "unrealized": 0
       }
     }
@@ -278,13 +278,13 @@
   "vault_amount_atoms": 74000000,
   "withdrawn_atoms": 1000000,
   "validator": "solana-test-validator 2.3.13 (src:5466f459; feat:2142755730, client:Agave)",
-  "genesis": "oTo7FgPc6swAEmF6LcMeAt2cViLL6PZrAnydVr2fR8i",
-  "program_id": "7Ltovzp4apg9awPfRUXGXQauwbeWqjRupFACxouWY3iq",
-  "sbf_sha256": "31967ce4bf6d5993197d9b0895fa2877ed5113bda9b2f0749815b881eb196c41",
+  "genesis": "79NqmjaivRMe6FEHjHpGP5yDaKHm1z2Sg58gqkhv5UeH",
+  "program_id": "8NPLYFppsFqC9e6X3hB4Kqo7jCBjmXAveRdnmgjKmoxM",
+  "sbf_sha256": "0c665013cd6c985362c2bec63ee5713b09cc18f5c78b679741fb369fbb186bf1",
   "transactions": [
     {
       "operation": "create six-decimal test mint",
-      "signature": "2kY6MHBW3p6QuXM2qQPP2UF9KBqMjnyf1ojogEJmhUMg4FKsjjKxkGop6A4q1i4jsy8r3D76ZEhVYLJdSeMWwuQ8",
+      "signature": "3tasfTUrotCgALTEeBKNr2RM52z7eQc4WUVo3hyLWrbzGyZWEU5cJaBzDKKAfuMPBT6Yiiw3G8hRuAg6WGUzLYPE",
       "slot": 1,
       "error": null,
       "transaction_fee_lamports": 0,
@@ -294,7 +294,7 @@
     },
     {
       "operation": "create PDA-owned test vault",
-      "signature": "ZE5uJyW37QUEqdfUVb6i9KjtU2K195kcs5Q4e9yeiPArDgwVueWmjTNmqJCTTKZVJ5ki63So8F1KiYpxn6ygWeW",
+      "signature": "zxGXMpcsSGRWQ7kt6iMSDhguvQMxyH1oJTVskJpEJPNebginG7FHS2kto679MaxCqCG5ZJLHAHAtXhi2VwLy8g4",
       "slot": 2,
       "error": null,
       "transaction_fee_lamports": 10000,
@@ -304,17 +304,17 @@
     },
     {
       "operation": "initialize market",
-      "signature": "2bVLG7YhgqVUvFJ4YEYrHdvUvtSfCKC77Y7S1nXbVThCUW8KAe4r2zE9fGAcXH2xgqVoKBCWAQNSyHZQq1Uno21C",
+      "signature": "4Te9XoeXxZfwhNDzHz5ffKcrpnRVJTakfZdQ6vvdreU3cSizMSzzXcDQMFcTUXMbyKQJShsf26uvW4Qz96Qqgf9f",
       "slot": 3,
       "error": null,
       "transaction_fee_lamports": 10000,
-      "compute_units": 4554,
+      "compute_units": 10456,
       "message_accounts": 7,
       "resolved_after_timeout": false
     },
     {
       "operation": "create wallet 0",
-      "signature": "255FwtiPrsAxSGpw3THLwz3o2i9SGcHHeiZ6weei2LwecE8wtMdLzZDtE3vH59fyN5JScfym3AxvsYby8Fcaemcq",
+      "signature": "3FNTtifEEK7mkpWtCTAPoAW8BoCw93NPuSmypntnRXh1mdgxJndJAxSQdpqs1kirxF2aFktgHTPJDXLmxnqepvYi",
       "slot": 4,
       "error": null,
       "transaction_fee_lamports": 10000,
@@ -324,7 +324,7 @@
     },
     {
       "operation": "mint test collateral 0",
-      "signature": "5YbCCK25dpLWgdu7NkJGNudSqbT2ds3smBadWYt8AoFtohHy67r3vFj5VB26RAuoyVW7ESEZcC4yiAKLdNw8K6zo",
+      "signature": "2D6t94SEu7mP7jR9qiecoMa4sf9F6WhrZ3uGTYpy1T1ktR5hZmp2kfWhjWKdb8UYqk4DnVFBeuSHJhSpavLb8zvn",
       "slot": 5,
       "error": null,
       "transaction_fee_lamports": 5000,
@@ -334,27 +334,27 @@
     },
     {
       "operation": "initialize trader 0",
-      "signature": "3UJyiQwrRzfUX8XDpmvCue8D2d8iDY8BU16o4raGMHxfhpr8LYMXGWJ35xzR1V61LPtTKgdX5gq5Lq1zcMm99pjc",
+      "signature": "4QveKE49WTVvNJWQi22mxBueu8uAN7maTpzUx1ix3XgD8VrEpDcR3P7cscyeFTi28ZpKferQnHXY8nQRvtrunhQC",
       "slot": 6,
       "error": null,
       "transaction_fee_lamports": 15000,
-      "compute_units": 2095,
+      "compute_units": 1197,
       "message_accounts": 7,
       "resolved_after_timeout": false
     },
     {
       "operation": "deposit 0",
-      "signature": "udbAWpbQsxnMSTogekqndaE4DDgx38citq3Wins86WNBYUn6x2M89FFCfzhPEfmUbCc13bC3hmTFSmPq5qMPqW6",
+      "signature": "5fsLfDKNB7zfZJ774q4ah1t7rJX6Gpkm6CN4uqWFsPutwFSJGHn3isbVoBfmiVY6BMKnabcdRkXchh3Bmy8Q2GTF",
       "slot": 7,
       "error": null,
       "transaction_fee_lamports": 10000,
-      "compute_units": 14830,
+      "compute_units": 18313,
       "message_accounts": 11,
       "resolved_after_timeout": false
     },
     {
       "operation": "create wallet 1",
-      "signature": "2j4sKC52u3FKrTxXfbiY41VuEP9mwyh1kv91LQbHXKWBYNbs8YhYLMkV91WADsavFs6hYtqTR7pv4y96a79GMrAG",
+      "signature": "5hRk9VShzSYi8cPRHxK3okcioVQ9gDScJfAyKEGkXhjQUayFr12ADAxKsVQmNadvN8stykTRjE93m6oQC7s14Q1R",
       "slot": 8,
       "error": null,
       "transaction_fee_lamports": 10000,
@@ -364,7 +364,7 @@
     },
     {
       "operation": "mint test collateral 1",
-      "signature": "2zddfNZzd8T2wtWLXCKd3aG1jENFcr7FsTWPFqynkwTK5mB6n2StRBrM6Fuv4NbHtLMLD3sPSTCaTdqmDkeBwxiD",
+      "signature": "HyrVz8vwwZKE8kwto5djoFUpU4BLBZhQ61UrL2JwFd82vfMWAcHStncf6MThoqK4mzpqwtZdMcpU59bm1f8EZB7",
       "slot": 9,
       "error": null,
       "transaction_fee_lamports": 5000,
@@ -374,27 +374,27 @@
     },
     {
       "operation": "initialize trader 1",
-      "signature": "3bx6KaM99svk2CqdGQ8hZjbBNJfaFYTmDiYDn9tRHtK7PTi7MUhuuWBRJB8ch9LnHwgtM4Zp4j3t4Ztfn9FdMHmm",
+      "signature": "2cyCBwLjPjszifB1jXFbeErqyQhb6NHwbX4tNsxQmoJ1ZdQ363a7CcTd6UgHjUCFGhh44nPUQN5i9G6ymZJ2jwKP",
       "slot": 10,
       "error": null,
       "transaction_fee_lamports": 15000,
-      "compute_units": 2095,
+      "compute_units": 1197,
       "message_accounts": 7,
       "resolved_after_timeout": false
     },
     {
       "operation": "deposit 1",
-      "signature": "2kFmcMUFAQPbHyC2WnjrhtrjVST6zL9zDo4EhKroqZGzNiYpW2v9yfqKGfjdG1XV9HbZgtgvanYQqiozFdFdN6A1",
+      "signature": "3TQraJQHtpXggr39idpRqKDZt9LbEJkpaDDbqEpwtQqoWzSq2N4288hRwH9qUNsmCia6v5KKEL2AydbNtNvmzouz",
       "slot": 11,
       "error": null,
       "transaction_fee_lamports": 10000,
-      "compute_units": 14830,
+      "compute_units": 18313,
       "message_accounts": 11,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject insufficient initial margin",
-      "signature": "W7B84Rd6LgsyxrzL3fxt6hYojbb1hkaVLYb8221toyZYDgbdZxPfWXzGsLZGjrFeQYBpuechVT7Rumo2niH22ZN",
+      "signature": "2rgqF91LEtcdX9Bka9vyCTv5ZU6qGH1aPKKvmkFDa8vsH4hyAFkJ1vUrdwzZpZHkwMLyd2E9h8qPLVrLRUa2zeBw",
       "slot": 12,
       "error": {
         "InstructionError": [
@@ -405,13 +405,13 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 7016,
+      "compute_units": 5821,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject unauthorized risk policy",
-      "signature": "437rdpvK8isdo7uVBeokxtSidiptqitoAy185uxUtzk1D4ybrhoHCy3yiXGE8Z9EDVzi7NWe77uzrXMQ5kU7hPWU",
+      "signature": "5ZhRvVT97SzVWyUdPD5ct4E9MCcUJDWWRb1CtGPuLM4mm5C7PCWpSS9MvAHzBpJr6ZVKompJCgRma5buPAmRuPGo",
       "slot": 13,
       "error": {
         "InstructionError": [
@@ -422,13 +422,13 @@
         ]
       },
       "transaction_fee_lamports": 10000,
-      "compute_units": 1468,
+      "compute_units": 744,
       "message_accounts": 5,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject invalid policy",
-      "signature": "5NT38YQQhLjwBAiXJCwnbydRNA79Ee1ycVPEyTT7thXnBPUbxqgyJFcgcbmocM68vErWDa4fmDTSiA8mDGmkitoP",
+      "signature": "5WYVhewgxcSvyYi2Ady9odeuLdtDwjSVJeWaXcGYSieD85aB17Nuaky9KjzUZoQmzZ4MJ2FHi1E1DWtX3p96dqaa",
       "slot": 14,
       "error": {
         "InstructionError": [
@@ -439,13 +439,13 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 1478,
+      "compute_units": 760,
       "message_accounts": 4,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject substituted collateral destination",
-      "signature": "5k6EynqmDdxV1fgSMjTEqDDF1Ky2fJ8vBspWJ8pznCqptrtTBsd2RiLwXWe72JSRUskH8bpKRGSE7AQcJbSgF4s9",
+      "signature": "3YdsNoCqPZwSjjJGcxVFLBt2HyKLt4X6az6YRjW5H3hv88Je5ivVwTBcotSpt4aU24rsm9VYvQ6VmeyUBeyHpdZc",
       "slot": 15,
       "error": {
         "InstructionError": [
@@ -456,13 +456,13 @@
         ]
       },
       "transaction_fee_lamports": 10000,
-      "compute_units": 5539,
+      "compute_units": 10511,
       "message_accounts": 11,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject overflow in notional",
-      "signature": "4Rp4FeFnbtXZQcQZ9iq7PVss6HE68DHomns3C5gRFv43ZT4THikxAUN7P1RFnr9WBZjYcoh4wWpJXmrYcAbrmW9p",
+      "signature": "3Fekhiv5Lb2Ms65koKkf5WRXMHe5hepjMBGRsXWfXQi2yZiXVgZAZ2wLr3HTpgssurPvg7vUp9XoGXKATgocgdAe",
       "slot": 16,
       "error": {
         "InstructionError": [
@@ -473,13 +473,13 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 3222,
+      "compute_units": 2028,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject future oracle observation",
-      "signature": "3vhzqfwNqqGzVUnefLV754HVNX1gyHP8eDzwWmYmFahsaYbC5JZV2SJoFTfCCgsW4wupbEMbL4ZYwjWf2D6CxdPE",
+      "signature": "5DVNrCZU37ZKvcHPnmu6n78WRye9rybPcnh1jq3yvDmhgCy1E7RP2Jm6DnXDMhFVDCTp4XjBtKTfvvsUzShi9gqQ",
       "slot": 17,
       "error": {
         "InstructionError": [
@@ -490,13 +490,13 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 1472,
+      "compute_units": 751,
       "message_accounts": 4,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject out-of-order oracle observation",
-      "signature": "4vJGa8VToNf3Kf3emrkyudvuRc14YLte2SmxRdEz5xNxHsEYPupv8TiSDTuoqK41c4y6ThK2VABDYLE2CNTAFDRZ",
+      "signature": "5BGTRTRwtWy1h4S7JXYt6iURS6o9cR7zRR2TfrYy9hpaSKVbFZsWRZhUU848D94AeT9ufpEE5mBnxsvHg6HFXgUd",
       "slot": 18,
       "error": {
         "InstructionError": [
@@ -507,13 +507,13 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 1468,
+      "compute_units": 748,
       "message_accounts": 4,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject stale trader revision",
-      "signature": "4TSFLt65xgSMVVLMZwSwewebMXgQsm8UsgMYu4egVKTQxSrDhsfUNMMGQwyuSrjddA9UqSLqagKspioUN3fqYHFC",
+      "signature": "44evunMjTzJYZHF2FbrqoJZcQvJs64AHKVqzrocMty4iiZ4rvW82bP1xA6LtQ2zqqyRjFhifwQgSTp8tJhFpUZPV",
       "slot": 19,
       "error": {
         "InstructionError": [
@@ -524,23 +524,23 @@
         ]
       },
       "transaction_fee_lamports": 10000,
-      "compute_units": 3373,
+      "compute_units": 1173,
       "message_accounts": 11,
       "resolved_after_timeout": false
     },
     {
       "operation": "open paired positions",
-      "signature": "3JDcSvRCYwHrBbhQUqG2CoKXLiiiUNnhhxJe54agFg1aut6edqwYWFiuAgY5Xb7fChn2duBpHv79at4iHtjyro78",
+      "signature": "2khUrQMh9THxmt3st8svcEHWkMXdXeq3TdnyTsCfpNudSr8anShwif7ybCzcaMLA8g7QT2Kc5AGfVmBZvsBMHN1K",
       "slot": 20,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 7918,
+      "compute_units": 6794,
       "message_accounts": 6,
       "resolved_after_timeout": true
     },
     {
       "operation": "reject duplicate fill",
-      "signature": "atFhDp9ZzBp622fkfBJQmrjHWc6wv8U4PhM54VJ1cRQJ3YwN86x59n6cdGdgjNcoRemfYPwZQ4WrGXYXNPZ5xxy",
+      "signature": "345x5rhJB123LGWQgSFsKPijQa5pwdPLUq5hsR4MRscf96nhMXjdJqfCLR24V4WNDjoYpemizivnF6eY9nQLmtPo",
       "slot": 21,
       "error": {
         "InstructionError": [
@@ -551,13 +551,13 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 2047,
+      "compute_units": 833,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject premature liquidation",
-      "signature": "Vf5H7oCiHgD4Df3VHmPjuVeE1sJ2o1b78msfFWPzSiwQDkRy2q9z1z37rBxnJ1XcWLMV2VgE7dMTT34PEnvxLmN",
+      "signature": "3wy8GzUuDTDDk7cjim53zqerE3y68nz1hgoLnx7hfoV5MkPs9uvYg2WJ5W1xQNkytzhA83A6sxRzPrWfJamSdtLV",
       "slot": 22,
       "error": {
         "InstructionError": [
@@ -568,13 +568,13 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 6849,
+      "compute_units": 5657,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject withdrawal of required margin",
-      "signature": "2xgEdnjVRXvbAFPf3MemMywh2Q8ETTke8LgU9HTfnnLUxZxk6fX4AxnQrYNh8mji9znS3EmwXffxvnjTmuSVjMj",
+      "signature": "9roQiKLmBLRRMWc7APnaqaZhnHhQDdXs1z3aKj4pqMfyfuycRux5xGnyduGzVyZjMh3T1nZLhHHhvKx7yrnoU3d",
       "slot": 23,
       "error": {
         "InstructionError": [
@@ -585,33 +585,33 @@
         ]
       },
       "transaction_fee_lamports": 10000,
-      "compute_units": 7236,
+      "compute_units": 11892,
       "message_accounts": 11,
       "resolved_after_timeout": false
     },
     {
       "operation": "advance cumulative funding",
-      "signature": "2eCTyzwXrnxdQoWjQMTkX458yDL2Bdy2PzVYXDtqLC5dXwYSYrbdXicuTDiP1dGv3ZArczVguFfqrsyXDdA2K3w5",
+      "signature": "4FiDRyAhS1Pa3DrMXNMF4hbWXveqGx5BbgFvHitPM8uXY89EtLeVWyE19tZ5cmdnpSexhPzEmdazKJoafqHzRorX",
       "slot": 52,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 2272,
+      "compute_units": 1597,
       "message_accounts": 4,
       "resolved_after_timeout": false
     },
     {
       "operation": "settle long funding",
-      "signature": "3CAah7eJpjtgsGdzjaXpvFePH5Eas1ADJfgRSyVy1CoHs9zeF4wvmqbWQkoEvQJ1uEhVemASV2FZyCuSrvEdtsq8",
+      "signature": "3HSWsQmATZaGoSUKk8P83HEqAhgf27t8qP733t39T5kUTYFMd2mmzzbT9uD3dvVRctVCQHxrDTNCFYxDizdW3Tuy",
       "slot": 53,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 2026,
+      "compute_units": 1373,
       "message_accounts": 5,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject duplicate funding settlement",
-      "signature": "WXZa46DNhgw5dtbPNPtWKN5CtWcF4noKNHkZgweGGxEvwmaSfpYgzQHdYVLde6zqx9aSMH86w3rX4bxtq1cHMcW",
+      "signature": "pGKncCavTpGRpSC1UXAkVyT8tc7EeNHDv9jTGQoeLXFdCzz4zFNu1AWQUQqRTaGsa8ttyb6QXASJ3q4EtdmoHvH",
       "slot": 54,
       "error": {
         "InstructionError": [
@@ -622,113 +622,113 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 1703,
+      "compute_units": 1003,
       "message_accounts": 5,
       "resolved_after_timeout": false
     },
     {
       "operation": "publish adverse mark",
-      "signature": "4GwiJT8gLwU3un3gHBr9JPijBZG5n9zjJzse1483xYYzT5WtA12MGJAHNJkdrLPgqV4FBc8nxZsfXXFs9WcS7GZF",
+      "signature": "41ccckKDphwViik9oMPcgapgfukWGw2qTZUV81tKEcchJgdQaaBfPCp7gvQUcH7c4WNDvmJRYcFgVJLYfN4hRgrJ",
       "slot": 55,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 1863,
+      "compute_units": 1185,
       "message_accounts": 4,
       "resolved_after_timeout": false
     },
     {
       "operation": "partial liquidation",
-      "signature": "3fCcQQxRp9HJBY3dVmcwdVBjR9rRoKzGSbFcMvEzn4rG1uhXtGqWxKgicLBmbj7eR3yEkN2k3SSoPy1bWZC9cNWh",
+      "signature": "3Aq5e81fiXBwny4uGWUu6RqqUTmcV5TF3R3WfkNZeVbMsw8wuJDFfPXkwg9agtr6tW73DFWRaRE5Js1DpYsM3LwQ",
       "slot": 87,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 8916,
+      "compute_units": 7791,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "liquidate residual exposure",
-      "signature": "4eBpWUxJvi9rX9YHq3d9jK5kBcyLJwZjUTekJoJEB7BjdCf8iJezg1j9ANiLoZQJgyia6tVV3DRVuwasnEpbZbus",
+      "signature": "4NQUKhTEYCBgGZaKGMF2Q4H1xXY4xvwVHZTSHurTbjBw8ZdjusTWJtv2uRE2tYaYdcCxBwE1qdkyQTqwxea44BGk",
       "slot": 88,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 8915,
+      "compute_units": 7790,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "withdraw released collateral",
-      "signature": "2dcHgWyLTV7rQknatTmZqM2bUJ38hnB8c6RjvFgx82mMK9utRLif4azFuURx1jfzuTUueZYXC7uUhHMoeL7os49P",
+      "signature": "5rcQbq76dG3AVaE1QDdEEsndXdpTvx6Uiq9Dp4Pps6mkLbmsFDisNdjQD5ADf7facv7BshQpdstG1kkKS9ukcoe5",
       "slot": 89,
       "error": null,
       "transaction_fee_lamports": 10000,
-      "compute_units": 16010,
+      "compute_units": 19511,
       "message_accounts": 11,
       "resolved_after_timeout": false
     },
     {
       "operation": "set zero fees for shared vectors",
-      "signature": "5GqPoupuECfixdqsSnB4LJEVQxXbUfZinYDT7So2YwQdD7m4FyGgFfAVjhLP7G4c4jUZq6YNnACU4GLwJzdzd3wK",
+      "signature": "Qt4xfnk37zk6hzvUdC4KgcabuxD7B881gphHYCT1PRdN6CHH7SagUM1qrrCNuNVTfRu1SEauVJv5pgkPWCU89TU",
       "slot": 90,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 1864,
+      "compute_units": 1192,
       "message_accounts": 4,
       "resolved_after_timeout": false
     },
     {
       "operation": "set reference vector mark",
-      "signature": "2CqZ58Wznfj9UNcX5bnZEFUJtPSNr2c5ngnnyNvgFV7Eh9q3ifEBLLLyA4C5Jd45fq7TmLoLcT6NwxQzoMmbyKTz",
+      "signature": "492XGL6tNEznTHZ1nZVPFV9e6Rcykdyrn68npqnyJW7BJ2nfh3yTuPQdG7xNCJpjcb9VzKkJ79GUrhAUPBWamct2",
       "slot": 91,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 1863,
+      "compute_units": 1185,
       "message_accounts": 4,
       "resolved_after_timeout": false
     },
     {
       "operation": "vector basis step 1",
-      "signature": "qsoT4Aj1CK9MNTQGQaSBxu88wZJVdf3L9FqrdZ297ctNSFrMoCuEys747RJMN1YZoQPjLZyM5bhvoU2J1XfVn4D",
+      "signature": "48MTzgSsFaeDVdrX8hHmxqQFLLKoZyHb72LR76MHrESYepGef7iNSXoBFiounQgGakiZ1JFSe2fHfWwY8qNyihg8",
       "slot": 92,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 7922,
+      "compute_units": 6798,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "vector basis step 2",
-      "signature": "4QFJVHbEG5sfuueuKH2bnYbC7bGyz2zdmENtiuRJTAAKSk6rzGELUtH65pZwh2otRYCMvpJYLjyMySMZuVPs38NR",
+      "signature": "2VqEfkkqxMFzdnaUnTJfvvxtPJU4SqmycnRscBzH6ir1xqhVe9jbrKiBB4RT1icHBDrycp8J9tkBBjJ317Rzb6E6",
       "slot": 93,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 7922,
+      "compute_units": 6798,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "partial_long and partial_short",
-      "signature": "62TQBmjd8ce3LqnmWfmTx4GdKdULNjRRMgiQMA7fZL1mrnUgjWVcw5DHtsodh6Zx2ziV1k5vntvjQoUkRRAheaC6",
+      "signature": "383SAvE8MH6XsZB4FJFsukLwjCsU2hHuKcgvw5VNUXCXxQaudBnvYsQ1Ca8EUp16RFtzjyMmGpxoyKpTxsfrqaPK",
       "slot": 94,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 8928,
+      "compute_units": 7804,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "close_long and close_short",
-      "signature": "7SwVcHJMLHmVq7mdF4rFLL13dAVRm4aFixDDR926Tq3s7ERN2dSkRvxWCDrMjf4FFvhptDJZqNMQFfgwFmKaPxz",
+      "signature": "2RWpMzpkgZM5AdW63NzBPPt4Yu6XWv2F7mXTaJ9MQ16DAEX1ZAabTAofkt44dRjgfwcFrp7dHF29mGNqWGKCbrMS",
       "slot": 95,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 8928,
+      "compute_units": 7804,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "reject risk increase after oracle expiry",
-      "signature": "5popUascMMVuCB4T6qM3dgE8RKWncXFiZypA4743RjDJSJVLjLMPqchcaFrfRh9r7Ff93v6HURMR6A8j8Aa57cep",
+      "signature": "ZmM7PbM5wKMDqJimaQC5YF6GimYmU9wgXBQJNCqn5uBfDbw8Mu1UVey8a2zrfan9gDcYwzTd8wrvDaDxrkD3p8e",
       "slot": 220,
       "error": {
         "InstructionError": [
@@ -739,17 +739,17 @@
         ]
       },
       "transaction_fee_lamports": 5000,
-      "compute_units": 2836,
+      "compute_units": 1638,
       "message_accounts": 6,
       "resolved_after_timeout": false
     },
     {
       "operation": "restore fresh oracle observation",
-      "signature": "4U5LZLspsF7mYk8wKCFAUYWZGmGP48cfkcYipbgz54Heqq6sPjmzC3hB36HSqW6NREUTmvSSK6DeQTWgFUHcSeky",
+      "signature": "56uB5ZGGqP31hSeCbTwpqv7U1a6a98qSWDFHS4ZeLhDVsFWfgKXMZCqSAC4sNumTCYPawadJG4TwfPRkjuKEzbZF",
       "slot": 221,
       "error": null,
       "transaction_fee_lamports": 5000,
-      "compute_units": 1863,
+      "compute_units": 1185,
       "message_accounts": 4,
       "resolved_after_timeout": false
     }

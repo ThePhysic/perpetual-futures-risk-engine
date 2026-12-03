@@ -1,8 +1,9 @@
 use borsh::{BorshDeserialize, BorshSerialize};
 use perp_risk_core::{charge, notional, Position};
-use solana_program::program_error::ProgramError;
+#[cfg(feature = "processor")]
+use pinocchio::program_error::ProgramError;
 
-#[cfg(not(feature = "no-entrypoint"))]
+#[cfg(feature = "processor")]
 mod processor;
 
 pub const MARKET_TAG: u8 = 1;
@@ -27,6 +28,7 @@ pub enum Fault {
     InvalidState,
 }
 
+#[cfg(feature = "processor")]
 impl From<Fault> for ProgramError {
     fn from(error: Fault) -> Self {
         Self::Custom(error as u32)

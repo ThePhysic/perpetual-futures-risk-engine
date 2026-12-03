@@ -9,13 +9,14 @@ publish = false
 crate-type = ["cdylib", "lib"]
 
 [features]
-no-entrypoint = []
+default = ["processor"]
+processor = ["dep:pinocchio", "dep:pinocchio-token"]
 
 [dependencies]
 borsh = { version = "=1.5.7", features = ["derive"] }
 perp-risk-core = { path = "../../risk-core", default-features = false }
-solana-program = { version = "=2.3.0", default-features = false }
-spl-token = { version = "=8.0.0", features = ["no-entrypoint"] }
+pinocchio = { version = "=0.9.3", optional = true }
+pinocchio-token = { version = "=0.4.0", optional = true }
 
 [profile.release]
 overflow-checks = true

@@ -193,6 +193,7 @@ def main():
         with (tmp / "validator.log").open("w") as logs:
             proc = subprocess.Popen([args.validator, "--ledger", str(tmp / "ledger"), "--bind-address", "127.0.0.1",
                 "--rpc-port", str(args.rpc_port), "--faucet-port", str(args.rpc_port + 2),
+                "--gossip-port", str(args.rpc_port + 3),
                 "--mint", str(payer.pubkey()), "--bpf-program", str(program_id), str(args.program.resolve()),
                 "--quiet"], cwd=tmp, stdout=logs, stderr=logs)
             try:

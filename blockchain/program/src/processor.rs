@@ -1,17 +1,17 @@
 use super::*;
 use perp_risk_core::funding_step;
-use solana_program::{
-    account_info::AccountInfo,
-    clock::Clock,
+use pinocchio::{
+    account_info::{AccountInfo, Ref},
     entrypoint,
-    entrypoint::ProgramResult,
-    program::{invoke, invoke_signed},
-    program_option::COption,
-    program_pack::Pack,
-    pubkey::Pubkey,
-    sysvar::Sysvar,
+    instruction::{Seed, Signer},
+    pubkey::{try_find_program_address, Pubkey},
+    sysvars::{clock::Clock, Sysvar},
+    ProgramResult,
 };
-use spl_token::state::{Account as TokenAccount, AccountState, Mint};
+use pinocchio_token::{
+    instructions::TransferChecked,
+    state::{AccountState, Mint, TokenAccount},
+};
 
 entrypoint!(process);
 
@@ -23,7 +23,7 @@ fn require(ok: bool, err: Fault) -> ProgramResult {
     }
 }
 fn signer(a: &AccountInfo) -> ProgramResult {
-    require(a.is_signer, Fault::Unauthorized)
+    require(a.is_signer(), Fault::Unauthorized)
 }
 fn check_rev(actual: u64, expected: u64) -> ProgramResult {
     require(actual == expected, Fault::Revision)
@@ -33,7 +33,7 @@ fn next(rev: u64) -> Result<u64, Fault> {
 }
 fn account(a: &AccountInfo, program: &Pubkey, size: usize, tag: u8) -> ProgramResult {
     require(
-        a.owner == program && a.data_len() == size && a.try_borrow_data()?[0] == tag,
+        a.is_owned_by(program) && a.data_len() == size && a.try_borrow_data()?[0] == tag,
         Fault::Identity,
     )
 }
@@ -44,11 +44,11 @@ fn market(a: &AccountInfo, pid: &Pubkey) -> Result<Market, ProgramError> {
 fn trader(a: &AccountInfo, pid: &Pubkey, market_key: &Pubkey) -> Result<Trader, ProgramError> {
     account(a, pid, TRADER_SIZE, TRADER_TAG)?;
     let t = Trader::try_from_slice(&a.try_borrow_data()?).map_err(|_| Fault::InvalidState)?;
-    require(t.market == market_key.to_bytes(), Fault::Identity)?;
+    require(t.market == *market_key, Fault::Identity)?;
     Ok(t)
 }
 fn save<T: BorshSerialize>(a: &AccountInfo, value: &T) -> ProgramResult {
-    require(a.is_writable, Fault::Identity)?;
+    require(a.is_writable(), Fault::Identity)?;
     value
         .serialize(&mut &mut a.try_borrow_mut_data()?[..])
         .map_err(|_| Fault::InvalidState.into())
@@ -59,22 +59,21 @@ fn policy(initial: i64, maintenance: i64, fee: i64) -> ProgramResult {
         Fault::Limit,
     )
 }
-fn token(
-    acct: &AccountInfo,
+fn token<'a>(
+    acct: &'a AccountInfo,
     mint: &Pubkey,
     authority: &Pubkey,
-) -> Result<TokenAccount, ProgramError> {
-    require(acct.owner == &spl_token::ID, Fault::Identity)?;
-    let t = TokenAccount::unpack(&acct.try_borrow_data()?)?;
+) -> Result<Ref<'a, TokenAccount>, ProgramError> {
+    let t = TokenAccount::from_account_info(acct)?;
     require(
-        t.mint == *mint && t.owner == *authority && t.state == AccountState::Initialized,
+        t.mint() == mint && t.owner() == authority && t.state() == AccountState::Initialized,
         Fault::Identity,
     )?;
     Ok(t)
 }
 fn admin(a: &AccountInfo, m: &Market) -> ProgramResult {
     signer(a)?;
-    require(a.key.to_bytes() == m.authority, Fault::Unauthorized)
+    require(*a.key() == m.authority, Fault::Unauthorized)
 }
 fn reducing(before: i64, after: i64) -> bool {
     before != 0
@@ -113,27 +112,29 @@ fn process(pid: &Pubkey, accounts: &[AccountInfo], bytes: &[u8]) -> ProgramResul
             account(ma, pid, MARKET_SIZE, 0)?;
             policy(initial, maintenance, fee)?;
             require(mark > 0 && (1..=4096).contains(&max_age), Fault::Limit)?;
-            require(mint.owner == &spl_token::ID, Fault::Identity)?;
-            let mint_data = Mint::unpack(&mint.try_borrow_data()?)?;
+            require(mint.is_owned_by(&pinocchio_token::ID), Fault::Identity)?;
+            let mint_data = Mint::from_account_info(mint)?;
             require(
-                mint_data.decimals == DECIMALS
-                    && mint_data.mint_authority == COption::Some(*authority.key)
-                    && mint_data.freeze_authority == COption::None,
+                mint_data.is_initialized()
+                    && mint_data.decimals() == DECIMALS
+                    && mint_data.mint_authority() == Some(authority.key())
+                    && mint_data.freeze_authority().is_none(),
                 Fault::Identity,
             )?;
-            let (custody, _) = Pubkey::find_program_address(&[b"custody", ma.key.as_ref()], pid);
-            let v = token(vault, mint.key, &custody)?;
+            let (custody, _) = try_find_program_address(&[b"custody", ma.key().as_ref()], pid)
+                .ok_or(Fault::Identity)?;
+            let v = token(vault, mint.key(), &custody)?;
             require(
-                v.delegate == COption::None && v.close_authority == COption::None && v.amount == 0,
+                !v.has_delegate() && !v.has_close_authority() && v.amount() == 0,
                 Fault::Identity,
             )?;
             save(
                 ma,
                 &Market {
                     tag: MARKET_TAG,
-                    authority: authority.key.to_bytes(),
-                    mint: mint.key.to_bytes(),
-                    vault: vault.key.to_bytes(),
+                    authority: *authority.key(),
+                    mint: *mint.key(),
+                    vault: *vault.key(),
                     revision: 1,
                     mark,
                     observed_slot: slot,
@@ -160,8 +161,8 @@ fn process(pid: &Pubkey, accounts: &[AccountInfo], bytes: &[u8]) -> ProgramResul
                 ta,
                 &Trader {
                     tag: TRADER_TAG,
-                    market: ma.key.to_bytes(),
-                    owner: owner.key.to_bytes(),
+                    market: *ma.key(),
+                    owner: *owner.key(),
                     revision: 1,
                     cash: 0,
                     qty: 0,
@@ -178,24 +179,29 @@ fn process(pid: &Pubkey, accounts: &[AccountInfo], bytes: &[u8]) -> ProgramResul
                 return Err(ProgramError::NotEnoughAccountKeys);
             };
             let m = market(ma, pid)?;
-            let mut t = trader(ta, pid, ma.key)?;
+            let mut t = trader(ta, pid, ma.key())?;
             signer(owner)?;
             check_rev(t.revision, trader_rev)?;
-            require(t.owner == owner.key.to_bytes(), Fault::Unauthorized)?;
-            require(amount > 0 && wallet.key != vault.key, Fault::Limit)?;
+            require(t.owner == *owner.key(), Fault::Unauthorized)?;
+            require(amount > 0 && wallet.key() != vault.key(), Fault::Limit)?;
             require(
-                token_program.key == &spl_token::ID
-                    && token_program.executable
-                    && m.mint == mint.key.to_bytes()
-                    && m.vault == vault.key.to_bytes(),
+                token_program.key() == &pinocchio_token::ID
+                    && token_program.executable()
+                    && m.mint == *mint.key()
+                    && m.vault == *vault.key(),
                 Fault::Identity,
             )?;
-            let (pda, bump) = Pubkey::find_program_address(&[b"custody", ma.key.as_ref()], pid);
-            require(pda == *custody.key, Fault::Identity)?;
-            token(wallet, mint.key, owner.key)?;
-            token(vault, mint.key, custody.key)?;
+            let (pda, bump) = try_find_program_address(&[b"custody", ma.key().as_ref()], pid)
+                .ok_or(Fault::Identity)?;
+            require(pda == *custody.key(), Fault::Identity)?;
+            token(wallet, mint.key(), owner.key())?;
+            token(vault, mint.key(), custody.key())?;
             let bump_seed = [bump];
-            let seeds: &[&[u8]] = &[b"custody", ma.key.as_ref(), &bump_seed];
+            let seeds = [
+                Seed::from(b"custody".as_slice()),
+                Seed::from(ma.key().as_ref()),
+                Seed::from(bump_seed.as_slice()),
+            ];
             let withdraw = matches!(op, Operation::Withdraw { .. });
             let (src, dst, auth) = if let Operation::Withdraw { market_rev, .. } = op {
                 check_rev(m.revision, market_rev)?;
@@ -213,27 +219,18 @@ fn process(pid: &Pubkey, accounts: &[AccountInfo], bytes: &[u8]) -> ProgramResul
                 t.cash = t.cash.checked_add(amount).ok_or(Fault::Arithmetic)?;
                 (wallet, vault, owner)
             };
-            let transfer = spl_token::instruction::transfer_checked(
-                &spl_token::ID,
-                src.key,
-                mint.key,
-                dst.key,
-                auth.key,
-                &[],
-                amount as u64,
-                DECIMALS,
-            )?;
-            let infos = [
-                src.clone(),
-                mint.clone(),
-                dst.clone(),
-                auth.clone(),
-                token_program.clone(),
-            ];
+            let transfer = TransferChecked {
+                from: src,
+                mint,
+                to: dst,
+                authority: auth,
+                amount: amount as u64,
+                decimals: DECIMALS,
+            };
             if withdraw {
-                invoke_signed(&transfer, &infos, &[seeds])?;
+                transfer.invoke_signed(&[Signer::from(&seeds)])?;
             } else {
-                invoke(&transfer, &infos)?;
+                transfer.invoke()?;
             }
             t.revision = next(t.revision)?;
             save(ta, &t)
@@ -294,7 +291,7 @@ fn process(pid: &Pubkey, accounts: &[AccountInfo], bytes: &[u8]) -> ProgramResul
                 return Err(ProgramError::NotEnoughAccountKeys);
             };
             let m = market(ma, pid)?;
-            let mut t = trader(ta, pid, ma.key)?;
+            let mut t = trader(ta, pid, ma.key())?;
             check_rev(t.revision, trader_rev)?;
             check_rev(m.revision, market_rev)?;
             require(t.funding_index != m.funding_index, Fault::Replay)?;
@@ -323,9 +320,9 @@ fn process(pid: &Pubkey, accounts: &[AccountInfo], bytes: &[u8]) -> ProgramResul
             admin(authority, &m)?;
             require(seq == next(m.last_fill)?, Fault::Replay)?;
             check_rev(m.revision, market_rev)?;
-            require(aa.key != ba.key, Fault::Identity)?;
-            let old_a = trader(aa, pid, ma.key)?;
-            let old_b = trader(ba, pid, ma.key)?;
+            require(aa.key() != ba.key(), Fault::Identity)?;
+            let old_a = trader(aa, pid, ma.key())?;
+            let old_b = trader(ba, pid, ma.key())?;
             require(old_a.owner != old_b.owner, Fault::Identity)?;
             check_rev(old_a.revision, a_rev)?;
             check_rev(old_b.revision, b_rev)?;

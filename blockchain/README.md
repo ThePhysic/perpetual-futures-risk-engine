@@ -21,6 +21,19 @@ cargo test --locked --manifest-path blockchain/program/Cargo.toml
 
 The script compiles the ELF, installs it into a fresh validator genesis with upgrades disabled, provisions an SPL Token mint and token accounts, signs transactions, inspects their execution metadata, runs the indexer, and closes the temporary validator. The default report is `blockchain/.local/local-validator.json`. Give the script a path as its first argument to retain a report elsewhere. Local RPC uses port 18899. Ephemeral keypairs and the validator ledger are discarded. Public addresses, signatures, slots and compute charges can vary per run.
 
+### Dependency checks
+
+The SBF program uses Pinocchio 0.9.3 for the entrypoint, account borrows, clock and PDA syscalls, and pinocchio-token 0.4.0 for legacy SPL account decoding and checked transfers. The native indexer depends on the program's state layout and valuation with its transaction processor feature disabled. This leaves validator bindings out of the native indexing process. The SBF and indexer lockfiles contain 24 and 36 packages respectively at this revision. Audit both complete lockfiles, including build-time and target-specific dependencies, with warnings denied.
+
+```bash
+cargo audit --deny warnings --file blockchain/program/Cargo.lock
+cargo audit --deny warnings --file blockchain/indexer/Cargo.lock
+cargo +solana tree --locked --manifest-path blockchain/program/Cargo.toml --target sbf-solana-solana -e features,normal
+cargo tree --locked --manifest-path blockchain/indexer/Cargo.toml -e features,normal
+```
+
+The checks passed with cargo-audit 0.22.0 against RustSec database revision `95ffa3a6ea9f8b8b614bc6c85eff2937f9cc758b` and zero exceptions. They cover the two application dependency graphs. The separately distributed validator binary and Python signing fixture have their own dependency provenance.
+
 ## Financial and account model
 
 | Account | Layout | Checks and purpose |
@@ -62,12 +75,12 @@ Agave 2.3.13 processed 38 signed transactions, including 13 expected rejections.
 
 | Transaction | Compute units | Message accounts | Fee in lamports |
 | --- | ---: | ---: | ---: |
-| Deposit test collateral | 14,830 | 11 | 10,000 |
-| Open paired positions | 7,918 | 6 | 5,000 |
-| Settle funding for one trader | 2,026 | 5 | 5,000 |
-| Publish adverse mark | 1,863 | 4 | 5,000 |
-| Liquidate residual exposure | 8,915 | 6 | 5,000 |
-| Withdraw released collateral | 16,010 | 11 | 10,000 |
+| Deposit test collateral | 18,313 | 11 | 10,000 |
+| Open paired positions | 6,794 | 6 | 5,000 |
+| Settle funding for one trader | 1,373 | 5 | 5,000 |
+| Publish adverse mark | 1,185 | 4 | 5,000 |
+| Liquidate residual exposure | 7,790 | 6 | 5,000 |
+| Withdraw released collateral | 19,511 | 11 | 10,000 |
 
 The long opened ten lots at 10 tokens per lot against a 25-token deposit. Trading fees and positive funding took its cash to 23.9. At a mark of 8 its equity was 3.9 against required maintenance of 8. Two liquidations of five lots each at 7.9 left the long with 2.821 tokens and the short with 71.821. The accrued fees of 0.358 reconcile the original 75-token vault. The indexer restored the missed changes between finalized slots 20 and 55. The signed submission response for the opening trade was deliberately discarded, and its unique committed transaction was found by signature.
 
