@@ -1,0 +1,209 @@
+{
+  "BTC": {
+    "schema_version": 1,
+    "asset": "BTC",
+    "status": "simulation_only",
+    "effective_utc": "2022-01-01T00:00:00Z",
+    "quote_currency": "USD",
+    "quote_atoms_per_usd": 1000000,
+    "units_per_lot": 0.001,
+    "research": {
+      "first_mark": "2017-01-01",
+      "last_mark": "2021-12-30",
+      "latest_input_publication": "2021-12-31T00:00:00Z",
+      "intervals": 1824,
+      "last_price": 47124.79,
+      "sigma_one_mark": 0.0427041119,
+      "es99_one_mark": {
+        "long": 0.1478127272,
+        "short": 0.1586463472
+      },
+      "es99_two_marks": {
+        "long": 0.1931244354,
+        "short": 0.2020270149
+      },
+      "two_mark_intervals": 1823,
+      "es99_two_mark_last_500": {
+        "long": 0.1467572286,
+        "short": 0.1748082316
+      },
+      "liquidity": "Bitstamp BTC spot; displayed best bids from two 2021 sessions",
+      "half_spread_bps": 3,
+      "assumed_extra_impact_bps": 100,
+      "model_buffer_bps": 25
+    },
+    "policy": {
+      "version": 1,
+      "multiplier": 1,
+      "tick": 1,
+      "lot": 1,
+      "max_order": 694,
+      "max_position": 1389,
+      "max_open_interest": 5556,
+      "max_age": 15,
+      "max_basis_bps": 100,
+      "max_funding_bps": 10,
+      "funding_interval": 28800,
+      "fee_bps": 2,
+      "liquidation_fee_bps": 10,
+      "tiers": [
+        {
+          "upper": 32745000000,
+          "initial_bps": 2061,
+          "maintenance_bps": 1602
+        },
+        {
+          "upper": 9223372036854775807,
+          "initial_bps": 2161,
+          "maintenance_bps": 1702
+        }
+      ]
+    },
+    "controls": {
+      "opening_state": "Pending",
+      "reference": "controlled simulated oracle",
+      "degraded": "restrict increases and withdrawals; await fresh mark for liquidation",
+      "external_listing": "defer",
+      "funding": "synthetic 8-hour convention; no observed basis history",
+      "insurance": "simulated dedicated research budget; loss coverage capped by balance"
+    }
+  },
+  "EUR": {
+    "schema_version": 1,
+    "asset": "EUR",
+    "status": "simulation_only",
+    "effective_utc": "2022-01-01T00:00:00Z",
+    "quote_currency": "USD",
+    "quote_atoms_per_usd": 1000000,
+    "units_per_lot": 1.0,
+    "research": {
+      "first_mark": "2001-01-02",
+      "last_mark": "2021-12-23",
+      "latest_input_publication": "2021-12-28T12:00:00Z",
+      "intervals": 5261,
+      "last_price": 1.132,
+      "sigma_one_mark": 0.0058522147,
+      "es99_one_mark": {
+        "long": 0.0187631606,
+        "short": 0.0196466767
+      },
+      "es99_two_marks": {
+        "long": 0.026673369,
+        "short": 0.0267142235
+      },
+      "two_mark_intervals": 5260,
+      "es99_two_mark_last_500": {
+        "long": 0.0229256696,
+        "short": 0.0191104167
+      },
+      "liquidity": "assumed small simulated FX book; depth and spread unobserved",
+      "half_spread_bps": 5,
+      "assumed_extra_impact_bps": 25,
+      "model_buffer_bps": 25
+    },
+    "policy": {
+      "version": 1,
+      "multiplier": 1,
+      "tick": 1,
+      "lot": 1,
+      "max_order": 22084,
+      "max_position": 44169,
+      "max_open_interest": 176676,
+      "max_age": 15,
+      "max_basis_bps": 100,
+      "max_funding_bps": 10,
+      "funding_interval": 28800,
+      "fee_bps": 2,
+      "liquidation_fee_bps": 10,
+      "tiers": [
+        {
+          "upper": 25000000000,
+          "initial_bps": 310,
+          "maintenance_bps": 214
+        },
+        {
+          "upper": 9223372036854775807,
+          "initial_bps": 335,
+          "maintenance_bps": 239
+        }
+      ]
+    },
+    "controls": {
+      "opening_state": "Pending",
+      "reference": "controlled simulated oracle",
+      "degraded": "restrict increases and withdrawals; await fresh mark for liquidation",
+      "external_listing": "defer",
+      "funding": "synthetic 8-hour convention; no observed basis history",
+      "insurance": "simulated dedicated research budget; loss coverage capped by balance"
+    }
+  },
+  "CHF": {
+    "schema_version": 1,
+    "asset": "CHF",
+    "status": "simulation_only",
+    "effective_utc": "2022-01-01T00:00:00Z",
+    "quote_currency": "USD",
+    "quote_atoms_per_usd": 1000000,
+    "units_per_lot": 1.0,
+    "research": {
+      "first_mark": "2001-01-02",
+      "last_mark": "2021-12-23",
+      "latest_input_publication": "2021-12-28T12:00:00Z",
+      "intervals": 5261,
+      "last_price": 1.0886131069,
+      "sigma_one_mark": 0.0066113348,
+      "es99_one_mark": {
+        "long": 0.021305127,
+        "short": 0.0238002786
+      },
+      "es99_two_marks": {
+        "long": 0.0294884155,
+        "short": 0.0339645007
+      },
+      "two_mark_intervals": 5260,
+      "es99_two_mark_last_500": {
+        "long": 0.0228797544,
+        "short": 0.0194105077
+      },
+      "liquidity": "assumed small simulated FX book; depth and spread unobserved",
+      "half_spread_bps": 5,
+      "assumed_extra_impact_bps": 25,
+      "model_buffer_bps": 25
+    },
+    "policy": {
+      "version": 1,
+      "multiplier": 1,
+      "tick": 1,
+      "lot": 1,
+      "max_order": 22964,
+      "max_position": 45929,
+      "max_open_interest": 183716,
+      "max_age": 15,
+      "max_basis_bps": 100,
+      "max_funding_bps": 10,
+      "funding_interval": 28800,
+      "fee_bps": 2,
+      "liquidation_fee_bps": 10,
+      "tiers": [
+        {
+          "upper": 25000000000,
+          "initial_bps": 382,
+          "maintenance_bps": 256
+        },
+        {
+          "upper": 9223372036854775807,
+          "initial_bps": 407,
+          "maintenance_bps": 281
+        }
+      ]
+    },
+    "controls": {
+      "opening_state": "Pending",
+      "reference": "controlled simulated oracle",
+      "degraded": "restrict increases and withdrawals; await fresh mark for liquidation",
+      "external_listing": "defer",
+      "funding": "synthetic 8-hour convention; no observed basis history",
+      "insurance": "simulated dedicated research budget; loss coverage capped by balance"
+    }
+  }
+}

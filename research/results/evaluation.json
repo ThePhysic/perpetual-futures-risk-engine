@@ -1,0 +1,1817 @@
+{
+  "cutoff": "2022-01-01T00:00:00Z",
+  "test_end": "2025-12-31",
+  "dataset_version": "perp-risk-research-v1",
+  "training_btc_liquidity": {
+    "sessions": [
+      "2021-01-01",
+      "2021-07-01"
+    ],
+    "quote_updates": 335599,
+    "median_daily_bid_capacity_btc": 0.694874825,
+    "worst_daily_mean_crossing_bps": 2.8302877891,
+    "shallow_mean_unpriced_fraction": 0.9271559514
+  },
+  "heldout": {
+    "BTC": {
+      "flat": {
+        "episodes": 5836,
+        "breaches": 194,
+        "insolvencies": 41,
+        "im_exceedances": 24,
+        "gross_entry_usd": 261539822.17423114,
+        "required_collateral_usd": 26153982.217423044,
+        "liquidated_usd": 7221578.328579999,
+        "execution_cost_usd": 37372.2835208452,
+        "deficit_usd": 40361.9927919728,
+        "insurance_usd": 8671.7003568597,
+        "uncovered_usd": 31690.2924351131,
+        "collateral_per_100_gross": 10.0,
+        "worst_liquidation_episode": {
+          "entry": "2022-11-07",
+          "trigger": "2022-11-08",
+          "exit": "2022-11-09",
+          "direction": "long",
+          "lots": 347,
+          "equity_usd": -919.1622253025,
+          "ending_equity_fraction": -0.1286454497
+        }
+      },
+      "calibrated": {
+        "episodes": 5836,
+        "breaches": 266,
+        "insolvencies": 4,
+        "im_exceedances": 0,
+        "gross_entry_usd": 261539822.17423114,
+        "required_collateral_usd": 55060834.49268916,
+        "liquidated_usd": 10856376.487440003,
+        "execution_cost_usd": 60351.781376357,
+        "deficit_usd": 893.1494689197,
+        "insurance_usd": 562.8700349607,
+        "uncovered_usd": 330.279433959,
+        "collateral_per_100_gross": 21.0525624874,
+        "worst_liquidation_episode": {
+          "entry": "2022-11-07",
+          "trigger": "2022-11-08",
+          "exit": "2022-11-09",
+          "direction": "long",
+          "lots": 347,
+          "equity_usd": -161.085570867,
+          "ending_equity_fraction": -0.0225454497
+        }
+      }
+    },
+    "EUR": {
+      "flat": {
+        "episodes": 3992,
+        "breaches": 124,
+        "insolvencies": 26,
+        "im_exceedances": 2,
+        "gross_entry_usd": 110180201.29319967,
+        "required_collateral_usd": 2203604.0258639976,
+        "liquidated_usd": 3345562.048199999,
+        "execution_cost_usd": 8358.5826697268,
+        "deficit_usd": 3438.3843459726,
+        "insurance_usd": 2747.4679949809,
+        "uncovered_usd": 690.9163509917,
+        "collateral_per_100_gross": 2.0,
+        "worst_liquidation_episode": {
+          "entry": "2022-11-09",
+          "trigger": "2022-11-10",
+          "exit": "2022-11-14",
+          "direction": "short",
+          "lots": 39752,
+          "equity_usd": -504.7361799926,
+          "ending_equity_fraction": -0.0126503205
+        }
+      },
+      "calibrated": {
+        "episodes": 3992,
+        "breaches": 132,
+        "insolvencies": 2,
+        "im_exceedances": 0,
+        "gross_entry_usd": 110180201.29319967,
+        "required_collateral_usd": 3506407.142253198,
+        "liquidated_usd": 3560796.5437999987,
+        "execution_cost_usd": 8895.7906349668,
+        "deficit_usd": 35.7008948419,
+        "insurance_usd": 35.7008948419,
+        "uncovered_usd": 0.0,
+        "collateral_per_100_gross": 3.1824294212,
+        "worst_liquidation_episode": {
+          "entry": "2022-11-09",
+          "trigger": "2022-11-10",
+          "exit": "2022-11-14",
+          "direction": "short",
+          "lots": 39752,
+          "equity_usd": -28.5985675926,
+          "ending_equity_fraction": -0.0007167726
+        }
+      }
+    },
+    "CHF": {
+      "flat": {
+        "episodes": 3992,
+        "breaches": 106,
+        "insolvencies": 30,
+        "im_exceedances": 6,
+        "gross_entry_usd": 118700351.93359287,
+        "required_collateral_usd": 2374007.038671852,
+        "liquidated_usd": 3124887.288612335,
+        "execution_cost_usd": 8115.7101207614,
+        "deficit_usd": 7515.2150310868,
+        "insurance_usd": 4338.7020784986,
+        "uncovered_usd": 3176.5129525882,
+        "collateral_per_100_gross": 2.0,
+        "worst_liquidation_episode": {
+          "entry": "2022-11-09",
+          "trigger": "2022-11-10",
+          "exit": "2022-11-14",
+          "direction": "short",
+          "lots": 41336,
+          "equity_usd": -1104.5490760076,
+          "ending_equity_fraction": -0.0262830093
+        }
+      },
+      "calibrated": {
+        "episodes": 3992,
+        "breaches": 56,
+        "insolvencies": 2,
+        "im_exceedances": 0,
+        "gross_entry_usd": 118700351.93359287,
+        "required_collateral_usd": 4641844.239970958,
+        "liquidated_usd": 1654612.4046090774,
+        "execution_cost_usd": 4301.3532676562,
+        "deficit_usd": 378.3790129274,
+        "insurance_usd": 331.2518563992,
+        "uncovered_usd": 47.1271565282,
+        "collateral_per_100_gross": 3.9105564258,
+        "worst_liquidation_episode": {
+          "entry": "2022-11-09",
+          "trigger": "2022-11-10",
+          "exit": "2022-11-14",
+          "direction": "short",
+          "lots": 41336,
+          "equity_usd": -297.1271565282,
+          "ending_equity_fraction": -0.0070702117
+        }
+      }
+    }
+  },
+  "joint_fx": {
+    "holdout": {
+      "intervals": 1000,
+      "correlation": 0.7460370579,
+      "long_long": {
+        "worst_loss_per_100_gross": 1.5799018544,
+        "date": "2024-11-06"
+      },
+      "long_short": {
+        "worst_loss_per_100_gross": 1.164132597,
+        "date": "2022-06-16"
+      }
+    },
+    "2022 UK fiscal episode": {
+      "intervals": 18,
+      "correlation": 0.5221830402,
+      "long_long": {
+        "worst_loss_per_100_gross": 1.0380134002,
+        "date": "2022-09-26"
+      },
+      "long_short": {
+        "worst_loss_per_100_gross": 0.5689184604,
+        "date": "2022-09-23"
+      }
+    },
+    "2020 pandemic dislocation (training context)": {
+      "intervals": 44,
+      "correlation": 0.9532672829,
+      "long_long": {
+        "worst_loss_per_100_gross": 1.7154255319,
+        "date": "2020-03-12"
+      },
+      "long_short": {
+        "worst_loss_per_100_gross": 0.3009211217,
+        "date": "2020-03-27"
+      }
+    }
+  },
+  "synthetic": [
+    {
+      "scenario": "gap",
+      "policy": "flat",
+      "mode": "cross",
+      "liquidation": "partial",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 2848.5180580712,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 47084.2992294852,
+      "cost_usd": 357.6198892136,
+      "insurance_used": 250,
+      "uncovered_loss": 8720.3533712713,
+      "books": [
+        {
+          "marked_equity": -8970.3533712713,
+          "settled_deficit": 8970.3533712713,
+          "remaining_lots": {
+            "BTC": 0,
+            "EUR": 0,
+            "CHF": 0
+          },
+          "maintenance_headroom": -9111.1036753172,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -1515.4629771894,
+              "after_headroom": -1430.2939496773,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 46,
+                  "unit_mark": 41.4698152,
+                  "unit_fill": 40.959736473,
+                  "fee": 2.2609774533
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 1530,
+                  "unit_mark": 1.0668408448,
+                  "unit_fill": 1.0711082081,
+                  "fee": 1.9665546702
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 1472,
+                  "unit_mark": 1.08672,
+                  "unit_fill": 1.08237312,
+                  "fee": 1.9119038792
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -8722.0936954805,
+              "after_headroom": -8492.9897376504,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 162,
+                  "unit_mark": 29.2173698,
+                  "unit_fill": 28.8579961515,
+                  "fee": 5.6099944518
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 5358,
+                  "unit_mark": 1.1865882865,
+                  "unit_fill": 1.1913346397,
+                  "fee": 7.6598051992
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 5153,
+                  "unit_mark": 1.04144,
+                  "unit_fill": 1.03727424,
+                  "fee": 6.4140889905
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -9454.4770669681,
+              "after_headroom": -9111.1036753172,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 255,
+                  "unit_mark": 27.3323782,
+                  "unit_fill": 26.9961899481,
+                  "fee": 8.2608341241
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 8421,
+                  "unit_mark": 1.2192466797,
+                  "unit_fill": 1.2241236664,
+                  "fee": 12.3700144742
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 8098,
+                  "unit_mark": 1.0188,
+                  "unit_fill": 1.0147248,
+                  "fee": 9.8606897165
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "gap",
+      "policy": "flat",
+      "mode": "cross",
+      "liquidation": "full",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 2848.5180580712,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 47084.2992294852,
+      "cost_usd": 357.6198892136,
+      "insurance_used": 250,
+      "uncovered_loss": 8720.3533712713,
+      "books": [
+        {
+          "marked_equity": -8970.3533712713,
+          "settled_deficit": 8970.3533712713,
+          "remaining_lots": {
+            "BTC": 0,
+            "EUR": 0,
+            "CHF": 0
+          },
+          "maintenance_headroom": -9111.1036753172,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -1515.4629771894,
+              "after_headroom": -1430.2939496773,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 46,
+                  "unit_mark": 41.4698152,
+                  "unit_fill": 40.959736473,
+                  "fee": 2.2609774533
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 1530,
+                  "unit_mark": 1.0668408448,
+                  "unit_fill": 1.0711082081,
+                  "fee": 1.9665546702
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 1472,
+                  "unit_mark": 1.08672,
+                  "unit_fill": 1.08237312,
+                  "fee": 1.9119038792
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -8722.0936954805,
+              "after_headroom": -8492.9897376504,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 162,
+                  "unit_mark": 29.2173698,
+                  "unit_fill": 28.8579961515,
+                  "fee": 5.6099944518
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 5358,
+                  "unit_mark": 1.1865882865,
+                  "unit_fill": 1.1913346397,
+                  "fee": 7.6598051992
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 5153,
+                  "unit_mark": 1.04144,
+                  "unit_fill": 1.03727424,
+                  "fee": 6.4140889905
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -9454.4770669681,
+              "after_headroom": -9111.1036753172,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 255,
+                  "unit_mark": 27.3323782,
+                  "unit_fill": 26.9961899481,
+                  "fee": 8.2608341241
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 8421,
+                  "unit_mark": 1.2192466797,
+                  "unit_fill": 1.2241236664,
+                  "fee": 12.3700144742
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 8098,
+                  "unit_mark": 1.0188,
+                  "unit_fill": 1.0147248,
+                  "fee": 9.8606897165
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "gap",
+      "policy": "flat",
+      "mode": "isolated",
+      "liquidation": "partial",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 2848.5180580712,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 47317.4801569835,
+      "cost_usd": 358.8335493051,
+      "insurance_used": 250,
+      "uncovered_loss": 8955.6556989003,
+      "books": [
+        {
+          "marked_equity": -6373.1436078099,
+          "settled_deficit": 6373.1436078099,
+          "remaining_lots": {
+            "BTC": 0
+          },
+          "maintenance_headroom": -6480.954039144,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -1499.0373079101,
+              "after_headroom": -1429.3813318436,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 46,
+                  "unit_mark": 41.4698152,
+                  "unit_fill": 40.959736473,
+                  "fee": 2.2609774533
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -6416.7359331783,
+              "after_headroom": -6243.9037633136,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 162,
+                  "unit_mark": 29.2173698,
+                  "unit_fill": 28.8579961515,
+                  "fee": 5.6099944518
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -6735.4530228456,
+              "after_headroom": -6480.954039144,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 255,
+                  "unit_mark": 27.3323782,
+                  "unit_fill": 26.9961899481,
+                  "fee": 8.2608341241
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": -1225.1539890718,
+          "settled_deficit": 1225.1539890718,
+          "remaining_lots": {
+            "EUR": 0
+          },
+          "maintenance_headroom": -1241.6243493541,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -519.459477248,
+              "after_headroom": -511.7734700872,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 1472,
+                  "unit_mark": 1.08672,
+                  "unit_fill": 1.08237312,
+                  "fee": 1.9119038792
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -1120.2116746472,
+              "after_headroom": -1094.4265217176,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 5153,
+                  "unit_mark": 1.04144,
+                  "unit_fill": 1.03727424,
+                  "fee": 6.4140889905
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -1281.2651140376,
+              "after_headroom": -1241.6243493541,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 8098,
+                  "unit_mark": 1.0188,
+                  "unit_fill": 1.0147248,
+                  "fee": 9.8606897165
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": -1607.3581020187,
+          "settled_deficit": 1607.3581020187,
+          "remaining_lots": {
+            "CHF": 0
+          },
+          "maintenance_headroom": -1623.8276144481,
+          "liquidations": [
+            {
+              "step": 2,
+              "before_headroom": -1378.9265937296,
+              "after_headroom": -1348.4399586937,
+              "fills": [
+                {
+                  "asset": "CHF",
+                  "lots": 5358,
+                  "unit_mark": 1.1865882865,
+                  "unit_fill": 1.1913346397,
+                  "fee": 7.6598051992
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -1682.0064511822,
+              "after_headroom": -1623.8276144481,
+              "fills": [
+                {
+                  "asset": "CHF",
+                  "lots": 9951,
+                  "unit_mark": 1.2192466797,
+                  "unit_fill": 1.2241236664,
+                  "fee": 14.6175055258
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "gap",
+      "policy": "flat",
+      "mode": "isolated",
+      "liquidation": "full",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 2848.5180580712,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 47317.4801569835,
+      "cost_usd": 358.8335493051,
+      "insurance_used": 250,
+      "uncovered_loss": 8955.6556989003,
+      "books": [
+        {
+          "marked_equity": -6373.1436078099,
+          "settled_deficit": 6373.1436078099,
+          "remaining_lots": {
+            "BTC": 0
+          },
+          "maintenance_headroom": -6480.954039144,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -1499.0373079101,
+              "after_headroom": -1429.3813318436,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 46,
+                  "unit_mark": 41.4698152,
+                  "unit_fill": 40.959736473,
+                  "fee": 2.2609774533
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -6416.7359331783,
+              "after_headroom": -6243.9037633136,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 162,
+                  "unit_mark": 29.2173698,
+                  "unit_fill": 28.8579961515,
+                  "fee": 5.6099944518
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -6735.4530228456,
+              "after_headroom": -6480.954039144,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 255,
+                  "unit_mark": 27.3323782,
+                  "unit_fill": 26.9961899481,
+                  "fee": 8.2608341241
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": -1225.1539890718,
+          "settled_deficit": 1225.1539890718,
+          "remaining_lots": {
+            "EUR": 0
+          },
+          "maintenance_headroom": -1241.6243493541,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -519.459477248,
+              "after_headroom": -511.7734700872,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 1472,
+                  "unit_mark": 1.08672,
+                  "unit_fill": 1.08237312,
+                  "fee": 1.9119038792
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -1120.2116746472,
+              "after_headroom": -1094.4265217176,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 5153,
+                  "unit_mark": 1.04144,
+                  "unit_fill": 1.03727424,
+                  "fee": 6.4140889905
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -1281.2651140376,
+              "after_headroom": -1241.6243493541,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 8098,
+                  "unit_mark": 1.0188,
+                  "unit_fill": 1.0147248,
+                  "fee": 9.8606897165
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": -1607.3581020187,
+          "settled_deficit": 1607.3581020187,
+          "remaining_lots": {
+            "CHF": 0
+          },
+          "maintenance_headroom": -1623.8276144481,
+          "liquidations": [
+            {
+              "step": 2,
+              "before_headroom": -1378.9265937296,
+              "after_headroom": -1348.4399586937,
+              "fills": [
+                {
+                  "asset": "CHF",
+                  "lots": 5358,
+                  "unit_mark": 1.1865882865,
+                  "unit_fill": 1.1913346397,
+                  "fee": 7.6598051992
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -1682.0064511822,
+              "after_headroom": -1623.8276144481,
+              "fills": [
+                {
+                  "asset": "CHF",
+                  "lots": 9951,
+                  "unit_mark": 1.2192466797,
+                  "unit_fill": 1.2241236664,
+                  "fee": 14.6175055258
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "gap",
+      "policy": "calibrated",
+      "mode": "cross",
+      "liquidation": "partial",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 5650.134696043,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 47084.2992294852,
+      "cost_usd": 357.6198892136,
+      "insurance_used": 250,
+      "uncovered_loss": 6116.4979077446,
+      "books": [
+        {
+          "marked_equity": -6366.4979077446,
+          "settled_deficit": 6366.4979077446,
+          "remaining_lots": {
+            "BTC": 0,
+            "EUR": 0,
+            "CHF": 0
+          },
+          "maintenance_headroom": -6645.681033902,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -1378.9896306269,
+              "after_headroom": -1039.9024276441,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 46,
+                  "unit_mark": 41.4698152,
+                  "unit_fill": 40.959736473,
+                  "fee": 2.2609774533
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 1530,
+                  "unit_mark": 1.0668408448,
+                  "unit_fill": 1.0711082081,
+                  "fee": 1.9665546702
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 1472,
+                  "unit_mark": 1.08672,
+                  "unit_fill": 1.08237312,
+                  "fee": 1.9119038792
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -7966.8640536411,
+              "after_headroom": -7055.8006189341,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 162,
+                  "unit_mark": 29.2173698,
+                  "unit_fill": 28.8579961515,
+                  "fee": 5.6099944518
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 5358,
+                  "unit_mark": 1.1865882865,
+                  "unit_fill": 1.1913346397,
+                  "fee": 7.6598051992
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 5153,
+                  "unit_mark": 1.04144,
+                  "unit_fill": 1.03727424,
+                  "fee": 6.4140889905
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -8011.3438588352,
+              "after_headroom": -6645.681033902,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 255,
+                  "unit_mark": 27.3323782,
+                  "unit_fill": 26.9961899481,
+                  "fee": 8.2608341241
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 8421,
+                  "unit_mark": 1.2192466797,
+                  "unit_fill": 1.2241236664,
+                  "fee": 12.3700144742
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 8098,
+                  "unit_mark": 1.0188,
+                  "unit_fill": 1.0147248,
+                  "fee": 9.8606897165
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "gap",
+      "policy": "calibrated",
+      "mode": "cross",
+      "liquidation": "full",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 5650.134696043,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 47084.2992294852,
+      "cost_usd": 357.6198892136,
+      "insurance_used": 250,
+      "uncovered_loss": 6116.4979077446,
+      "books": [
+        {
+          "marked_equity": -6366.4979077446,
+          "settled_deficit": 6366.4979077446,
+          "remaining_lots": {
+            "BTC": 0,
+            "EUR": 0,
+            "CHF": 0
+          },
+          "maintenance_headroom": -6645.681033902,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -1378.9896306269,
+              "after_headroom": -1039.9024276441,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 46,
+                  "unit_mark": 41.4698152,
+                  "unit_fill": 40.959736473,
+                  "fee": 2.2609774533
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 1530,
+                  "unit_mark": 1.0668408448,
+                  "unit_fill": 1.0711082081,
+                  "fee": 1.9665546702
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 1472,
+                  "unit_mark": 1.08672,
+                  "unit_fill": 1.08237312,
+                  "fee": 1.9119038792
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -7966.8640536411,
+              "after_headroom": -7055.8006189341,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 162,
+                  "unit_mark": 29.2173698,
+                  "unit_fill": 28.8579961515,
+                  "fee": 5.6099944518
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 5358,
+                  "unit_mark": 1.1865882865,
+                  "unit_fill": 1.1913346397,
+                  "fee": 7.6598051992
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 5153,
+                  "unit_mark": 1.04144,
+                  "unit_fill": 1.03727424,
+                  "fee": 6.4140889905
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -8011.3438588352,
+              "after_headroom": -6645.681033902,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 255,
+                  "unit_mark": 27.3323782,
+                  "unit_fill": 26.9961899481,
+                  "fee": 8.2608341241
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 8421,
+                  "unit_mark": 1.2192466797,
+                  "unit_fill": 1.2241236664,
+                  "fee": 12.3700144742
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 8098,
+                  "unit_mark": 1.0188,
+                  "unit_fill": 1.0147248,
+                  "fee": 9.8606897165
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "gap",
+      "policy": "calibrated",
+      "mode": "isolated",
+      "liquidation": "partial",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 5650.134696043,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 47317.4801569835,
+      "cost_usd": 358.8335493051,
+      "insurance_used": 250,
+      "uncovered_loss": 6351.8002353736,
+      "books": [
+        {
+          "marked_equity": -4221.581097335,
+          "settled_deficit": 4221.581097335,
+          "remaining_lots": {
+            "BTC": 0
+          },
+          "maintenance_headroom": -4443.7783963146,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -1392.5616723925,
+              "after_headroom": -1112.6869091141,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 46,
+                  "unit_mark": 41.4698152,
+                  "unit_fill": 40.959736473,
+                  "fee": 2.2609774533
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -5685.1582145739,
+              "after_headroom": -4990.7258720917,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 162,
+                  "unit_mark": 29.2173698,
+                  "unit_fill": 28.8579961515,
+                  "fee": 5.6099944518
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -5466.3445398144,
+              "after_headroom": -4443.7783963146,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 255,
+                  "unit_mark": 27.3323782,
+                  "unit_fill": 26.9961899481,
+                  "fee": 8.2608341241
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": -1054.7641904365,
+          "settled_deficit": 1054.7641904365,
+          "remaining_lots": {
+            "EUR": 0
+          },
+          "maintenance_headroom": -1080.2932488741,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -525.859388672,
+              "after_headroom": -499.9373505352,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 1472,
+                  "unit_mark": 1.08672,
+                  "unit_fill": 1.08237312,
+                  "fee": 1.9119038792
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -1113.2686658472,
+              "after_headroom": -1026.3049532696,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 5153,
+                  "unit_mark": 1.04144,
+                  "unit_fill": 1.03727424,
+                  "fee": 6.4140889905
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -1213.9867769176,
+              "after_headroom": -1080.2932488741,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 8098,
+                  "unit_mark": 1.0188,
+                  "unit_fill": 1.0147248,
+                  "fee": 9.8606897165
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": -1325.4549476021,
+          "settled_deficit": 1325.4549476021,
+          "remaining_lots": {
+            "CHF": 0
+          },
+          "maintenance_headroom": -1356.9117163423,
+          "liquidations": [
+            {
+              "step": 2,
+              "before_headroom": -1390.5391685173,
+              "after_headroom": -1260.87178887,
+              "fills": [
+                {
+                  "asset": "CHF",
+                  "lots": 5358,
+                  "unit_mark": 1.1865882865,
+                  "unit_fill": 1.1913346397,
+                  "fee": 7.6598051992
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -1604.3610429523,
+              "after_headroom": -1356.9117163423,
+              "fills": [
+                {
+                  "asset": "CHF",
+                  "lots": 9951,
+                  "unit_mark": 1.2192466797,
+                  "unit_fill": 1.2241236664,
+                  "fee": 14.6175055258
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "gap",
+      "policy": "calibrated",
+      "mode": "isolated",
+      "liquidation": "full",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 5650.134696043,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 47317.4801569835,
+      "cost_usd": 358.8335493051,
+      "insurance_used": 250,
+      "uncovered_loss": 6351.8002353736,
+      "books": [
+        {
+          "marked_equity": -4221.581097335,
+          "settled_deficit": 4221.581097335,
+          "remaining_lots": {
+            "BTC": 0
+          },
+          "maintenance_headroom": -4443.7783963146,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -1392.5616723925,
+              "after_headroom": -1112.6869091141,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 46,
+                  "unit_mark": 41.4698152,
+                  "unit_fill": 40.959736473,
+                  "fee": 2.2609774533
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -5685.1582145739,
+              "after_headroom": -4990.7258720917,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 162,
+                  "unit_mark": 29.2173698,
+                  "unit_fill": 28.8579961515,
+                  "fee": 5.6099944518
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -5466.3445398144,
+              "after_headroom": -4443.7783963146,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 255,
+                  "unit_mark": 27.3323782,
+                  "unit_fill": 26.9961899481,
+                  "fee": 8.2608341241
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": -1054.7641904365,
+          "settled_deficit": 1054.7641904365,
+          "remaining_lots": {
+            "EUR": 0
+          },
+          "maintenance_headroom": -1080.2932488741,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -525.859388672,
+              "after_headroom": -499.9373505352,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 1472,
+                  "unit_mark": 1.08672,
+                  "unit_fill": 1.08237312,
+                  "fee": 1.9119038792
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "before_headroom": -1113.2686658472,
+              "after_headroom": -1026.3049532696,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 5153,
+                  "unit_mark": 1.04144,
+                  "unit_fill": 1.03727424,
+                  "fee": 6.4140889905
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -1213.9867769176,
+              "after_headroom": -1080.2932488741,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 8098,
+                  "unit_mark": 1.0188,
+                  "unit_fill": 1.0147248,
+                  "fee": 9.8606897165
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": -1325.4549476021,
+          "settled_deficit": 1325.4549476021,
+          "remaining_lots": {
+            "CHF": 0
+          },
+          "maintenance_headroom": -1356.9117163423,
+          "liquidations": [
+            {
+              "step": 2,
+              "before_headroom": -1390.5391685173,
+              "after_headroom": -1260.87178887,
+              "fills": [
+                {
+                  "asset": "CHF",
+                  "lots": 5358,
+                  "unit_mark": 1.1865882865,
+                  "unit_fill": 1.1913346397,
+                  "fee": 7.6598051992
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "before_headroom": -1604.3610429523,
+              "after_headroom": -1356.9117163423,
+              "fills": [
+                {
+                  "asset": "CHF",
+                  "lots": 9951,
+                  "unit_mark": 1.2192466797,
+                  "unit_fill": 1.2241236664,
+                  "fee": 14.6175055258
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "rebound",
+      "policy": "flat",
+      "mode": "cross",
+      "liquidation": "partial",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 2848.5180580712,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 5227.0817068,
+      "cost_usd": 70.4884513158,
+      "insurance_used": 0,
+      "uncovered_loss": 0,
+      "books": [
+        {
+          "marked_equity": 2474.7838482676,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "BTC": 345,
+            "EUR": 14723,
+            "CHF": -15309
+          },
+          "maintenance_headroom": 1135.6182435843,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -189.9989397854,
+              "after_headroom": 0.8666942388,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 118,
+                  "unit_mark": 44.2973026,
+                  "unit_fill": 43.752445778,
+                  "fee": 6.1953463222
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "rebound",
+      "policy": "flat",
+      "mode": "cross",
+      "liquidation": "full",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 2848.5180580712,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 26814.2450644276,
+      "cost_usd": 224.2150562688,
+      "insurance_used": 0,
+      "uncovered_loss": 0,
+      "books": [
+        {
+          "marked_equity": 1885.5150474449,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "BTC": 232,
+            "EUR": 7362,
+            "CHF": -7655
+          },
+          "maintenance_headroom": 976.5909228289,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -189.9989397854,
+              "after_headroom": 263.235530614,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 231,
+                  "unit_mark": 44.2973026,
+                  "unit_fill": 43.752445778,
+                  "fee": 12.1281779697
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 7654,
+                  "unit_mark": 1.0940561724,
+                  "unit_fill": 1.0984323971,
+                  "fee": 10.0888818811
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 7361,
+                  "unit_mark": 1.11502,
+                  "unit_fill": 1.11055992,
+                  "fee": 9.8097978853
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "rebound",
+      "policy": "flat",
+      "mode": "isolated",
+      "liquidation": "partial",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 2848.5180580712,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 13346.1493216,
+      "cost_usd": 111.9341785673,
+      "insurance_used": 0,
+      "uncovered_loss": 0,
+      "books": [
+        {
+          "marked_equity": 1766.7740560752,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "BTC": 347
+          },
+          "maintenance_headroom": 803.3201987343,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -186.594187489,
+              "after_headroom": 1.036435789,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 116,
+                  "unit_mark": 44.2973026,
+                  "unit_fill": 43.752445778,
+                  "fee": 6.0903404523
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": 180.2613197843,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "EUR": 7362
+          },
+          "maintenance_headroom": 73.3943936667,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -96.631995928,
+              "after_headroom": -57.1958204933,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 7361,
+                  "unit_mark": 1.11502,
+                  "unit_fill": 1.11055992,
+                  "fee": 9.8097978853
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": 361.9057716986,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "CHF": -15309
+          },
+          "maintenance_headroom": 171.7221162639,
+          "liquidations": []
+        }
+      ]
+    },
+    {
+      "scenario": "rebound",
+      "policy": "flat",
+      "mode": "isolated",
+      "liquidation": "full",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 2848.5180580712,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 18440.3391206,
+      "cost_usd": 180.6305506124,
+      "insurance_used": 0,
+      "uncovered_loss": 0,
+      "books": [
+        {
+          "marked_equity": 1424.4275628594,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "BTC": 232
+          },
+          "maintenance_headroom": 729.2315725935,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -186.594187489,
+              "after_headroom": 187.0495536939,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 231,
+                  "unit_mark": 44.2973026,
+                  "unit_fill": 43.752445778,
+                  "fee": 12.1281779697
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": 180.2613197843,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "EUR": 7362
+          },
+          "maintenance_headroom": 73.3943936667,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -96.631995928,
+              "after_headroom": -57.1958204933,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 7361,
+                  "unit_mark": 1.11502,
+                  "unit_fill": 1.11055992,
+                  "fee": 9.8097978853
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": 361.9057716986,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "CHF": -15309
+          },
+          "maintenance_headroom": 171.7221162639,
+          "liquidations": []
+        }
+      ]
+    },
+    {
+      "scenario": "rebound",
+      "policy": "calibrated",
+      "mode": "cross",
+      "liquidation": "partial",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 5650.134696043,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 841.6487494,
+      "cost_usd": 11.3498353814,
+      "insurance_used": 0,
+      "uncovered_loss": 0,
+      "books": [
+        {
+          "marked_equity": 5768.8773374528,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "BTC": 444,
+            "EUR": 14723,
+            "CHF": -15309
+          },
+          "maintenance_headroom": 1268.3333061915,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -119.3891291239,
+              "after_headroom": 4.0931651486,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 19,
+                  "unit_mark": 44.2973026,
+                  "unit_fill": 43.752445778,
+                  "fee": 0.9975557637
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "rebound",
+      "policy": "calibrated",
+      "mode": "cross",
+      "liquidation": "full",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 5650.134696043,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 26814.2450644276,
+      "cost_usd": 224.2150562688,
+      "insurance_used": 0,
+      "uncovered_loss": 0,
+      "books": [
+        {
+          "marked_equity": 4884.8928598617,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "BTC": 232,
+            "EUR": 7362,
+            "CHF": -7655
+          },
+          "maintenance_headroom": 2360.4393044552,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -119.3891291239,
+              "after_headroom": 1685.6866177534,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 231,
+                  "unit_mark": 44.2973026,
+                  "unit_fill": 43.752445778,
+                  "fee": 12.1281779697
+                },
+                {
+                  "asset": "CHF",
+                  "lots": 7654,
+                  "unit_mark": 1.0940561724,
+                  "unit_fill": 1.0984323971,
+                  "fee": 10.0888818811
+                },
+                {
+                  "asset": "EUR",
+                  "lots": 7361,
+                  "unit_mark": 1.11502,
+                  "unit_fill": 1.11055992,
+                  "fee": 9.8097978853
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "rebound",
+      "policy": "calibrated",
+      "mode": "isolated",
+      "liquidation": "partial",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 5650.134696043,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 7352.9630824,
+      "cost_usd": 47.0135476564,
+      "insurance_used": 0,
+      "uncovered_loss": 0,
+      "books": [
+        {
+          "marked_equity": 4519.033382967,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "BTC": 439
+          },
+          "maintenance_headroom": 920.5676920386,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -150.305196302,
+              "after_headroom": 5.6724385686,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 24,
+                  "unit_mark": 44.2973026,
+                  "unit_fill": 43.752445778,
+                  "fee": 1.2600704384
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": 416.6757664239,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "EUR": 9082
+          },
+          "maintenance_headroom": 160.1960493415,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -101.91525614,
+              "after_headroom": 0.0101457175,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 5641,
+                  "unit_mark": 1.11502,
+                  "unit_fill": 1.11055992,
+                  "fee": 7.5176022105
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": 686.6296584316,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "CHF": -15309
+          },
+          "maintenance_headroom": 215.0526192031,
+          "liquidations": []
+        }
+      ]
+    },
+    {
+      "scenario": "rebound",
+      "policy": "calibrated",
+      "mode": "isolated",
+      "liquidation": "full",
+      "collateral_haircut": 0.15,
+      "initial_requirement_usd": 5650.134696043,
+      "initial_lots": {
+        "BTC": 463,
+        "EUR": 14723,
+        "CHF": -15309
+      },
+      "liquidated_usd": 18440.3391206,
+      "cost_usd": 180.6305506124,
+      "insurance_used": 0,
+      "uncovered_loss": 0,
+      "books": [
+        {
+          "marked_equity": 3902.8096951785,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "BTC": 232
+          },
+          "maintenance_headroom": 1851.4407752451,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -150.305196302,
+              "after_headroom": 1350.9795393271,
+              "fills": [
+                {
+                  "asset": "BTC",
+                  "lots": 231,
+                  "unit_mark": 44.2973026,
+                  "unit_fill": 43.752445778,
+                  "fee": 12.1281779697
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": 376.533113149,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "EUR": 7362
+          },
+          "maintenance_headroom": 161.7200520667,
+          "liquidations": [
+            {
+              "step": 1,
+              "before_headroom": -101.91525614,
+              "after_headroom": 31.0882686027,
+              "fills": [
+                {
+                  "asset": "EUR",
+                  "lots": 7361,
+                  "unit_mark": 1.11502,
+                  "unit_fill": 1.11055992,
+                  "fee": 9.8097978853
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "marked_equity": 686.6296584316,
+          "settled_deficit": 0,
+          "remaining_lots": {
+            "CHF": -15309
+          },
+          "maintenance_headroom": 215.0526192031,
+          "liquidations": []
+        }
+      ]
+    }
+  ]
+}

@@ -20,8 +20,11 @@ def amount(value):
 def fill(qty, basis, delta, price, multiplier):
     if basis < 0 or ((qty == 0) != (basis == 0)) or not delta or min(price, multiplier) <= 0:
         raise ValueError("invalid position or fill")
-    unit = price * multiplier
+    amount(abs(qty))
+    unit = amount(price * multiplier)
+    amount(abs(delta) * unit)
     final = amount(qty + delta)
+    amount(abs(final))
     if qty * delta >= 0:
         return final, amount(basis + abs(delta) * unit), 0
     closed = min(abs(delta), abs(qty))
@@ -32,9 +35,9 @@ def fill(qty, basis, delta, price, multiplier):
 
 
 def funding(qty, price, multiplier, rate_bps, old):
-    if min(price, multiplier) <= 0:
+    if min(price, multiplier) <= 0 or not -10_000 <= rate_bps <= 10_000:
         raise ValueError("invalid reference")
-    delta = int(Fraction(price * multiplier * rate_bps, 10_000))
+    delta = int(Fraction(amount(price * multiplier) * rate_bps, 10_000))
     return amount(old + amount(delta)), amount(-qty * delta)
 
 

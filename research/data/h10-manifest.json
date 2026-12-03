@@ -1,0 +1,49 @@
+{
+  "dataset_id": "frb-h10-fx-2001-2025-v1",
+  "source": "Board of Governors of the Federal Reserve System, H.10 daily New York noon buying rates",
+  "retrieved_utc_date": "2026-12-03",
+  "sdmx_prepared": "2026-12-01T14:46:42",
+  "observation_period": [
+    "2001-01-01",
+    "2025-12-31"
+  ],
+  "canonical_csv_sha256": "90c9640a856742a58afe421bf1319b7a862b996f58be656871c33d5fed2dd5c6",
+  "canonical_csv_bytes": 484799,
+  "weekdays": 6523,
+  "valid_marks_per_asset": 6266,
+  "declared_missing_weekdays_per_asset": 257,
+  "currency_unit": "USD per unit of foreign currency after normalization",
+  "source_observation_status": {
+    "A": "actual",
+    "ND": "no data; null in snapshot"
+  },
+  "universe": {
+    "DEXUSEU": "EUR",
+    "DEXUSUK": "GBP",
+    "DEXUSAL": "AUD",
+    "DEXCAUS": "CAD",
+    "DEXJPUS": "JPY",
+    "DEXSZUS": "CHF"
+  },
+  "source_quotes_inverted": [
+    "DEXCAUS",
+    "DEXJPUS",
+    "DEXSZUS"
+  ],
+  "sources": [
+    {
+      "name": "h10.zip",
+      "url": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
+      "sha256": "8d4b49874087cd0a57abd211193646ced6fce86524e6ff7ab5468d048f2bfdaf",
+      "bytes": 2089916
+    },
+    {
+      "name": "h10-calendar.json",
+      "url": "https://www.federalreserve.gov/releases/h10/releaseDates.json",
+      "sha256": "bde217be514177552abfb97204f29b116190bbee92201fbd6c33ad12b7e6be20",
+      "bytes": 73317
+    }
+  ],
+  "method": "Current vintage with conservative modeled historical availability; see docs/daily-data.md.",
+  "license": "Public-domain Board data unless otherwise marked; https://www.federalreserve.gov/disclaimer.htm"
+}

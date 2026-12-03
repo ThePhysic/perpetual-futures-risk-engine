@@ -1,0 +1,66 @@
+{
+  "provider": "Tardis.dev",
+  "exchange": "bitstamp",
+  "symbol": "BTCUSD",
+  "schema": "book_snapshot_5",
+  "terms": "https://docs.tardis.dev/legal/terms-of-service",
+  "selection": "All full January 1 and July 1 UTC receipt dates, 2021 through 2024",
+  "files": [
+    {
+      "date": "2021-01-01",
+      "name": "bitstamp_book_snapshot_5_2021-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2021/01/01/BTCUSD.csv.gz",
+      "bytes": 5642394,
+      "sha256": "bb4ec5da68952798277b444127aa65e78198fcff16d16cc80cdf4a9094340826"
+    },
+    {
+      "date": "2021-07-01",
+      "name": "bitstamp_book_snapshot_5_2021-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2021/07/01/BTCUSD.csv.gz",
+      "bytes": 6016040,
+      "sha256": "51c332e7a364c1e0120fc009ec3934ae1891bd1f736e4b42c928137239735d4c"
+    },
+    {
+      "date": "2022-01-01",
+      "name": "bitstamp_book_snapshot_5_2022-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2022/01/01/BTCUSD.csv.gz",
+      "bytes": 4287854,
+      "sha256": "06f73d2e2a69fb75315ef4b25e7444f33c29d90deff6545b50c2fb765400a45e"
+    },
+    {
+      "date": "2022-07-01",
+      "name": "bitstamp_book_snapshot_5_2022-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2022/07/01/BTCUSD.csv.gz",
+      "bytes": 5726188,
+      "sha256": "cae62307c27e866defa33fce5fff862e97311b295d041637aa95fde7c03d6396"
+    },
+    {
+      "date": "2023-01-01",
+      "name": "bitstamp_book_snapshot_5_2023-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2023/01/01/BTCUSD.csv.gz",
+      "bytes": 1412319,
+      "sha256": "f28ffb1531254e0a21b2d9c282a3f4275b1511ec85a211173e51ca4c12a50129"
+    },
+    {
+      "date": "2023-07-01",
+      "name": "bitstamp_book_snapshot_5_2023-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2023/07/01/BTCUSD.csv.gz",
+      "bytes": 3687487,
+      "sha256": "f1049bae266875d8ad8b9f9d4f16189f725502d972c6b2ceed2f960592e4c451"
+    },
+    {
+      "date": "2024-01-01",
+      "name": "bitstamp_book_snapshot_5_2024-01-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2024/01/01/BTCUSD.csv.gz",
+      "bytes": 3535343,
+      "sha256": "79cf2c7aed1923384aca5d009a8e3502584236d4f2baace70e67fbf77b960a6b"
+    },
+    {
+      "date": "2024-07-01",
+      "name": "bitstamp_book_snapshot_5_2024-07-01_BTCUSD.csv.gz",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/book_snapshot_5/2024/07/01/BTCUSD.csv.gz",
+      "bytes": 6505677,
+      "sha256": "a1e524976191aa0c814b0ed4f61f2904b8728f96ab5fe2c9c35a4a8a32ace278"
+    }
+  ]
+}
