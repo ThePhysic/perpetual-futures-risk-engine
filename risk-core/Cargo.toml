@@ -1,0 +1,15 @@
+[package]
+name = "perp-risk-core"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = ["engine"]
+engine = ["serde?/std"]
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], default-features = false, optional = true }
+
+[lib]
+path = "src/lib.rs"
