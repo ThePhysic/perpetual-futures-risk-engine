@@ -24,7 +24,10 @@ Noncash collateral value is floor(balance_atoms × price / units_per_whole_asset
 
 Per market, the initial reservation uses the largest absolute quantity after buying all bids or selling all offers, including the current position. Each outstanding order also reserves adverse fill-to-mark slippage to its limit and rounded fees for minimum-lot partial fills. Collateral is available at exactly zero projected initial headroom. Liquidation requires strictly negative maintenance headroom. Positive unrealized P&L supports initial margin, but withdrawals remove all positive position P&L from spendable headroom and cap the debit at its settled asset balance. Valuation of noncash debits is checked on the post-withdrawal portfolio. Reduce-only fills must strictly shrink the existing side and cannot reverse. Outstanding reduce-only quantities cannot initially exceed reducible lots.
 
+An ordinary reducing fill that leaves the account below initial margin must preserve or improve maintenance headroom after execution costs. Eligible liquidation fills may realize worse prices and resulting deficits.
+
 ## Valuation, configuration and lifecycle
+
 
 Replay ingests positive index and candidate mark prices, source sequence and observed time. The upper service derives candidate prices from feed observations. The core invalidates a market if the mark is nonpositive or its deviation from the index exceeds a configured bound. A source outage can explicitly invalidate the mark. A new accepted sequence with a valid observation can restore it. Age must be within the inclusive max_age threshold. Exposure or collateral with stale data prevents price-sensitive operation, including liquidation. Deposits and cancellations remain available. An observed timestamp cannot move backward. Mark, reference index and execution price have distinct roles.
 

@@ -1,0 +1,129 @@
+{
+  "clock": "std::time::Instant",
+  "matching_workload": {
+    "accounts": 2,
+    "crossing_cpp_ffi": {
+      "operations_per_second": 1886319.7606731805,
+      "p50_ns": 511,
+      "p95_ns": 822,
+      "p99_ns": 1123,
+      "samples": 1024,
+      "total_ns": 542856
+    },
+    "crossing_with_settlement": {
+      "operations_per_second": 351113.2415638529,
+      "p50_ns": 2144,
+      "p95_ns": 5049,
+      "p99_ns": 7965,
+      "samples": 1024,
+      "total_ns": 2916438
+    },
+    "fills": 1024,
+    "markets": 1,
+    "order_pairs": 1024,
+    "resting_cpp_ffi": {
+      "operations_per_second": 1899123.880740955,
+      "p50_ns": 411,
+      "p95_ns": 692,
+      "p99_ns": 1152,
+      "samples": 1024,
+      "total_ns": 539196
+    },
+    "resting_with_pretrade": {
+      "operations_per_second": 608156.182109518,
+      "p50_ns": 1213,
+      "p95_ns": 3597,
+      "p99_ns": 5701,
+      "samples": 1024,
+      "total_ns": 1683778
+    }
+  },
+  "portfolio_workloads": [
+    {
+      "accounts": 16,
+      "exact_comparisons": 2560,
+      "financial_price_commit": {
+        "operations_per_second": 3312886.6112793437,
+        "p50_ns": 140,
+        "p95_ns": 711,
+        "p99_ns": 3947,
+        "samples": 128,
+        "total_ns": 38637
+      },
+      "full_evaluations": 2048,
+      "full_portfolio_epoch": {
+        "operations_per_second": 331980.3405392087,
+        "p50_ns": 2485,
+        "p95_ns": 3055,
+        "p99_ns": 5690,
+        "samples": 128,
+        "total_ns": 385565
+      },
+      "indexed_evaluations": 448,
+      "indexed_portfolio_epoch": {
+        "operations_per_second": 501066.7240805621,
+        "p50_ns": 2044,
+        "p95_ns": 2755,
+        "p99_ns": 6292,
+        "samples": 128,
+        "total_ns": 255455
+      },
+      "markets": 8,
+      "positions": 28,
+      "resting_orders": 8,
+      "single_account_margin": {
+        "operations_per_second": 4983453.37745766,
+        "p50_ns": 200,
+        "p95_ns": 241,
+        "p99_ns": 341,
+        "samples": 128,
+        "total_ns": 25685
+      },
+      "updates": 128
+    },
+    {
+      "accounts": 256,
+      "exact_comparisons": 40960,
+      "financial_price_commit": {
+        "operations_per_second": 750706.7199981232,
+        "p50_ns": 741,
+        "p95_ns": 6633,
+        "p99_ns": 12003,
+        "samples": 128,
+        "total_ns": 170506
+      },
+      "full_evaluations": 32768,
+      "full_portfolio_epoch": {
+        "operations_per_second": 10381.26998293092,
+        "p50_ns": 92623,
+        "p95_ns": 124032,
+        "p99_ns": 137929,
+        "samples": 128,
+        "total_ns": 12329898
+      },
+      "indexed_evaluations": 7168,
+      "indexed_portfolio_epoch": {
+        "operations_per_second": 12221.237627548426,
+        "p50_ns": 86812,
+        "p95_ns": 116118,
+        "p99_ns": 131747,
+        "samples": 128,
+        "total_ns": 10473571
+      },
+      "markets": 8,
+      "positions": 448,
+      "resting_orders": 128,
+      "single_account_margin": {
+        "operations_per_second": 1614469.6845477594,
+        "p50_ns": 571,
+        "p95_ns": 831,
+        "p99_ns": 2314,
+        "samples": 128,
+        "total_ns": 79283
+      },
+      "updates": 128
+    }
+  ],
+  "schema": 1,
+  "warmup_iterations": 32
+}

@@ -453,3 +453,120 @@ fn stale_prices_policy_versions_and_reduce_only() {
     check_rejected(&mut e, book(1, 1, 10, 1, 100, false), Error::Lifecycle);
     run(&mut e, book(1, 1, 10, -1, 100, true));
 }
+#[test]
+fn single_observation_fast_path_matches_staged_batch() {
+    let mut fast = setup(1000);
+    let mut staged = fast.clone();
+    // Re-submit one existing record to exercise exactly the same one fresh update through the staged path.
+    let prior = staged.events()[0].clone();
+    for (n, c, t) in [
+        (1, price(99, 2, 2), 2),
+        (2, price(100, 1, 3), 3),
+        (3, price(0, 4, 4), 4),
+        (4, price(101, 5, 5), 5),
+        (5, price(99, 6, 6), 4),
+    ] {
+        let id = 1000 + n;
+        let a = fast.apply(id, t, c.clone());
+        let b = staged.apply_batch(&[
+            (prior.id, prior.now, prior.command.clone()),
+            (id, t, c.clone()),
+        ]);
+        assert_eq!(a, b);
+        assert_eq!(fast, staged);
+        assert_eq!(
+            fast.apply(id, t, c.clone()),
+            staged.apply_batch(&[(prior.id, prior.now, prior.command.clone()), (id, t, c)])
+        );
+        assert_eq!(fast, staged);
+    }
+}
+#[test]
+fn ordinary_reductions_cannot_increase_a_margin_deficit() {
+    let mut e = setup(100);
+    trade(&mut e);
+    run(&mut e, price(90, 0, 2));
+    run(&mut e, book(1, 1, 4, -1, 10, true));
+    run(&mut e, book(1, 3, 5, 1, 90, false));
+    check_rejected(
+        &mut e,
+        Fill {
+            market: 1,
+            buyer: 3,
+            seller: 1,
+            buy_order: 5,
+            sell_order: 4,
+            qty: 1,
+            price: 10,
+        },
+        Error::Margin,
+    );
+    run(
+        &mut e,
+        Fill {
+            market: 1,
+            buyer: 3,
+            seller: 1,
+            buy_order: 5,
+            sell_order: 4,
+            qty: 1,
+            price: 90,
+        },
+    );
+    assert_eq!(e.account(1).unwrap().positions[&1].qty, 9);
+}
+#[test]
+fn collateral_recovery_posts_assets_and_cash_before_insurance() {
+    let mut e = setup(10);
+    run(
+        &mut e,
+        Collateral {
+            asset: 7,
+            version: 1,
+            scale: 1,
+            weight_bps: 5000,
+            max_age: 5,
+        },
+    );
+    run(
+        &mut e,
+        CollateralPrice {
+            asset: 7,
+            price: 100,
+            observed: 0,
+            sequence: 1,
+        },
+    );
+    run(
+        &mut e,
+        Deposit {
+            account: 1,
+            asset: 7,
+            amount: 2,
+        },
+    );
+    trade(&mut e);
+    run(&mut e, price(85, 0, 2));
+    run(&mut e, StartLiquidation { account: 1 });
+    run(&mut e, book(1, 3, 27, 10, 85, false));
+    run(
+        &mut e,
+        Fill {
+            market: 1,
+            buyer: 3,
+            seller: 1,
+            buy_order: 27,
+            sell_order: 0,
+            qty: 10,
+            price: 85,
+        },
+    );
+    run(&mut e, FinishLiquidation { account: 1 });
+    let e1 = e.events().last().unwrap();
+    assert_eq!(e1.postings.len(), 2);
+    assert_eq!((e1.postings[0].asset, e1.postings[0].amount), (7, 2));
+    assert_eq!(e1.postings[1].amount, 100);
+    run(&mut e, Resolve { account: 1 });
+    assert_eq!(e.uncovered(), 40);
+    assert_eq!(e.account(1).unwrap().balances[&7], 0);
+}

@@ -96,8 +96,40 @@ impl Engine {
     pub fn apply(&mut self, id: Id, now: u64, cmd: Command) -> Result<()> {
         self.apply_batch(&[(id, now, cmd)])
     }
+    fn append(&mut self, event: Event) {
+        self.by_id.insert(event.id, self.journal.len());
+        self.journal.push(event);
+    }
     /// Single-writer command boundary. All financial effects and journal records publish together.
     pub fn apply_batch(&mut self, operations: &[(Id, u64, Command)]) -> Result<()> {
+        // A single observation validates every fallible condition before updating its one market.
+        // It cannot post money or affect any other account. Avoid copying the portfolio population.
+        if let [(id, now, command @ Command::Price { .. })] = operations {
+            if *id == 0 {
+                return Err(Error::Invalid);
+            }
+            if let Some(index) = self.by_id.get(id) {
+                return if self.journal[*index].command == *command {
+                    Ok(())
+                } else {
+                    Err(Error::Conflict)
+                };
+            }
+            if *now < self.now() {
+                return Err(Error::OutOfOrder);
+            }
+            let revision = self.revision().checked_add(1).ok_or(Error::Overflow)?;
+            let mut postings = Vec::new();
+            self.state.execute(command, *now, revision, &mut postings)?;
+            self.append(Event {
+                id: *id,
+                now: *now,
+                command: command.clone(),
+                revision,
+                postings,
+            });
+            return Ok(());
+        }
         let mut state = self.state.clone();
         let mut pending = Vec::<Event>::new();
         let mut seen = BTreeMap::<Id, usize>::new();
@@ -135,8 +167,7 @@ impl Engine {
             });
         }
         for event in pending {
-            self.by_id.insert(event.id, self.journal.len());
-            self.journal.push(event);
+            self.append(event);
         }
         self.state = state;
         Ok(())
@@ -666,7 +697,7 @@ impl State {
         out: &mut Vec<Posting>,
     ) -> Result<()> {
         let m = self.market(id)?;
-        m.observation(now)?;
+        let mark = m.observation(now)?.mark;
         positive(qty)?;
         positive(price)?;
         if sides[0].0 == sides[1].0
@@ -718,8 +749,25 @@ impl State {
             }
             // Check the current full portfolio even for cached orders and record irrecoverable prices as failures.
             let h = self.health(account, now)?;
-            if !reduces && h.initial_headroom < 0 {
-                return Err(Error::Margin);
+            if h.initial_headroom < 0 && order != 0 {
+                if !reduces {
+                    return Err(Error::Margin);
+                }
+                // Below initial margin, an ordinary close must at least preserve maintenance
+                // headroom. Voluntarily crossing an extreme spread can increase a deficit.
+                let old_value = notional(old.qty, mark, policy.multiplier)?;
+                let new_value = notional(position.qty, mark, policy.multiplier)?;
+                let released = sub(
+                    policy.requirements(old_value)?.1,
+                    policy.requirements(new_value)?.1,
+                )?;
+                let marked_fill = notional(qty, mark, policy.multiplier)?;
+                let equity_change = i128::from(delta.signum())
+                    * (i128::from(marked_fill) - i128::from(value))
+                    - i128::from(charge(value, policy.fee_bps)?);
+                if equity_change + i128::from(released) < 0 {
+                    return Err(Error::Margin);
+                }
             }
         }
         let m = self.market_mut(id)?;

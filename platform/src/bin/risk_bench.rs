@@ -104,7 +104,7 @@ fn trade(cmds: &mut Vec<Command>, market: u64, buyer: u64, seller: u64, qty: i64
     });
 }
 fn population(n: u64) -> Engine {
-    assert!(n > 0 && n % 2 == 0);
+    assert!(n > 0 && n.is_multiple_of(2));
     let mut cmds = Vec::new();
     for m in 1..=MARKETS {
         cmds.extend(new_market(m));
