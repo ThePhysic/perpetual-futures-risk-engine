@@ -36,6 +36,8 @@ Build with `cargo build --release --locked --manifest-path platform/Cargo.toml`.
 
 Each input contains a stable external `id`, logical time `at`, and an `action`. Each receipt identifies its initial and final financial revisions. Repeating the same request returns its original receipt. A different payload under the same ID is a conflict. The order ID identifies a resting order throughout its lifetime. In a limit order, positive quantity buys and negative quantity sells.
 
+The Rust `Venue::execute` interface retains request identities and receipts for the lifetime of the in-memory venue. `Store::submit` provides the same retry guarantee across process restarts using SQLite. Simulation sessions inherit the original book's finite identity limits of one million commands and one million distinct order IDs per market. Close out a finite experiment before exhausting command capacity.
+
 ```json
 {"id":41,"at":12,"action":{"Limit":{"market":1,"account":3,"order":202,"qty":-1,"limit":805,"reduce_only":true}}}
 ```
@@ -51,6 +53,8 @@ The [flagship scenario](examples/stress.py) generates account setup and complete
 ## Recovery and diagnostics
 
 SQLite serializes concurrent writers using an immediate write transaction. A writer replays any earlier committed requests before validating the next. Its transaction persists the canonical request, accepted or rejected outcome and all associated financial events. A crash before commit discards process-local changes. A lost acknowledgment after commit is recovered by request ID. A restart rebuilds the C++ book and Rust accounts in journal order and checks stored receipts and ledger postings for divergence. A snapshot is a portable SQLite copy of that history. Storage grows with history and restart work grows with the retained prefix.
+
+Schema version 2 records the financial rules in force for each request. Reading a version 1 journal replays its original rules. The first writer verifies the old history, labels its rows as version 1, and admits subsequent requests under version 2. The migration and the original request, receipt, and posting bytes can be verified independently. For a portable checkpoint, `snapshot` stages and syncs the database in the destination directory, then publishes it only if the requested path is still free.
 
 The risk monitor indexes accounts by open positions, live reservations, nonzero collateral and the next oracle expiry. A mark, policy or funding change schedules the exposed accounts. A clock advance can invalidate a cached price even if no new observation arrives. The writer processes requests serially with backpressure from the input stream. The local chain indexer independently uses finalized RPC account snapshots, polling and durable checkpoints.
 

@@ -63,7 +63,7 @@ taskset -c 4 python3 tools/compare_binaries.py \
 
 ### Derivatives benchmark
 
-The retained native results used Linux 6.18.58.1-microsoft-standard-WSL2 on a Ryzen 9 7940HS, 16 logical CPUs, Rust 1.100.1, LLVM 23.1.5 and Ubuntu GCC 15.2.0. Both runs used the Cargo release profile. The source controls workload sizes, adaptive dependency updates, equality checks and warm-up. Percentiles use nearest rank on elapsed monotonic nanoseconds. Throughput divides measured sample count by the sum of timed intervals.
+The retained native results measure the original optimization recorded at `10683cc`. The present in-memory venue additionally retains request identities and receipts for retries. Running the benchmark at the current revision includes that work in direct-venue order timings. The archived comparison used Linux 6.18.58.1-microsoft-standard-WSL2 on a Ryzen 9 7940HS, 16 logical CPUs, Rust 1.100.1, LLVM 23.1.5 and Ubuntu GCC 15.2.0. Both runs used the Cargo release profile. The source controls workload sizes, adaptive dependency updates, equality checks and warm-up. Percentiles use nearest rank on elapsed monotonic nanoseconds. Throughput divides measured sample count by the sum of timed intervals.
 
 ```sh
 cargo run --locked --release --manifest-path platform/Cargo.toml --bin risk_bench

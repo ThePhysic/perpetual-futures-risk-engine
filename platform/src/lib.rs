@@ -4,9 +4,20 @@ pub mod monitor;
 pub mod pricing;
 pub mod store;
 pub use book::{Book, Fill, Order};
-use perp_risk_core::{Command, Engine, Status};
+use perp_risk_core::{AdmissionRules, Command, Engine, Status};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
+
+fn settle(
+    rules: AdmissionRules,
+    core: &mut Engine,
+    operations: &[(u64, u64, Command)],
+) -> Result<(), perp_risk_core::Error> {
+    match rules {
+        AdmissionRules::V1 => core.apply_batch_v1(operations),
+        AdmissionRules::V2 => core.apply_batch(operations),
+    }
+}
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -33,7 +44,7 @@ pub enum Action {
     Liquidate(Order),
 }
 
-#[derive(Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Receipt {
     pub id: u64,
     pub accepted: bool,
@@ -48,6 +59,9 @@ pub struct Venue {
     financial: Engine,
     books: BTreeMap<u64, Book>,
     now: u64,
+    // Direct library callers have no SQLite request ledger. Retain their
+    // outcomes for the lifetime of this in-memory venue.
+    receipts: BTreeMap<u64, (Request, Receipt)>,
 }
 
 impl Venue {
@@ -57,14 +71,37 @@ impl Venue {
     pub fn now(&self) -> u64 {
         self.now
     }
-    /// The durable gateway admits each external request ID once in journal order.
+    /// Submit to an in-memory venue. A retry of the same ID and payload returns
+    /// the original receipt, even if the clock or account state has advanced.
     pub fn execute(&mut self, request: &Request) -> Receipt {
+        if let Some((original, receipt)) = self.receipts.get(&request.id) {
+            if original == request {
+                return receipt.clone();
+            }
+            let revision = self.financial.revision();
+            return Receipt {
+                id: request.id,
+                accepted: false,
+                reason: format!("conflicting payload for request {}", request.id),
+                before: revision,
+                after: revision,
+                fills: Vec::new(),
+            };
+        }
+        let receipt = self.execute_once(request, AdmissionRules::V2);
+        self.receipts
+            .insert(request.id, (request.clone(), receipt.clone()));
+        receipt
+    }
+
+    // SQLite supplies durable deduplication before reaching this boundary.
+    fn execute_once(&mut self, request: &Request, rules: AdmissionRules) -> Receipt {
         let before = self.financial.revision();
         let result = if request.id == 0 || request.at < self.now {
             Err("invalid id or nonmonotonic time".into())
         } else {
             self.now = request.at;
-            self.apply(request)
+            self.apply(request, rules)
         };
         match result {
             Ok(fills) => Receipt {
@@ -86,7 +123,7 @@ impl Venue {
         }
     }
 
-    fn apply(&mut self, r: &Request) -> Result<Vec<Fill>, String> {
+    fn apply(&mut self, r: &Request, rules: AdmissionRules) -> Result<Vec<Fill>, String> {
         let derived;
         let action = match &r.action {
             Action::Observe(prices) => {
@@ -132,8 +169,7 @@ impl Venue {
                     .revision()
                     .checked_add(1)
                     .ok_or("revision exhausted")?;
-                self.financial
-                    .apply(id, r.at, cmd.clone())
+                settle(rules, &mut self.financial, &[(id, r.at, cmd.clone())])
                     .map_err(|e| e.to_string())?;
                 return Ok(vec![]);
             }
@@ -222,7 +258,7 @@ impl Venue {
             }
             // Prepare the receipt before committing the financial batch.
             settled = plan.to_vec();
-            match core.apply_batch(&batch) {
+            match settle(rules, core, &batch) {
                 Ok(()) => true,
                 Err(e) => {
                     error = Some(e.to_string());

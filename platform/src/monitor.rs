@@ -30,7 +30,19 @@ impl Monitor {
             }
         }
         let mut keys = BTreeSet::new();
-        let mut deadline = u64::MAX;
+        let mut deadline = None;
+        let mut observe_expiry = |observed: u64, max_age: u64| {
+            // An addition past MAX means the quote stays fresh for the rest of
+            // the supported clock. MAX itself is a reachable expiration.
+            if let Some(expiry) = observed
+                .checked_add(max_age)
+                .and_then(|last| last.checked_add(1))
+            {
+                if expiry > now {
+                    deadline = Some(deadline.map_or(expiry, |current: u64| current.min(expiry)));
+                }
+            }
+        };
         if let Ok(a) = core.account(account) {
             for market in a
                 .positions
@@ -42,11 +54,7 @@ impl Monitor {
                 if keys.insert(Key::Market(market)) {
                     if let Ok(m) = core.market(market) {
                         if let Some(p) = m.price {
-                            deadline = deadline.min(
-                                p.observed
-                                    .saturating_add(m.policy.max_age)
-                                    .saturating_add(1),
-                            );
+                            observe_expiry(p.observed, m.policy.max_age);
                         }
                     }
                 }
@@ -55,17 +63,12 @@ impl Monitor {
                 if id != CASH && balance != 0 {
                     keys.insert(Key::Asset(id));
                     if let Ok(asset) = core.asset(id) {
-                        deadline = deadline.min(
-                            asset
-                                .observed
-                                .saturating_add(asset.max_age)
-                                .saturating_add(1),
-                        );
+                        observe_expiry(asset.observed, asset.max_age);
                     }
                 }
             }
         }
-        if deadline > now && deadline < u64::MAX {
+        if let Some(deadline) = deadline {
             keys.insert(Key::Expiry(deadline));
         }
         for key in &keys {

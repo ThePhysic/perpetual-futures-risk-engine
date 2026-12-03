@@ -1,11 +1,13 @@
 """Integration contracts through the real C++ book, Rust authority and SQLite gateway."""
 import csv
+from concurrent.futures import ThreadPoolExecutor
 import json
 import sqlite3
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from threading import Barrier
 import time
 import unittest
 
@@ -132,6 +134,23 @@ class Gateway(unittest.TestCase):
         cancel = self.request({"Cancel":dict(account=1,market=1,order=maker["action"]["Limit"]["order"])})
         self.assertTrue(self.submit(cancel)[0]["accepted"])
 
+    def test_monitor_expires_at_last_representable_tick(self):
+        last = 2**64-1
+        for observed in (last-101, last-100):
+            # Test separate clocks. Both observations are fresh at the preceding tick.
+            with self.subTest(observed=observed):
+                self.db = Path(self.tmp.name) / f"boundary-{observed}.sqlite"
+                self.setup_market()
+                self.submit(self.order(1,1,990))
+                quote = self.request({"State":{"Price":{"market":1,"observation":{
+                    "sequence":2,"observed":observed,"mark":1000,"index":1000}}}},at=last-1)
+                self.assertTrue(self.submit(quote)[0]["accepted"])
+                self.assertIn("Ok", self.state()["health"]["1"])
+                tick = self.request({"State":{"FundInsurance":{"amount":1}}},at=last)
+                self.assertTrue(self.submit(tick)[0]["accepted"])
+                self.assertEqual("Err" in self.state()["health"]["1"], observed==last-101)
+                subprocess.run([EXE,"verify",self.db],check=True,stdout=subprocess.DEVNULL)
+
     def test_feed_outage_preserves_sequence_without_advancing_source_time(self):
         self.setup_market()
         def batch(seq, source_time, receipt_time, missing=False):
@@ -215,10 +234,70 @@ class Gateway(unittest.TestCase):
         self.assertNotEqual(result.returncode,0)
         self.assertIn("divergence",result.stderr)
         with sqlite3.connect(self.db) as db:
-            db.execute("PRAGMA user_version=2")
+            db.execute("PRAGMA user_version=999")
         result = subprocess.run([EXE,"inspect",self.db],text=True,capture_output=True)
         self.assertNotEqual(result.returncode,0)
         self.assertIn("version",result.stderr)
+
+    def test_snapshot_publishes_one_complete_copy_under_competing_writers(self):
+        self.setup_market()
+        target = Path(self.tmp.name) / "checkpoint.sqlite"
+        processes = [subprocess.Popen([EXE,"snapshot",self.db,target],stdout=subprocess.PIPE,
+                                      stderr=subprocess.PIPE) for _ in range(2)]
+        for p in processes:
+            p.communicate(timeout=20)
+        self.assertEqual(sum(p.returncode==0 for p in processes),1)
+        self.assertEqual(json.loads(subprocess.check_output([EXE,"inspect",target])),self.state())
+        if sys.platform == "linux":
+            alias = target.with_suffix(".link")
+            missing = target.with_suffix(".missing")
+            alias.symlink_to(missing)
+            status = subprocess.run([EXE,"snapshot",self.db,alias],capture_output=True)
+            self.assertNotEqual(status.returncode,0)
+            self.assertFalse(missing.exists())
+            self.assertTrue(alias.is_symlink())
+
+    def test_v1_migration_preserves_decisions_and_uses_current_rules_on_append(self):
+        # V1 admitted a market whose minimum quantity exceeds its maximum order.
+        # A one-record journal has a manually checkable receipt and no cash postings.
+        config = tape(1000)[0][0]["action"]["State"]["Configure"]
+        config["policy"]["lot"] = config["policy"]["max_order"]+1
+        cmd = {"Configure":config}
+        old = self.request({"State":cmd})
+        receipt = dict(id=1,accepted=True,reason="OK",before=0,after=1,fills=[])
+        events = [dict(id=1,revision=1,now=0,command=cmd,postings=[])]
+        original = tuple(json.dumps(x,separators=(",",":")) for x in (old,receipt,events))
+        with sqlite3.connect(self.db) as db:
+            db.executescript("""PRAGMA application_id=0x50525031; PRAGMA user_version=1;
+                CREATE TABLE requests (seq INTEGER PRIMARY KEY,id TEXT NOT NULL UNIQUE,
+                request TEXT NOT NULL, receipt TEXT NOT NULL, events TEXT NOT NULL);""")
+            db.execute("INSERT INTO requests VALUES(1,'1',?,?,?)",original)
+        self.assertEqual(self.state()["revision"],1)
+        with sqlite3.connect(self.db) as db:
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0],1)
+        fresh = self.request({"State":{"Configure":dict(config,market=2)}})
+        replayed, new = self.submit(old,fresh)
+        self.assertEqual(replayed,receipt)
+        self.assertEqual((new["accepted"],new["reason"]),(False,"Invalid"))
+        with sqlite3.connect(self.db) as db:
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0],2)
+            self.assertEqual(db.execute("SELECT request,receipt,events FROM requests WHERE seq=1").fetchone(),original)
+            self.assertEqual(db.execute("SELECT rules FROM requests ORDER BY seq").fetchall(),[(1,),(2,)])
+        self.assertEqual(self.submit(fresh)[0],new)
+        subprocess.run([EXE,"verify",self.db],check=True,stdout=subprocess.DEVNULL)
+
+    def test_concurrent_writers_can_create_and_use_one_new_journal(self):
+        rows = [self.request({"State":{"FundInsurance":{"amount":1}}}) for _ in range(12)]
+        start = Barrier(len(rows))
+        def writer(row):
+            start.wait(timeout=10)
+            return subprocess.run([EXE,"run",self.db],input=json.dumps(row),
+                                  capture_output=True,text=True,timeout=25)
+        with ThreadPoolExecutor(max_workers=len(rows)) as workers:
+            for result in workers.map(writer,rows):
+                self.assertEqual(result.returncode,0,result.stderr)
+                self.assertTrue(json.loads(result.stdout)["accepted"])
+        self.assertEqual(self.state()["insurance"],len(rows))
 
 
 if __name__ == "__main__":

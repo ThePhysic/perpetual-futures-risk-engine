@@ -14,14 +14,14 @@ def load(directory):
     if ([r["id"] for r in requests] != [r["id"] for r in receipts]
             or len(requests) != run["final"]["sequence"]):
         raise ValueError(f"inconsistent request/receipt history in {directory}")
-    events = {e["revision"]: e for e in run["ledger"]}
     last = 0
     for r in receipts:
         if r["before"] != last or r["after"] < last or (not r["accepted"] and r["after"] != last):
             raise ValueError("discontinuous receipt history")
         last = r["after"]
-    if sorted(events) != list(range(1, last + 1)) or last != run["final"]["revision"]:
-        raise ValueError("incomplete financial journal")
+    if (len(run["ledger"]) != last or last != run["final"]["revision"]
+            or any(e["revision"] != i for i, e in enumerate(run["ledger"], start=1))):
+        raise ValueError("incomplete or misordered financial journal")
     return run
 
 
