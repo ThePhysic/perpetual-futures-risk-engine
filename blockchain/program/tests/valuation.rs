@@ -42,6 +42,17 @@ fn layout_and_time_boundaries() {
     assert_eq!(m.fresh(11), Err(Fault::Stale));
 }
 #[test]
+fn flat_debt_and_maintenance_equality_are_ineligible_for_liquidation() {
+    let m = market();
+    let mut t = trader();
+    t.cash = -1;
+    assert!(!t.health(&m).unwrap().liquidation_eligible());
+    t.fill(1, 100, &m).unwrap();
+    assert!(t.health(&m).unwrap().liquidation_eligible());
+    t.cash = 10;
+    assert!(!t.health(&m).unwrap().liquidation_eligible());
+}
+#[test]
 fn mark_and_funding_conserve_opposite_positions_at_all_sampled_prices() {
     for qty in 1..=12 {
         for rate_step in [-10, 0, 10] {

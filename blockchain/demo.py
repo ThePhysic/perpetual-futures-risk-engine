@@ -81,10 +81,14 @@ def exercise(rpc, pid, indexer, tmp):
     def mark_ix(price):
         return admin_ix(4, "qQ", price, rpc.call("getSlot", [{"commitment":"confirmed"}]))
 
-    def snapshot(expected_slot):
+    def snapshot(expected_slot, reverse=False):
         rpc.wait_finalized(expected_slot)
-        subprocess.run([str(indexer), "once", rpc.url, str(tmp / "index.json"), str(pid), str(m), str(a), str(b)],
+        unrelated = tmp / "index.pending"
+        unrelated.write_text("separate operator file")
+        registered = (b, a) if reverse else (a, b)
+        subprocess.run([str(indexer), "once", rpc.url, str(tmp / "index.json"), str(pid), str(m), *map(str, registered)],
                        check=True, capture_output=True, text=True)
+        assert unrelated.read_text() == "separate operator file"
         return json.loads((tmp / "index.json").read_text())
 
     for i, deposit in enumerate((25_000_000, 50_000_000)):
@@ -128,10 +132,11 @@ def exercise(rpc, pid, indexer, tmp):
     rpc.send("settle long funding", [Instruction(pid, pack(7, "QQ", 3, 3), [meta(m), meta(a, write=True)])])
     reject("reject duplicate funding settlement", Instruction(pid, pack(7, "QQ", 4, 3), [meta(m), meta(a, write=True)]), 7)
     slot = rpc.send("publish adverse mark", [mark_ix(8_000_000)])
-    recovered = snapshot(slot)
+    recovered = snapshot(slot, reverse=True)
     health = recovered["state"]["traders"][str(a)]
     assert (health["equity"], health["maintenance"], health["liquidation_eligible"]) == (3_900_000, 8_000_000, True)
     assert len(recovered["reconciliation"]["changes"]) == 3
+    reject("reject voluntary close that deepens maintenance deficit", fill_ix(-1, 7_200_000), 4)
 
     rpc.send("partial liquidation", [fill_ix(-5, 7_900_000, True)])
     assert account_values()[1][0][1:4] == (13_360_500, 5, 50_000_000)

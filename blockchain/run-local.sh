@@ -13,5 +13,6 @@ else
     blockchain/.local/venv/bin/python -m pip install solders==0.26.0
     python=(blockchain/.local/venv/bin/python)
 fi
+"${python[@]}" -m unittest discover -s blockchain -p test_local_rpc.py
 "${python[@]}" blockchain/demo.py --program blockchain/.local/deploy/perp_local_margin.so \
     --indexer "$CARGO_TARGET_DIR/debug/perp-local-index" --output "$report"

@@ -63,7 +63,7 @@ fn observe(url: &str, program: &str, keys: &[String], minimum: u64) -> Result<Va
             "owner":pkey(&t.owner), "revision":t.revision,"qty":t.qty,"basis":t.basis,"cash":t.cash,
             "funding_index":t.funding_index,"pending_funding":h.pending_funding,"unrealized":h.unrealized,
             "equity":h.equity,"initial":h.initial,"maintenance":h.maintenance,
-            "liquidation_eligible": m.fresh(slot).is_ok() && h.equity < h.maintenance,
+            "liquidation_eligible": m.fresh(slot).is_ok() && h.liquidation_eligible(),
         }));
     }
     Ok(
@@ -76,11 +76,13 @@ fn observe(url: &str, program: &str, keys: &[String], minimum: u64) -> Result<Va
 }
 
 fn reconcile(url: &str, path: &Path, program: &str, keys: &[String]) -> Result<()> {
+    let mut lock_path = path.as_os_str().to_owned();
+    lock_path.push(".lock");
     let file = OpenOptions::new()
         .create(true)
         .truncate(false)
         .write(true)
-        .open(path.with_extension("lock"))?;
+        .open(lock_path)?;
     file.try_lock_exclusive()?;
     let genesis = rpc(url, "getGenesisHash", json!([]))?;
     let binding = json!({"schema":1,"genesis":genesis,"program":program,"accounts":keys});
@@ -91,7 +93,18 @@ fn reconcile(url: &str, path: &Path, program: &str, keys: &[String]) -> Result<(
     };
     let mut min_slot = 0;
     if let Some(previous) = &old {
-        if previous["binding"] != binding {
+        // Older checkpoints kept the caller's trader order. Market identity
+        // is positional, but changing the order of the trader set is harmless.
+        let mut previous_binding = previous["binding"].clone();
+        let accounts = previous_binding
+            .get_mut("accounts")
+            .and_then(Value::as_array_mut)
+            .ok_or("bad checkpoint account list")?;
+        if accounts.is_empty() || accounts.iter().any(|key| !key.is_string()) {
+            return Err("bad checkpoint account list".into());
+        }
+        accounts[1..].sort_unstable_by(|a, b| a.as_str().cmp(&b.as_str()));
+        if previous_binding != binding {
             return Err("checkpoint belongs to a different cluster or account set".into());
         }
         min_slot = previous["state"]["slot"]
@@ -99,6 +112,9 @@ fn reconcile(url: &str, path: &Path, program: &str, keys: &[String]) -> Result<(
             .ok_or("bad checkpoint slot")?;
     }
     let state = observe(url, program, keys, min_slot)?;
+    if rpc(url, "getGenesisHash", json!([]))? != genesis {
+        return Err("local cluster changed while observing accounts".into());
+    }
     let mut differences = vec![];
     if let Some(previous) = &old {
         let before = &previous["state"];
@@ -113,17 +129,15 @@ fn reconcile(url: &str, path: &Path, program: &str, keys: &[String]) -> Result<(
     }
     let checkpoint = json!({"binding":binding,"state":state,"reconciliation":{"from_slot":min_slot,
         "to_slot":state["slot"],"changes":differences,"initialized":old.is_none()}});
-    let temp = path.with_extension("pending");
-    let mut dst = File::create(&temp)?;
+    let directory = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    let mut dst = tempfile::NamedTempFile::new_in(directory)?;
     writeln!(dst, "{}", serde_json::to_string_pretty(&checkpoint)?)?;
-    dst.sync_all()?;
-    fs::rename(&temp, path)?;
-    File::open(
-        path.parent()
-            .filter(|p| !p.as_os_str().is_empty())
-            .unwrap_or(Path::new(".")),
-    )?
-    .sync_all()?;
+    dst.as_file().sync_all()?;
+    dst.persist(path)?;
+    File::open(directory)?.sync_all()?;
     println!("{}", checkpoint["reconciliation"]);
     Ok(())
 }
@@ -139,12 +153,13 @@ fn main() -> Result<()> {
     if port == 0 {
         return Err("invalid port".into());
     }
-    let keys = &args[4..];
+    let mut keys = args[4..].to_vec();
     if keys.len() > 100 || keys.iter().collect::<BTreeSet<_>>().len() != keys.len() {
         return Err("invalid account set".into());
     }
+    keys[1..].sort_unstable();
     loop {
-        let result = reconcile(&args[1], Path::new(&args[2]), &args[3], keys);
+        let result = reconcile(&args[1], Path::new(&args[2]), &args[3], &keys);
         if args[0] == "once" {
             return result;
         }

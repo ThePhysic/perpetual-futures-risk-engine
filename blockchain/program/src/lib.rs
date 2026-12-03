@@ -124,6 +124,14 @@ pub struct Health {
     pub pending_funding: i64,
 }
 
+impl Health {
+    pub fn liquidation_eligible(&self) -> bool {
+        // A valid positive maintenance rate gives every open position a
+        // positive requirement. A flat debtor has no exposure left to close.
+        self.maintenance > 0 && self.equity < self.maintenance
+    }
+}
+
 impl Market {
     pub fn fresh(&self, slot: u64) -> Result<(), Fault> {
         if slot

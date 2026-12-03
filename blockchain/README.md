@@ -23,7 +23,7 @@ The script compiles the ELF, installs it into a fresh validator genesis with upg
 
 ### Dependency checks
 
-The SBF program uses Pinocchio 0.9.3 for the entrypoint, account borrows, clock and PDA syscalls, and pinocchio-token 0.4.0 for legacy SPL account decoding and checked transfers. The native indexer depends on the program's state layout and valuation with its transaction processor feature disabled. This leaves validator bindings out of the native indexing process. The SBF and indexer lockfiles contain 24 and 36 packages respectively at this revision. Audit both complete lockfiles, including build-time and target-specific dependencies, with warnings denied.
+The SBF program uses Pinocchio 0.9.3 for the entrypoint, account borrows, clock and PDA syscalls, and pinocchio-token 0.4.0 for legacy SPL account decoding and checked transfers. The native indexer depends on the program's state layout and valuation with its transaction processor feature disabled. This leaves validator bindings out of the native indexing process. The SBF and indexer lockfiles contain 24 and 47 packages respectively at this revision. Audit both complete lockfiles, including build-time and target-specific dependencies, with warnings denied.
 
 ```bash
 cargo audit --deny warnings --file blockchain/program/Cargo.lock
@@ -47,7 +47,7 @@ The bounded market uses a one-unit contract multiplier and settlement atoms wort
 
 An authorized, test-only source controls the mark, bounded funding rates, configuration, and matched fills. This authority must report observations truthfully, select genuine counterparties, and sequence trades fairly. Oracle updates include the source observation slot. The program checks freshness against the transaction clock, enforces monotonic observations, and rejects future observations. The rate can change by a signed funding increment of up to 100 basis points once per slot. This accelerated interval exercises the cumulative index in a local test. Market initialization specifies the oracle lifetime. Configuration requires `0 < maintenance < initial <= 10000` in basis points, and fees of 0–100 bps.
 
-Trades specify both trader revisions, the market revision and the next contiguous fill number. Funding and fees are applied to both sides before the projected positions are checked. A risk-increasing fill requires equity at least equal to initial margin. A distressed trader may reduce without crossing zero when initial-margin headroom improves or stays equal. A liquidation fill requires the target strictly below maintenance and a reduction in its absolute exposure. The counterparty is subject to ordinary risk checks. Fill prices are constrained to a band of ±10% around a fresh mark. Withdrawals require settled cash, freshness, and sufficient projected initial-margin collateral after excluding positive unrealized trading P&L. Deposits remain possible with expired marks. A replay, invalid authorization, bad valuation or arithmetic error causes the transaction to roll back. The harness checks byte-for-byte protocol and token state on rejected operations. Network fees are separately visible in the receipt.
+Trades specify both trader revisions, the market revision and the next contiguous fill number. Funding and fees are applied to both sides before the projected positions are checked. A risk-increasing fill requires equity at least equal to initial margin. A distressed trader may reduce without crossing zero when maintenance headroom improves or stays equal. Trading fees and execution losses enter this comparison. A liquidation fill requires the target strictly below maintenance and a reduction in its absolute exposure. The counterparty is subject to ordinary risk checks. Fill prices are constrained to a band of ±10% around a fresh mark. Withdrawals require settled cash, freshness, and sufficient projected initial-margin collateral after excluding positive unrealized trading P&L. Deposits remain possible with expired marks. A replay, invalid authorization, bad valuation or arithmetic error causes the transaction to roll back. The harness checks byte-for-byte protocol and token state on rejected operations. Network fees are separately visible in the receipt.
 
 ## Indexing and recovery
 
@@ -59,9 +59,9 @@ Signed instruction -> Local validator -> Committed program and SPL account state
                               Rust indexer -> local durable checkpoint
 ```
 
-`perp-local-index once|watch URL CHECKPOINT PROGRAM MARKET TRADER...` accepts a loopback HTTP RPC endpoint. Each poll reads a single explicitly registered group of up to 100 accounts at one finalized context slot, verifies owners, discriminators and market relationships, then recomputes equity and margin. The checkpoint binds the projection to its genesis hash, program, and account set. A lock serializes writers. A minimum context slot prevents regression. A successful poll writes a temporary file, flushes it, atomically replaces the checkpoint, and synchronizes its parent directory. A watch process emits structured diagnostics and retries transient errors. Read health together with the observed slot and freshness flag.
+`perp-local-index once|watch URL CHECKPOINT PROGRAM MARKET TRADER...` accepts a loopback HTTP RPC endpoint. Each poll reads a single explicitly registered group of up to 100 accounts at one finalized context slot, verifies owners, discriminators and market relationships, then recomputes equity and margin. The checkpoint binds the projection to its genesis hash, program, and account set. A lock serializes writers. A minimum context slot prevents regression. Reordering registered traders preserves the binding. The reader checks the validator genesis again after fetching the snapshot. A successful poll creates a unique temporary file in the destination directory, flushes it, atomically replaces the checkpoint, and synchronizes its parent directory. A watch process emits structured diagnostics and retries transient errors. Read health together with the observed slot and freshness flag.
 
-The demo checkpoints the opened positions, stops indexing, changes funding and the mark, and restarts from the previous checkpoint. Its output records old and authoritative values for each changed account. A repeated observation with unchanged financial state produces an empty difference set. The checkpoint gives current state and the most recent reconciliation. Full event history requires the retained validator ledger or a separate archival source. Finalized single-validator recovery exercises missed observations and does not reproduce multi-validator forks. The signed client resolves a deliberately lost submission response using the transaction signature computed before send. An unresolved outcome leaves that identifier available for investigation.
+The demo checkpoints the opened positions, stops indexing, changes funding and the mark, and restarts from the previous checkpoint. Its output records old and authoritative values for each changed account. A repeated observation with unchanged financial state produces an empty difference set. The checkpoint gives current state and the most recent reconciliation. Full event history requires the retained validator ledger or a separate archival source. Finalized single-validator recovery exercises missed observations and does not reproduce multi-validator forks. The signed client resolves a deliberately lost submission response by looking up the previously signed transaction at finalized commitment. Temporary lookup failures retry that same signature until the observation deadline. An unresolved outcome leaves that identifier available for investigation.
 
 ## Scope and evidence
 
@@ -71,17 +71,17 @@ The demonstration includes independent shared cases for long and short partial c
 
 ### Recorded run
 
-Agave 2.3.13 processed 38 signed transactions, including 13 expected rejections. Each example below includes the entire transaction and its compute-budget instruction. Account counts include the fee payer and program IDs. Deposits and withdrawals require the owner and the fee payer to sign, and charge two signature fees.
+Agave 2.3.13 processed 39 signed transactions, including 14 expected rejections. Each example below includes the entire transaction and its compute-budget instruction. Account counts include the fee payer and program IDs. Deposits and withdrawals require the owner and the fee payer to sign, and charge two signature fees.
 
 | Transaction | Compute units | Message accounts | Fee in lamports |
 | --- | ---: | ---: | ---: |
-| Deposit test collateral | 18,313 | 11 | 10,000 |
-| Open paired positions | 6,794 | 6 | 5,000 |
+| Deposit test collateral | 12,313 | 11 | 10,000 |
+| Open paired positions | 6,792 | 6 | 5,000 |
 | Settle funding for one trader | 1,373 | 5 | 5,000 |
 | Publish adverse mark | 1,185 | 4 | 5,000 |
 | Liquidate residual exposure | 7,790 | 6 | 5,000 |
-| Withdraw released collateral | 19,511 | 11 | 10,000 |
+| Withdraw released collateral | 13,511 | 11 | 10,000 |
 
-The long opened ten lots at 10 tokens per lot against a 25-token deposit. Trading fees and positive funding took its cash to 23.9. At a mark of 8 its equity was 3.9 against required maintenance of 8. Two liquidations of five lots each at 7.9 left the long with 2.821 tokens and the short with 71.821. The accrued fees of 0.358 reconcile the original 75-token vault. The indexer restored the missed changes between finalized slots 20 and 55. The signed submission response for the opening trade was deliberately discarded, and its unique committed transaction was found by signature.
+The long opened ten lots at 10 tokens per lot against a 25-token deposit. Trading fees and positive funding took its cash to 23.9. At a mark of 8 its equity was 3.9 against required maintenance of 8. Two liquidations of five lots each at 7.9 left the long with 2.821 tokens and the short with 71.821. The accrued fees of 0.358 reconcile the original 75-token vault. The indexer restored the missed changes between finalized slots 23 and 58. The signed submission response for the opening trade was deliberately discarded, and its unique committed transaction was found by signature.
 
 [Measured local validator results](evidence/local-validator.json) · [Program ABI](program/src/lib.rs) · [Account validation and transitions](program/src/processor.rs) · [RPC indexer](indexer/src/main.rs)

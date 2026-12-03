@@ -1,8 +1,8 @@
 """Minimal loopback-only RPC client for the signed, isolated Agave demonstration."""
 import base64
+import http.client
 import json
 import time
-import urllib.error
 import urllib.request
 
 from solders.compute_budget import set_compute_unit_limit
@@ -43,6 +43,22 @@ class LocalRpc:
             time.sleep(0.2)
         raise TimeoutError(f"slot {slot} did not finalize")
 
+    def wait_transaction(self, signature, commitment, timeout=60):
+        deadline = time.monotonic() + timeout
+        last_error = None
+        while True:
+            try:
+                result = self.call("getTransaction", [signature, {"commitment": commitment, "encoding": "json",
+                                               "maxSupportedTransactionVersion": 0}])
+            except (OSError, http.client.IncompleteRead, json.JSONDecodeError, RuntimeError) as exc:
+                last_error = exc
+                result = None
+            if result is not None:
+                return result
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"outcome unresolved; inspect signed transaction {signature}") from last_error
+            time.sleep(0.2)
+
     def send(self, label, instructions, signers=(), *, error=None, lose_response=False):
         recent = self.call("getLatestBlockhash", [{"commitment": "confirmed"}])["value"]
         # A distinct signed message proves protocol replay rejection beyond signature deduplication.
@@ -57,18 +73,11 @@ class LocalRpc:
             if lose_response:
                 raise TimeoutError("injected after successful RPC submission")
             if reply != signature:
-                raise RuntimeError("submission signature mismatch")
-        except (TimeoutError, urllib.error.URLError):
+                uncertain = True
+        except (OSError, http.client.IncompleteRead, json.JSONDecodeError):
             uncertain = True
-        for _ in range(300):
-            # The signed identity is known before submission. Never issue a new logical fill on timeout.
-            result = self.call("getTransaction", [signature, {"commitment": "confirmed", "encoding": "json",
-                                                              "maxSupportedTransactionVersion": 0}])
-            if result is not None:
-                break
-            time.sleep(0.2)
-        else:
-            raise TimeoutError(f"outcome unresolved; inspect signed transaction {signature}")
+        # Resolve an ambiguous submission against finalized state by its signed identity.
+        result = self.wait_transaction(signature, "finalized" if uncertain else "confirmed")
         data = result["meta"]
         err = data["err"]
         if error is None:

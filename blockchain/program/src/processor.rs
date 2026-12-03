@@ -88,8 +88,8 @@ fn risk_after(old: &Trader, updated: &Trader, m: &Market) -> ProgramResult {
     let before = old.health(m)?;
     require(
         reducing(old.qty, updated.qty)
-            && i128::from(after.equity) - i128::from(after.initial)
-                >= i128::from(before.equity) - i128::from(before.initial),
+            && i128::from(after.equity) - i128::from(after.maintenance)
+                >= i128::from(before.equity) - i128::from(before.maintenance),
         Fault::Margin,
     )
 }
@@ -340,7 +340,7 @@ fn process(pid: &Pubkey, accounts: &[AccountInfo], bytes: &[u8]) -> ProgramResul
             if liquidation {
                 let h = old_a.health(&m)?;
                 require(
-                    h.equity < h.maintenance && reducing(old_a.qty, a.qty),
+                    h.liquidation_eligible() && reducing(old_a.qty, a.qty),
                     Fault::Ineligible,
                 )?;
             } else {
