@@ -1,5 +1,9 @@
 # Project scope and acceptance criteria
 
+The derivatives extension adds portfolio-wide risk admission, deterministic perpetual settlement, historical policy evaluation and local Solana enforcement. Completion evidence includes actual ledger replay, out-of-sample calibration, execution-aware liquidation, finalized account reconciliation and measured native and SBF costs. The [project overview](README.md) links each criterion to its reproduction commands and results.
+
+## Original spot simulator
+
 Provide a locally operated, Linux-oriented C++20 event-processing engine whose main workload is a miniature electronic exchange. A single authoritative writer owns the book and simulated accounts; terminal, file, and benchmark modes use the same business engine.
 
 The implemented scope is judged by observable behavior and reproducible evidence:

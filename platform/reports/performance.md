@@ -71,4 +71,3 @@ cargo test --locked --manifest-path risk-core/Cargo.toml --all-features
 ```
 
 For the pre-optimization version, run the same benchmark from a detached checkout of `bd3f747`. This revision contains the benchmark, native gateway, and full-state price staging. The original matching-only baseline has its own rebuild and profiling instructions. [Original simulator methodology](../../docs/PERFORMANCE.md)
-

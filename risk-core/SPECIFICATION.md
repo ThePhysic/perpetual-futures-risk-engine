@@ -52,4 +52,3 @@ cargo clippy --manifest-path risk-core/Cargo.toml --locked --all-targets --all-f
 ```
 
 Shared vector files cover rounded fees, progressive tiers, long and short positions, reversal, funding and overflow. The test suite separately enumerates signed position symmetry and marked-value conservation through partial fills. The account scenarios exercise stateful atomic rollback, oracle invalidation, isolated collateral, duplicate funding, liquidation and replay.
-

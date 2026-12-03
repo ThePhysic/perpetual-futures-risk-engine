@@ -1,88 +1,69 @@
-# High-Performance Trading Simulator
+# Perpetual Futures Trading & Portfolio Risk Engine
 
-[![CI](https://github.com/ThePhysic/high-performance-trading-simulator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ThePhysic/high-performance-trading-simulator/actions/workflows/ci.yml)
+A local derivatives exchange simulator that matches orders in C++20, settles both counterparties in Rust, and explains account risk at each financial revision. A separate Solana program enforces a bounded version of the rules against real local-validator accounts and SPL test collateral.
 
-A Linux-oriented **C++20 event-processing and exchange simulator** with one authoritative book writer, deterministic commands, and synthetic accounts/orders. It runs entirely from a terminal; native MSVC builds are also supported.
+In the flagship replay, an isolated trader deposited 1,600 quote atoms and bought ten contracts at 1,000. Funding and fees reduced equity to 1,580 before the mark fell to 800. The book offered only three lots at 790. The next liquidation attempt found no bid. Seven lots eventually executed at 760. After liquidation fees and insurance coverage, the ledger retained a 689-atom uncovered loss. Replaying the same requests with 22% initial margin admitted five lots and left 350 atoms of maintenance headroom after the shock. [Recorded decisions and fills](platform/reports/stress.json)
 
-The engineering focus is price-time/FIFO matching, coherent risk/accounting invariants, exact replay, bounded backpressure, and a measured formatting optimization that preserves every canonical output byte.
+## Run the demonstration
 
-## Measured serialization optimization
-
-Replacing stream-based canonical formatting with direct string appends and integer `to_chars` improved these recorded **synthetic, direct-mode, in-process** results. The matching algorithm did not change.
-
-| Profile | Baseline commands/s | Candidate commands/s | Ratio |
-|---|---:|---:|---:|
-| crossing | 331,669 | 548,819 | 1.655× |
-| cancel | 403,400 | 770,497 | 1.910× |
-| mixed | 396,486 | 677,853 | 1.710× |
-
-Means of **five interleaved measured repetitions per implementation**, 100,000 commands/run, seed 42, GNU C++ 15.2 `RelWithDebInfo` (`-O2 -g -DNDEBUG`, frame pointers), Ubuntu 26.04 under WSL2, AMD Ryzen 9 7940HS. The timed interval includes processing, canonical serialization, and trace hashing; it excludes input parsing, final-state generation, network transport, and durable output. The shared host was not isolated or pinned. These are not live-feed results, bare-metal latency guarantees, or universal speedups.
-
-[Experiment and tradeoffs](reports/linux/SERIALIZATION_EXPERIMENT.md) · [Raw samples and variability](reports/linux/serialization-comparison.json) · [Timing boundaries](docs/PERFORMANCE.md)
-
-## Build, test, and replay
-
-Prerequisites: CMake 3.20+, a C++20 compiler, thread support, and Python 3.10+. From a fresh Linux checkout:
+From the repository root on Linux or WSL, use Rust with Cargo, a C++20 compiler and Python 3.11 or newer. The output directory must be fresh so each experiment starts from its specified genesis.
 
 ```sh
-git clone https://github.com/ThePhysic/high-performance-trading-simulator.git
-cd high-performance-trading-simulator
-cmake -S . -B build/debug -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON
-cmake --build build/debug --parallel 2
-ctest --test-dir build/debug --output-on-failure
-
-mkdir -p build/demo
-./build/debug/hpts run --config examples/accounts.cfg --input examples/demo.commands --output build/demo/events.txt --state build/demo/state.txt --journal build/demo/journal.txt
-./build/debug/hpts replay --journal build/demo/journal.txt --expect build/demo/events.txt --expect-state build/demo/state.txt
-./build/debug/hpts interactive --config examples/accounts.cfg
+cargo build --release --locked --manifest-path platform/Cargo.toml --bin perp-platform
+venue=platform/target/release/perp-platform
+run=$(mktemp -d)
+python3 platform/examples/stress.py "$venue" "$run/stress"
+python3 platform/report.py "$run/stress"
+python3 platform/examples/margin_modes.py "$venue"
+"$venue" inspect "$run/stress/baseline/venue.sqlite"
+"$venue" ledger "$run/stress/baseline/venue.sqlite"
+"$venue" verify "$run/stress/baseline/venue.sqlite"
 ```
 
-The recorded demo output is:
+The run writes requests, receipts, journal snapshots, positions, health breakdowns and insurance outcomes for both policies. It restarts each scenario from its pre-shock snapshot, compares final account state, and retries every request to check idempotency. For hypothetical orders and withdrawals, use `preview` with a new request ID. [Operator commands and recovery model](platform/OPERATIONS.md)
 
-```text
-processed=22 trace_digest=2fd7789a4a51cdad state_digest=994dfc9066d8a373
-replay verified: commands=22 trace_digest=2fd7789a4a51cdad state_digest=994dfc9066d8a373
-```
-
-The 22 commands exercise partial fills/FIFO, replacement, cancellation, risk rejection, and kill-switch transitions. Replay checks exact event/state bytes and a complete journal containing configuration, ordered commands, and a completion footer. Output files are overwritten; keep generated work under ignored `build/` directories. [Full command reference](docs/USAGE.md).
-
-## How it works
+## Architecture
 
 ```mermaid
 flowchart LR
-    I["Interactive / file commands"] --> P["Parse and validate"]
-    P --> E["Sequenced single-writer engine"]
-    J["Replay journal: config + commands"] --> E
-    E --> O["Canonical events + final state"]
-    O --> R["Exact replay comparison"]
+    D[Historical data] --> P[Versioned market policies]
+    P --> S[Simulator writer]
+    O[Orders and market observations] --> S
+    S --> B[C++20 price-time book]
+    B -->|Staged FIFO fills| R[Rust financial core]
+    R -->|Portfolio decision| B
+    S --> J[SQLite financial journal]
+    J --> V[Indexed portfolio risk and replay]
+    R -->|Bounded arithmetic| L[Local Solana margin program]
+    L -->|Finalized account snapshots| I[Rust reconciliation service]
 ```
 
-File and interactive modes execute directly. Queued benchmarks put bounded ingress and egress handoffs around the same writer and serializer. Queues use **mutexes and condition variables**; full queues apply blocking backpressure.
+The simulator journal is authoritative for simulated portfolios. Committed Solana accounts are authoritative for the local protocol. Shared arithmetic and independent financial test vectors connect the two environments. Each can run independently.
 
-- Ordered price maps select the best price; per-price FIFO lists preserve time priority. Order-ID lookup is `O(log N)`, and removal of a known FIFO node is `O(1)`.
-- Risk reservations and match effects are prepared before domain-state commit; invalid replacements preserve the original order and priority.
-- Identity ledgers never evict IDs. Explicit capacity rejections bound finite sessions, with the exact policy documented in [Design](docs/DESIGN.md).
-- One book writer makes ordering and ownership inspectable. Specialized lock-free matching and custom allocators were not needed to establish these behaviors.
-
-## Correctness and verification
-
-The existing CTest targets check matching/risk contracts against an independent reference model, 16 seeds × 1,200 stateful commands with invariants, exact replay, integer/escaping extremes, bounded queues with 8,000 concurrent items, and CLI failures including malformed inputs and broken output streams.
-
-Recorded Linux Debug/Release, ASan/UBSan, TSan, and native MSVC Release results are retained in the [validation record](reports/VALIDATION.md). Hosted checks run through [GitHub Actions](https://github.com/ThePhysic/high-performance-trading-simulator/actions/workflows/ci.yml); their current results are separate from the recorded performance experiment. [CI configuration](.github/workflows/ci.yml).
-
-## Boundaries
-
-One simulated instrument (`SIM`), integer tick prices/unit quantities, and synthetic balances. **No live trading, real funds, profitability claims, network ingress, or durable crash recovery.** No guaranteed throughput/latency or production-exchange certification. There is no frontend, strategy research, or cloud service.
-
-## Documentation
-
-| Document | Purpose |
+| Engineering question | Implementation and evidence |
 |---|---|
-| [Usage](docs/USAGE.md) | Build, terminal commands, configuration, journal/replay, and errors |
-| [Design](docs/DESIGN.md) | Matching/risk rules, ownership, capacities, atomicity, and canonical schema |
-| [Performance](docs/PERFORMANCE.md) | Metric boundaries, workload methodology, and Linux profiling |
-| [Tooling](tools/README.md) | Generator, benchmark suite, and validation helper options |
-| [Validation](reports/VALIDATION.md) | Actual verification evidence and known limitations |
-| [CI](docs/CI.md) | Hosted build/test matrix and status links |
+| Can a trader increase exposure or withdraw? | Initial and maintenance headroom, cross and isolated allocations, multi-asset haircuts, open-order reservations, progressive tiers, market limits and stale-price restrictions. [Accounting and margin specification](risk-core/SPECIFICATION.md) |
+| What survives a crash or a racing request? | Serialized, idempotent admission with durable receipts and postings. Fault tests exercise simultaneous withdrawals, a failed append, an unseen acknowledgment and a stale maker. [Gateway integration tests](platform/tests/test_gateway.py) |
+| Where does a cross-market loss go? | With identical fills and 1,600 collateral atoms, the cross portfolio retained both positions. Isolation preserved the other market's 295 atoms of withdrawal capacity while the distressed allocation exhausted its collateral. [Same-portfolio comparison](platform/reports/margin-modes.md) · [Liquidation investigation](platform/reports/margin-modes-operator.md) |
+| How should a new market be configured? | Historical BTC, EUR and CHF observations, tail loss and liquidity estimates, frozen policies, held-out evaluation and listing dispositions. [Calibration and data provenance](research/README.md) |
+| Can a frozen policy be replayed through the real book? | Dated held-out BTC marks drive limit orders, a maintenance breach and liquidation with explicit scenario liquidity. Independent runs agree on receipts, ledger entries and ending state. [Historical execution replay](research/results/historical-replay.md) |
+| What does stronger margin buy? | In 5,836 modeled BTC episodes, collateral per $100 gross rose from $10.00 to $21.05. Maintenance breaches rose from 194 to 266 while uncovered loss fell from $31,690 to $330. Execution costs and fills in this study are modeled. [Policy comparison and limitations](research/results/REPORT.md) |
+| Does the chain independently enforce risk? | Signed paired fills, margin-gated test-token withdrawals, funding and liquidation. The local validator exercised rollback on rejected instructions. A stopped indexer recovered missed observations from finalized accounts. [Solana architecture and measured transactions](blockchain/README.md) |
+| Where is computation spent? | Timed pre-trade checks, paired fills, C++ integration and exposure-indexed repricing, with full recomputation as the correctness reference. [Native performance measurements](platform/reports/performance.md) |
 
-[Public scope](GOAL.md) · [Historical requirements](docs/requirements/README.md)
+## Verify and reproduce
+
+```sh
+bash tools/validate_perpetuals.sh
+cmake -S . -B build/spot -DCMAKE_BUILD_TYPE=Release
+cmake --build build/spot --parallel
+ctest --test-dir build/spot --output-on-failure
+```
+
+The native validation runs financial invariants and reference vectors, C++/Rust gateway and crash-recovery cases, both policy replays and the calibration study. It imports the research configurations through the simulator API. For the local chain demonstration, install the pinned Agave tools and run `bash blockchain/run-local.sh`. The validator creates fresh local accounts and reports transaction signatures, compute units, fees and finalized state. [Local chain reproduction](blockchain/README.md)
+
+## Existing trading simulator
+
+The original `hpts` binary remains the spot execution and replay entry point. Its price-time matching, self-trade checks, order identities and bounded queues underlie the derivatives extension. Existing spot benchmarks measure a different workload from the portfolio risk benchmarks. [CLI and replay format](docs/USAGE.md) · [Execution design](docs/DESIGN.md) · [Original serialization experiment](reports/linux/SERIALIZATION_EXPERIMENT.md) · [Spot validation](reports/VALIDATION.md)
+
+All evidence comes from local simulation, historical observations or labeled synthetic experiments. Calibration depends on the observed regime and the stated liquidity assumptions. The on-chain demonstration trusts a local pricing and matching authority and uses test tokens. Security and economic validation for real funds are outside the project scope.
