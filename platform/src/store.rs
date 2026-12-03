@@ -54,21 +54,42 @@ pub struct Store {
 
 impl Store {
     pub fn open(path: &Path) -> StoreResult<Self> {
-        let db = Connection::open(path)?;
+        let mut db = Connection::open(path)?;
         db.busy_timeout(Duration::from_secs(15))?;
-        db.execute_batch(
-            "PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
-            CREATE TABLE IF NOT EXISTS requests (
+        let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let empty: bool =
+            tx.query_row("SELECT NOT EXISTS(SELECT 1 FROM sqlite_schema)", [], |r| {
+                r.get(0)
+            })?;
+        if empty {
+            tx.execute_batch(
+                "CREATE TABLE requests (
                 seq INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, request TEXT NOT NULL,
                 receipt TEXT NOT NULL, events TEXT NOT NULL
-            );",
-        )?;
+            );
+            PRAGMA application_id=0x50525031;
+            PRAGMA user_version=1;",
+            )?;
+        }
+        Self::check_schema(&tx)?;
+        tx.commit()?;
+        db.execute_batch("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;")?;
         Self::load(db)
+    }
+
+    fn check_schema(db: &Connection) -> StoreResult<()> {
+        let id: i64 = db.query_row("PRAGMA application_id", [], |r| r.get(0))?;
+        let version: i64 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
+        if id != 0x50525031 || version != 1 {
+            return Err("unrecognized journal or financial protocol version".into());
+        }
+        Ok(())
     }
 
     pub fn read(path: &Path) -> StoreResult<Self> {
         let db = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
         db.busy_timeout(Duration::from_secs(15))?;
+        Self::check_schema(&db)?;
         Self::load(db)
     }
 
@@ -107,10 +128,26 @@ impl Store {
             return Err("preview requires a new request id".into());
         }
         let before = serde_json::to_value(&self.state.monitor.health)?;
+        let reservation = if let crate::Action::Limit(o) = request.action {
+            Some(self.venue().core().projected_order(
+                o.account,
+                o.order,
+                perp_risk_core::Order {
+                    market: o.market,
+                    qty: o.qty,
+                    limit: o.limit,
+                    reduce_only: o.reduce_only,
+                },
+                request.at,
+            ))
+        } else {
+            None
+        };
         let receipt = self.state.apply(request);
         Ok(
             serde_json::json!({"journal_sequence":sequence,"evaluated_at":request.at,
             "receipt":receipt,"health_before":before,"health_after":self.state.monitor.health,
+            "projected_resting_order_health":reservation,
             "market_context":self.state.venue.financial.markets()}),
         )
     }

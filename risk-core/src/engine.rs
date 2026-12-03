@@ -93,6 +93,27 @@ impl Engine {
         }
         self.state.health(account, now)
     }
+    /// Value the proposed reservation using the same margin formula as admission.
+    /// Matching, market lifecycle and exposure-limit decisions remain with the writer.
+    pub fn projected_order(
+        &self,
+        account: Id,
+        order_id: Id,
+        order: Order,
+        now: u64,
+    ) -> Result<Health> {
+        if now < self.now() {
+            return Err(Error::OutOfOrder);
+        }
+        if order_id == 0 || order.qty == 0 || order.limit <= 0 {
+            return Err(Error::Invalid);
+        }
+        let mut proposed = self.account(account)?.clone();
+        if proposed.orders.insert(order_id, order).is_some() {
+            return Err(Error::Duplicate);
+        }
+        evaluate(&proposed, &self.state.markets, &self.state.assets, now)
+    }
     pub fn apply(&mut self, id: Id, now: u64, cmd: Command) -> Result<()> {
         self.apply_batch(&[(id, now, cmd)])
     }

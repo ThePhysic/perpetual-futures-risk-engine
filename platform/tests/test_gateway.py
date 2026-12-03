@@ -158,6 +158,41 @@ class Gateway(unittest.TestCase):
         self.assertTrue(self.submit(row)[0]["accepted"])
         self.assertEqual(self.state()["accounts"]["1"]["balances"]["0"],1300)
 
+    def test_explain_rejected_request_and_price_based_funding(self):
+        self.setup_market()
+        q = self.order(1,30,1000)
+        candidate = Path(self.tmp.name) / "request.json"
+        candidate.write_text(json.dumps(q))
+        preview = json.loads(subprocess.check_output([EXE,"preview",self.db,candidate]))
+        self.assertEqual(preview["receipt"]["reason"],"Margin")
+        self.assertLess(preview["projected_resting_order_health"]["Ok"]["initial_headroom"],0)
+        self.assertEqual(preview["health_before"],preview["health_after"])
+        self.assertEqual(self.state()["accounts"]["1"]["orders"],{})
+        def quote(price):
+            return dict(asset_market=1,price=price,observed=10,confidence_bps=0)
+        feed = dict(market=1,sequence=2,reference_a=quote(998),reference_b=quote(1002),
+                    midpoint=quote(1010))
+        results = self.submit(self.request({"Observe":feed},at=10),
+                              self.request({"AccrueFunding":dict(market=1,interval=1)},at=10))
+        self.assertTrue(all(r["accepted"] for r in results),results)
+        self.assertEqual(self.state()["markets"]["1"]["funding_index"],10)
+
+    def test_verify_detects_divergent_posting_and_unknown_journal_version(self):
+        self.setup_market()
+        with sqlite3.connect(self.db) as db:
+            seq, encoded = db.execute("SELECT seq,events FROM requests WHERE request LIKE '%Deposit%' ORDER BY seq LIMIT 1").fetchone()
+            events = json.loads(encoded)
+            events[0]["postings"][0]["amount"] += 1
+            db.execute("UPDATE requests SET events=? WHERE seq=?",(json.dumps(events),seq))
+        result = subprocess.run([EXE,"verify",self.db],text=True,capture_output=True)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn("divergence",result.stderr)
+        with sqlite3.connect(self.db) as db:
+            db.execute("PRAGMA user_version=2")
+        result = subprocess.run([EXE,"inspect",self.db],text=True,capture_output=True)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn("version",result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

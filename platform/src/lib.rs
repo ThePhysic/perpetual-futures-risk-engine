@@ -138,7 +138,8 @@ impl Venue {
                 return Ok(vec![]);
             }
         };
-        self.financial
+        let market = self
+            .financial
             .market(order.market)
             .map_err(|e| e.to_string())?;
         let account = self
@@ -154,6 +155,11 @@ impl Venue {
             if account.status != Status::Liquidating
                 || health.maintenance_headroom >= 0
                 || q == 0
+                || order.qty == 0
+                || order.qty % market.policy.lot != 0
+                || order.limit <= 0
+                || order.limit % market.policy.tick != 0
+                || order.qty.unsigned_abs() > market.policy.max_order as u64
                 || q.signum() == order.qty.signum()
                 || order.qty.unsigned_abs() > q.unsigned_abs()
             {
