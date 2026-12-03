@@ -1,0 +1,25 @@
+[package]
+name = "perp-local-margin"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.84"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+borsh = { version = "=1.5.7", features = ["derive"] }
+perp-risk-core = { path = "../../risk-core", default-features = false }
+solana-program = { version = "=2.3.0", default-features = false }
+spl-token = { version = "=8.0.0", features = ["no-entrypoint"] }
+
+[profile.release]
+overflow-checks = true
+lto = "thin"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }
