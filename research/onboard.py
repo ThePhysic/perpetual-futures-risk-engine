@@ -2,9 +2,11 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 MAX = 2**63 - 1
+MAX_ID = 2**64 - 1
 MARKETS = {"BTC": 1, "EUR": 2, "CHF": 3}
 
 
@@ -13,11 +15,20 @@ def validate(candidate):
         raise ValueError(f"{candidate.get('asset')}: insufficient evidence for a simulator candidate")
     if candidate["controls"]["opening_state"] != "Pending":
         raise ValueError("candidate must enter pending state")
+    lot_size = candidate["units_per_lot"]
+    if (type(candidate["schema_version"]) is not int or candidate["schema_version"] != 1 or
+            candidate["quote_currency"] != "USD" or type(candidate["quote_atoms_per_usd"]) is not int or
+            candidate["quote_atoms_per_usd"] != 1_000_000 or type(lot_size) not in (int, float) or
+            lot_size <= 0 or (type(lot_size) is float and not math.isfinite(lot_size))):
+        raise ValueError("unexpected candidate schema or contract units")
     p = candidate["policy"]
-    integers = ("version", "multiplier", "tick", "lot", "max_order", "max_position",
-                "max_open_interest", "max_age", "funding_interval")
+    integers = ("multiplier", "tick", "lot", "max_order", "max_position", "max_open_interest")
     if any(type(p[k]) is not int or not 0 < p[k] <= MAX for k in integers):
         raise ValueError("invalid positive policy integer")
+    if type(p["version"]) is not int or p["version"] != 1:
+        raise ValueError("a newly listed market requires policy version 1")
+    if any(type(p[k]) is not int or not 0 < p[k] <= MAX_ID for k in ("max_age", "funding_interval")):
+        raise ValueError("invalid unsigned time interval")
     if not p["lot"] <= p["max_order"] <= p["max_position"] <= p["max_open_interest"]:
         raise ValueError("inconsistent size limits")
     for k in ("max_basis_bps", "max_funding_bps", "fee_bps", "liquidation_fee_bps"):
@@ -38,8 +49,8 @@ def validate(candidate):
 def export(markets, mapping=None):
     requests = []
     for asset, market in (MARKETS if mapping is None else mapping).items():
-        if type(market) is not int or not 0 < market <= MAX:
-            raise ValueError("market ID must be a positive signed 64-bit value")
+        if type(market) is not int or not 0 < market <= MAX_ID:
+            raise ValueError("market ID must be a positive unsigned 64-bit value")
         candidate = markets[asset]
         validate(candidate)
         if asset != candidate["asset"]:

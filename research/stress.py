@@ -1,10 +1,11 @@
 """Research experiments in USD. Deterministic integer settlement is tested separately."""
 from collections import defaultdict
 from dataclasses import dataclass, field
+from datetime import time, timedelta
 from math import ceil, floor
 from statistics import correlation
 
-from calibrate import BPS, END, ORIGIN
+from calibrate import BPS, END, utc
 
 STATIC = {"BTC": (1000, 500), "EUR": (200, 100), "CHF": (200, 100)}
 
@@ -22,10 +23,14 @@ def heldout(rows, profile, policy):
     """Independent episodes. Open at IM, test next mark; delayed full exit at second mark."""
     cost_bp = profile["research"]["half_spread_bps"]
     fee_bp = profile["policy"]["liquidation_fee_bps"] + profile["policy"]["fee_bps"]
+    effective = utc(profile["effective_utc"])
+    # These experiments have date-only entry marks. Start at the first whole
+    # UTC observation day covered by the policy, including a midnight effective date.
+    first_entry = (effective.date() + timedelta(days=effective.time() != time.min)).isoformat()
     metrics = defaultdict(float, episodes=0, breaches=0, insolvencies=0, im_exceedances=0)
     worst = None
     for a, b, c in zip(rows, rows[1:], rows[2:]):
-        if a.date < ORIGIN[:10] or c.date > END:
+        if a.date < first_entry or c.date > END:
             continue
         for fraction in (.25, .9):
             lots = max(1, floor(fraction * profile["policy"]["max_position"]))

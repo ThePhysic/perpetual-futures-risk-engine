@@ -12,7 +12,7 @@ At 16 seconds the venue rejected an additional one-lot order with `StalePrice`. 
 
 The ledger charged USD 0.728988 in trading fees and USD 1.585876 in liquidation fees to the trader. Insurance paid USD 21.585876, including its seed and the liquidation fee. The final uncovered loss is USD 18.909488.
 
-Two independent journals agreed on all 19 request receipts, 18 financial events, account state and risk results. Canonically sorted financial-event JSON has SHA-256 `31513758cd0ab9208c68a380f9e49ec9f98730d88bdb00770357aaf24e9fafd4`.
+Two independent journals agreed on all 19 request receipts, 18 financial events, account state and risk results. Canonically sorted financial-event JSON has SHA-256 `f90440ee21a2568219e8b2c25c68aecae6ef254db1e86fc141d2ad0831562735`.
 
 [Data rights and calibration](../README.md) · [Frozen market configurations](markets.json)
 

@@ -4,6 +4,7 @@ import math
 import tempfile
 import unittest
 from pathlib import Path
+from datetime import date, timedelta
 
 import calibrate
 import listing
@@ -30,6 +31,7 @@ class ResearchTests(unittest.TestCase):
     def test_signed_tail_fraction_and_gaps(self):
         self.assertAlmostEqual(calibrate.tail([10, 4, 1], .5), 8)
         self.assertAlmostEqual(calibrate.tail([-.5, -.3, -.1], 1), -.3)
+        self.assertEqual(calibrate.tail([1e308] * 4, .5), 1e308)
         rows = [calibrate.Mark(day, "", p) for day, p in [("2022-01-07", 100), ("2022-01-10", 110),
                                                            ("2022-01-11", 99)]]
         self.assertAlmostEqual(calibrate.returns(rows, 2)[0], -.01)
@@ -37,10 +39,12 @@ class ResearchTests(unittest.TestCase):
 
     def test_change_unpublished_marks_cannot_move_calibration(self):
         for k, rows in self.panel.items():
-            mutated = [r if r.release < calibrate.ORIGIN else calibrate.Mark(r.date, r.release, r.price * 1.7)
+            mutated = [r if r.release < calibrate.ORIGIN else calibrate.Mark(r.date, r.release, float("nan"))
                        for r in rows]
             self.assertEqual(calibrate.calibrate(k, mutated, self.liquidity), self.profiles[k])
         self.assertEqual(self.liquidity["sessions"], ["2021-01-01", "2021-07-01"])
+        with self.assertRaisesRegex(ValueError, "completed sessions"):
+            calibrate.calibrate("BTC", self.panel["BTC"], self.liquidity, "2021-06-01T00:00:00Z")
 
     def test_candidate_source_and_policy_gate(self):
         spec = {"asset": "AGRI-X", "source": "controlled fixture", "license": "project fixture",
@@ -57,6 +61,11 @@ class ResearchTests(unittest.TestCase):
         source = header + "".join(f"{r.date},{r.release},{r.price}\n" for r in self.panel["EUR"])
         ok = listing.assess(spec, source.encode(), calibrate.ORIGIN)
         self.assertEqual(json.loads(onboard.export(ok, {"AGRI-X": 4}))["id"], 4)
+        future = source + "2026-01-01,2026-01-02T00:00:00Z,unavailable\n"
+        self.assertEqual(listing.assess(spec, future.encode(), calibrate.ORIGIN)["AGRI-X"]["policy"],
+                         ok["AGRI-X"]["policy"])
+        spec["execution"]["units_per_lot"] = 1.e-8
+        self.assertEqual(listing.assess(spec, source.encode(), calibrate.ORIGIN)["AGRI-X"]["status"], "defer")
 
     def test_export_limits_and_identity(self):
         exported = list(map(json.loads, onboard.export(self.profiles).splitlines()))
@@ -69,6 +78,15 @@ class ResearchTests(unittest.TestCase):
             onboard.export(bad)
         with self.assertRaises(ValueError):
             onboard.export(self.profiles, {"BTC": 3, "EUR": 3})
+        bad = copy.deepcopy(self.profiles)
+        bad["BTC"]["policy"]["version"] = 2
+        with self.assertRaisesRegex(ValueError, "version 1"):
+            onboard.export(bad)
+        bad = copy.deepcopy(self.profiles)
+        bad["BTC"]["quote_atoms_per_usd"] = 100
+        with self.assertRaisesRegex(ValueError, "contract units"):
+            onboard.export(bad)
+        self.assertEqual(json.loads(onboard.export(self.profiles, {"BTC": 2**64 - 1}))["id"], 2**64 - 1)
 
     def test_no_future_p5_forecast(self):
         sample = {"schema_version": "1.0.0", "currency": "USD", "horizon": "one joint observed FX mark interval",
@@ -83,6 +101,18 @@ class ResearchTests(unittest.TestCase):
                 calibrate.p5_context(path, calibrate.ORIGIN)
             self.assertEqual(calibrate.p5_context(path, "2025-12-30T00:00:00Z")["es975_one_mark_long_usd"],
                              {"DEXUSEU": .01, "DEXSZUS": .01})
+            sample["profiles"]["DEXSZUS"]["es_loss_fraction"] = True
+            path.write_text(json.dumps(sample))
+            with self.assertRaisesRegex(ValueError, "expected shortfall"):
+                calibrate.p5_context(path, "2025-12-30T00:00:00Z")
+
+    def test_later_policy_is_first_scored_on_eligible_entry(self):
+        profile = copy.deepcopy(self.profiles["BTC"])
+        rows = [calibrate.Mark((date(2024, 1, 1) + timedelta(days=i)).isoformat(), "", 100)
+                for i in range(7)]
+        profile["effective_utc"] = "2024-01-03T09:00:00Z"
+        # Jan 4 and Jan 5 are the only full entry dates with two subsequent marks.
+        self.assertEqual(stress.heldout(rows, profile, "calibrated")["episodes"], 8)
 
     def test_synthetic_loss_waterfall_and_partial_execution(self):
         partial = stress.synthetic(self.profiles, "calibrated", "cross", "partial", "rebound")

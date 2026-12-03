@@ -9,12 +9,15 @@ import math
 import statistics
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from fractions import Fraction
 from pathlib import Path
 
 DATA = Path(__file__).with_name("data")
 ORIGIN = "2022-01-01T00:00:00Z"
 END = "2025-12-31"
 BPS = 10_000
+QUOTE_ATOMS = 1_000_000
+MAX_AMOUNT = 2**63 - 1
 
 
 def verified(data, expected):
@@ -77,10 +80,12 @@ def tail(values, mass=.01):
     total = mass * len(descending)
     count = math.floor(total)
     fraction = total - count
-    weighted = math.fsum(descending[:count])
+    # Normalize before summing so finite tail means remain representable even
+    # when the unnormalized sum would overflow the research float.
+    weighted = [value / total for value in descending[:count]]
     if fraction:
-        weighted += fraction * descending[count]
-    return weighted / total
+        weighted.append((fraction / total) * descending[count])
+    return math.fsum(weighted)
 
 
 def directional_es(rows, horizon):
@@ -100,19 +105,23 @@ def calibrate(asset, rows, book, origin=ORIGIN, assumptions=None):
     prior = None
     sample = []
     for row in rows:
-        mark_day, released = date.fromisoformat(row.date), utc(row.release)
+        released = utc(row.release)
+        if released >= boundary:
+            continue
+        mark_day = date.fromisoformat(row.date)
         if (not math.isfinite(row.price) or row.price <= 0 or (prior and mark_day <= prior) or
                 released.date() < mark_day):
             raise ValueError("invalid price, mark order or publication time")
         prior = mark_day
-        if released < boundary:
-            sample.append(row)
+        sample.append(row)
     if len(sample) < 501:
         return {"asset": asset, "status": "defer", "reason": "fewer than 500 eligible returns"}
     if boundary.date() - date.fromisoformat(sample[-1].date) > timedelta(days=30):
         return {"asset": asset, "status": "defer", "reason": "latest eligible mark over 30 days old"}
     one = directional_es(sample, 1)
     two = directional_es(sample, 2)
+    if max(*one.values(), *two.values()) >= 1:
+        return {"asset": asset, "status": "defer", "reason": "stress margin exceeds full notional"}
     # EUR/CHF lack a book. Their sizing and crossing inputs are transparent scenario budgets.
     if assumptions is not None:
         half_spread, tier_usd = assumptions["half_spread_bps"], assumptions["tier_usd"]
@@ -120,9 +129,12 @@ def calibrate(asset, rows, book, origin=ORIGIN, assumptions=None):
         lot, stale = assumptions["units_per_lot"], assumptions["max_age_seconds"]
         impact = assumptions["extra_impact_bps"]
         if (not all(type(n) is int and n > 0 for n in (half_spread, tier_usd, stale, impact)) or
-                not math.isfinite(lot) or lot <= 0 or not liquidity_source):
+                type(lot) not in (int, float) or lot <= 0 or (type(lot) is float and not math.isfinite(lot)) or
+                not isinstance(liquidity_source, str) or not liquidity_source.strip()):
             raise ValueError("invalid execution assumptions")
     elif asset == "BTC":
+        if not book["sessions"] or max(date.fromisoformat(day) for day in book["sessions"]) >= boundary.date():
+            raise ValueError("BTC liquidity requires completed sessions before the calibration boundary")
         half_spread = math.ceil(book["worst_daily_mean_crossing_bps"])
         tier_usd = max(1, math.floor(book["median_daily_bid_capacity_btc"] * sample[-1].price))
         liquidity_source = "Bitstamp BTC spot; displayed best bids from two 2021 sessions"
@@ -142,14 +154,22 @@ def calibrate(asset, rows, book, origin=ORIGIN, assumptions=None):
     # Additional per-unit cost budget for selling into deeper levels, based on assumed impact.
     if im + impact > BPS:
         return {"asset": asset, "status": "defer", "reason": "stress margin exceeds full notional"}
-    max_lots = math.floor(2 * tier_usd / (sample[-1].price * lot))
+    # Convert the dated mark into an integer-atom price before sizing. Rounding up
+    # makes the proposed position limit conservative at a fractional quote tick.
+    atom_price = Fraction(str(sample[-1].price)) * Fraction(str(lot)) * QUOTE_ATOMS
+    band_atoms = tier_usd * QUOTE_ATOMS
+    if not 1 <= atom_price <= MAX_AMOUNT or band_atoms >= MAX_AMOUNT or stale >= 2**64:
+        return {"asset": asset, "status": "defer", "reason": "price, tier or oracle age outside engine units"}
+    max_lots = 2 * band_atoms // math.ceil(atom_price)
     if max_lots < 1:
         return {"asset": asset, "status": "defer", "reason": "one lot exceeds size budget"}
+    if 4 * max_lots > MAX_AMOUNT or max_lots * math.ceil(atom_price) > MAX_AMOUNT:
+        return {"asset": asset, "status": "defer", "reason": "exposure exceeds the engine's integer range"}
     spec = {
         "schema_version": 1, "asset": asset, "status": "simulation_only", "effective_utc": origin,
-        "quote_currency": "USD", "quote_atoms_per_usd": 1_000_000, "units_per_lot": lot,
+        "quote_currency": "USD", "quote_atoms_per_usd": QUOTE_ATOMS, "units_per_lot": lot,
         "research": {"first_mark": sample[0].date, "last_mark": sample[-1].date,
-                     "latest_input_publication": max(r.release for r in sample),
+                     "latest_input_publication": max(sample, key=lambda r: utc(r.release)).release,
                      "intervals": len(sample) - 1, "last_price": sample[-1].price,
                      "sigma_one_mark": statistics.stdev(returns(sample, 1)), "es99_one_mark": one,
                      "es99_two_marks": two, "two_mark_intervals": len(sample) - 2,
@@ -160,8 +180,8 @@ def calibrate(asset, rows, book, origin=ORIGIN, assumptions=None):
                    "max_position": max_lots, "max_open_interest": 4 * max_lots,
                    "max_age": stale, "max_basis_bps": 100, "max_funding_bps": 10, "funding_interval": 28800,
                    "fee_bps": trading_fee, "liquidation_fee_bps": liquidation_fee,
-                   "tiers": [{"upper": tier_usd * 1_000_000, "initial_bps": im, "maintenance_bps": mm},
-                             {"upper": 2**63 - 1, "initial_bps": im + impact, "maintenance_bps": mm + impact}]},
+                   "tiers": [{"upper": band_atoms, "initial_bps": im, "maintenance_bps": mm},
+                             {"upper": MAX_AMOUNT, "initial_bps": im + impact, "maintenance_bps": mm + impact}]},
         "controls": {"opening_state": "Pending", "reference": "controlled simulated oracle",
                      "degraded": "restrict increases and withdrawals; await fresh mark for liquidation",
                      "external_listing": "defer", "funding": "synthetic 8-hour convention; no observed basis history",
@@ -189,12 +209,15 @@ def p5_context(path, as_of):
             not timestamp(obj["last_publication_used_utc"]) < timestamp(obj["forecast_origin_utc"]) <= timestamp(as_of)):
         raise ValueError("P5 units, version, probability or time boundary mismatch")
     required = ["DEXUSEU", "DEXSZUS"]
+    order = obj["asset_order"]
+    if not isinstance(order, list) or not all(isinstance(item, str) for item in order) or len(set(order)) != len(order):
+        raise ValueError("invalid P5 asset order")
     result = {}
     for name in required:
         if name not in obj["asset_order"]:
             raise ValueError("P5 asset missing")
         value = obj["profiles"][name]["es_loss_fraction"]
-        if not isinstance(value, (float, int)) or not math.isfinite(value) or value < 0:
+        if type(value) not in (float, int) or not math.isfinite(value) or value < 0:
             raise ValueError("P5 invalid expected shortfall")
         result[name] = value
     return {"forecast_origin_utc": obj["forecast_origin_utc"], "as_of": as_of,

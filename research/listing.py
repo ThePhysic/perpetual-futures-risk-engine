@@ -7,7 +7,7 @@ import io
 import json
 from pathlib import Path
 
-from calibrate import Mark, calibrate
+from calibrate import Mark, calibrate, utc
 from onboard import validate
 
 
@@ -21,7 +21,9 @@ def assess(spec, payload, origin):
     rows = csv.DictReader(io.StringIO(payload.decode("utf-8-sig")))
     if rows.fieldnames != ["date", "published_utc", "price_usd"]:
         raise ValueError("expected date,published_utc,price_usd")
-    marks = [Mark(r["date"], r["published_utc"], float(r["price_usd"])) for r in rows]
+    boundary = utc(origin)
+    marks = [Mark(r["date"], r["published_utc"], float(r["price_usd"])) for r in rows
+             if utc(r["published_utc"]) < boundary]
     profile = calibrate(spec["asset"], marks, None, origin, assumptions=spec["execution"])
     profile["dataset"] = {k: spec[k] for k in ("source", "license", "dataset_version", "trading_session", "data_kind")}
     profile["dataset"]["sha256"] = hashlib.sha256(payload).hexdigest()
