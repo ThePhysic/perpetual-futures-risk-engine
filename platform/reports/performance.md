@@ -39,6 +39,30 @@ The difference includes financial state copying, risk calculation, journal write
 
 ## Reproduction
 
+### Original spot behavior and timing
+
+Two Release builds compiled the original spot simulator at `82fce42` and the extended engine at `10683cc` with GCC 15.2.0 and identical flags (`-O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic`). Each profile submitted 120,000 spot commands in direct mode, seed 42. The comparison pinned both processes to logical CPU 4 on the WSL2 host. Each binary received one untimed warm-up per profile and ten measured runs, alternating execution order. The simulator's elapsed interval includes canonical output processing. [Raw spot samples, build fingerprints and workload hashes](spot-comparison.json)
+
+| Spot workload | Original median elapsed | Extended median elapsed | Change | Original / extended median core p95 |
+|---|---:|---:|---:|---:|
+| Crossing | 197.72 ms | 200.23 ms | +1.27% | 1,417.5 / 1,363 ns |
+| Mixed submit, partial fill, replace and cancel | 143.09 ms | 147.33 ms | +2.96% | 1,077 / 1,107 ns |
+
+Both binaries produced byte-identical event, state and journal files for each workload. The extended simulator also replayed the original journals against the historical event and state files. Every warm-up and measured digest matched its canonical file. Crossing trace/state digests were `babda3b97b496231` / `c02a847543a47daf`. Mixed trace/state digests were `99e8088737707205` / `05517b99fb713ab9`.
+
+The extended median elapsed time rose slightly on both profiles. Across paired repetitions, crossing elapsed differences ranged from −11.41% to +13.73%, and mixed differences from −19.71% to +11.65%. Mean extended/original commands-per-second ratios were 1.006 and 0.993, respectively. This run establishes deterministic equivalence on these workloads and quantifies the timing variation. A tighter bound on small regressions would require more repetitions on a quieter host.
+
+Build `hpts` from the two indicated revisions in separate directories using `-DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF`. From the extended checkout, reproduce the comparison with the existing harness.
+
+```sh
+taskset -c 4 python3 tools/compare_binaries.py \
+  --baseline /path/to/original/build/hpts --candidate /path/to/extended/build/hpts \
+  --output-dir build/spot-comparison --profiles crossing mixed \
+  --mode direct --count 120000 --seed 42 --repetitions 10
+```
+
+### Derivatives benchmark
+
 The retained native results used Linux 6.18.58.1-microsoft-standard-WSL2 on a Ryzen 9 7940HS, 16 logical CPUs, Rust 1.100.1, LLVM 23.1.5 and Ubuntu GCC 15.2.0. Both runs used the Cargo release profile. The source controls workload sizes, adaptive dependency updates, equality checks and warm-up. Percentiles use nearest rank on elapsed monotonic nanoseconds. Throughput divides measured sample count by the sum of timed intervals.
 
 ```sh

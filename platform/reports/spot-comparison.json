@@ -1,0 +1,3057 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "collected_at_utc": "2026-12-03T03:33:46.262373+00:00",
+  "binaries": {
+    "baseline": {
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "system": "Linux",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "machine": "x86_64",
+      "processor": "",
+      "logical_cpus": 16,
+      "python": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+      "binary": "/home/ridle/.cache/hpts-p6-spot/original/build/hpts",
+      "binary_sha256": "f0d95fd5d33516e8dbad57cf1e97879cb2f92990dc98374309cd2cfe8f6ed667",
+      "binary_version": {
+        "command": [
+          "/home/ridle/.cache/hpts-p6-spot/original/build/hpts",
+          "--version"
+        ],
+        "returncode": 0,
+        "output": "hpts 0.1.0 rules=1 canonical=1\n"
+      },
+      "cmake": {
+        "command": [
+          "cmake",
+          "--version"
+        ],
+        "returncode": 0,
+        "output": "cmake version 4.2.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+      },
+      "host_cxx": {
+        "command": [
+          "c++",
+          "--version"
+        ],
+        "returncode": 0,
+        "output": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+      },
+      "host_cxx_note": "Host c++ discovery alone does not establish this binary's compiler or build flags; use CLI report/build record.",
+      "cpu_affinity": [
+        4
+      ],
+      "cpu_model": "AMD Ryzen 9 7940HS w/ Radeon 780M Graphics"
+    },
+    "candidate": {
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "system": "Linux",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "machine": "x86_64",
+      "processor": "",
+      "logical_cpus": 16,
+      "python": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+      "binary": "/home/ridle/.cache/hpts-p6-spot/integrated/build/hpts",
+      "binary_sha256": "53b5bfde3aee29b0701095617962abe49754c2a6cec768454745025312edd1f6",
+      "binary_version": {
+        "command": [
+          "/home/ridle/.cache/hpts-p6-spot/integrated/build/hpts",
+          "--version"
+        ],
+        "returncode": 0,
+        "output": "hpts 0.1.0 rules=1 canonical=1\n"
+      },
+      "cmake": {
+        "command": [
+          "cmake",
+          "--version"
+        ],
+        "returncode": 0,
+        "output": "cmake version 4.2.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+      },
+      "host_cxx": {
+        "command": [
+          "c++",
+          "--version"
+        ],
+        "returncode": 0,
+        "output": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+      },
+      "host_cxx_note": "Host c++ discovery alone does not establish this binary's compiler or build flags; use CLI report/build record.",
+      "cpu_affinity": [
+        4
+      ],
+      "cpu_model": "AMD Ryzen 9 7940HS w/ Radeon 780M Graphics"
+    }
+  },
+  "method": {
+    "count": 120000,
+    "seed": 42,
+    "repetitions": 10,
+    "mode": "direct",
+    "queue_capacity": 256,
+    "warmup_invocations_per_binary_profile": 1,
+    "order": "AB on odd repetitions, BA on even repetitions",
+    "timing": "CLI-defined in-process boundaries; file checks are untimed"
+  },
+  "invocation_order": [
+    {
+      "profile": "crossing",
+      "repetition": 1,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 1,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 2,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 2,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 3,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 3,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 4,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 4,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 5,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 5,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 6,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 6,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 7,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 7,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 8,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 8,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 9,
+      "binary": "baseline"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 9,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 10,
+      "binary": "candidate"
+    },
+    {
+      "profile": "crossing",
+      "repetition": 10,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 1,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 1,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 2,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 2,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 3,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 3,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 4,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 4,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 5,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 5,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 6,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 6,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 7,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 7,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 8,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 8,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 9,
+      "binary": "baseline"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 9,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 10,
+      "binary": "candidate"
+    },
+    {
+      "profile": "mixed",
+      "repetition": 10,
+      "binary": "baseline"
+    }
+  ],
+  "workloads": {
+    "crossing": {
+      "manifest": {
+        "generator_version": 1,
+        "profile": "crossing",
+        "seed": 42,
+        "command_count": 120000,
+        "queue_capacity": 256,
+        "synthetic": true,
+        "arrival_model": "unpaced file; burst profile changes command ordering only",
+        "python_version": "3.14.4",
+        "config_sha256": "6f5b74530411790711e021456acb02f5df20ba423309cb065f3bc9b3489737b4",
+        "commands_sha256": "bfd151b55affcbd4fd198fb352796f1c21c764ff454e37340630b7b4ba1e0d21"
+      },
+      "exact_event_state_journal_equality": true,
+      "candidate_replayed_baseline": true,
+      "verified_run_digests": {
+        "state_digest": "c02a847543a47daf",
+        "trace_digest": "babda3b97b496231"
+      },
+      "warmup_digests_checked": true,
+      "samples": {
+        "baseline": [
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.197432358,
+            "commands_per_second": 607803.103886,
+            "accepted_orders_per_second": 607803.103886,
+            "executions_per_second": 303901.551943,
+            "core_latency_ns": {
+              "p50": 811,
+              "p95": 1493,
+              "p99": 4488
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1322,
+              "p95": 2304,
+              "p99": 5340
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.197457,
+              "peak_rss_bytes": 38674432,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.192424566,
+            "commands_per_second": 623620.998579,
+            "accepted_orders_per_second": 623620.998579,
+            "executions_per_second": 311810.499289,
+            "core_latency_ns": {
+              "p50": 791,
+              "p95": 1383,
+              "p99": 4369
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1292,
+              "p95": 2164,
+              "p99": 5280
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.192425,
+              "peak_rss_bytes": 38666240,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.19158458,
+            "commands_per_second": 626355.210842,
+            "accepted_orders_per_second": 626355.210842,
+            "executions_per_second": 313177.605421,
+            "core_latency_ns": {
+              "p50": 772,
+              "p95": 1343,
+              "p99": 4228
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1283,
+              "p95": 2144,
+              "p99": 5089
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.191602,
+              "peak_rss_bytes": 38666240,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.202966432,
+            "commands_per_second": 591230.770613,
+            "accepted_orders_per_second": 591230.770613,
+            "executions_per_second": 295615.385307,
+            "core_latency_ns": {
+              "p50": 802,
+              "p95": 1423,
+              "p99": 4748
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1322,
+              "p95": 2224,
+              "p99": 5651
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.202973,
+              "peak_rss_bytes": 38731776,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.199471131,
+            "commands_per_second": 601590.81366,
+            "accepted_orders_per_second": 601590.81366,
+            "executions_per_second": 300795.40683,
+            "core_latency_ns": {
+              "p50": 812,
+              "p95": 1473,
+              "p99": 4759
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1353,
+              "p95": 2304,
+              "p99": 5671
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.199454,
+              "peak_rss_bytes": 38666240,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.19797763,
+            "commands_per_second": 606129.086402,
+            "accepted_orders_per_second": 606129.086402,
+            "executions_per_second": 303064.543201,
+            "core_latency_ns": {
+              "p50": 801,
+              "p95": 1412,
+              "p99": 4439
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1303,
+              "p95": 2214,
+              "p99": 5350
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.194768,
+              "peak_rss_bytes": 38662144,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.201506244,
+            "commands_per_second": 595515.045181,
+            "accepted_orders_per_second": 595515.045181,
+            "executions_per_second": 297757.522591,
+            "core_latency_ns": {
+              "p50": 812,
+              "p95": 1433,
+              "p99": 4519
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1332,
+              "p95": 2255,
+              "p99": 5400
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.201531,
+              "peak_rss_bytes": 38666240,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.21487474,
+            "commands_per_second": 558464.899131,
+            "accepted_orders_per_second": 558464.899131,
+            "executions_per_second": 279232.449566,
+            "core_latency_ns": {
+              "p50": 832,
+              "p95": 1482,
+              "p99": 5470
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1363,
+              "p95": 2305,
+              "p99": 6672
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.214894,
+              "peak_rss_bytes": 38727680,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.197464558,
+            "commands_per_second": 607703.991113,
+            "accepted_orders_per_second": 607703.991113,
+            "executions_per_second": 303851.995557,
+            "core_latency_ns": {
+              "p50": 822,
+              "p95": 1382,
+              "p99": 4418
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1343,
+              "p95": 2164,
+              "p99": 5380
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.197462,
+              "peak_rss_bytes": 38662144,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.191898379,
+            "commands_per_second": 625330.972702,
+            "accepted_orders_per_second": 625330.972702,
+            "executions_per_second": 312665.486351,
+            "core_latency_ns": {
+              "p50": 781,
+              "p95": 1342,
+              "p99": 4698
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1292,
+              "p95": 2134,
+              "p99": 5800
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.191897,
+              "peak_rss_bytes": 38662144,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.187280252,
+            "commands_per_second": 640750.953283,
+            "accepted_orders_per_second": 640750.953283,
+            "executions_per_second": 320375.476641,
+            "core_latency_ns": {
+              "p50": 741,
+              "p95": 1353,
+              "p99": 4048
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1253,
+              "p95": 2154,
+              "p99": 4939
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.187299,
+              "peak_rss_bytes": 38604800,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.183413274,
+            "commands_per_second": 654260.170941,
+            "accepted_orders_per_second": 654260.170941,
+            "executions_per_second": 327130.08547,
+            "core_latency_ns": {
+              "p50": 761,
+              "p95": 1312,
+              "p99": 4088
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1272,
+              "p95": 2084,
+              "p99": 5029
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.18344,
+              "peak_rss_bytes": 38666240,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.217881776,
+            "commands_per_second": 550757.397902,
+            "accepted_orders_per_second": 550757.397902,
+            "executions_per_second": 275378.698951,
+            "core_latency_ns": {
+              "p50": 821,
+              "p95": 1493,
+              "p99": 4839
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1342,
+              "p95": 2304,
+              "p99": 5921
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.214418,
+              "peak_rss_bytes": 38666240,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.17980914,
+            "commands_per_second": 667374.305889,
+            "accepted_orders_per_second": 667374.305889,
+            "executions_per_second": 333687.152945,
+            "core_latency_ns": {
+              "p50": 742,
+              "p95": 1322,
+              "p99": 3807
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1242,
+              "p95": 2064,
+              "p99": 4538
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.179774,
+              "peak_rss_bytes": 38731776,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.176871676,
+            "commands_per_second": 678457.979897,
+            "accepted_orders_per_second": 678457.979897,
+            "executions_per_second": 339228.989949,
+            "core_latency_ns": {
+              "p50": 751,
+              "p95": 1282,
+              "p99": 3807
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1252,
+              "p95": 2054,
+              "p99": 4569
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.176891,
+              "peak_rss_bytes": 38584320,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.198459456,
+            "commands_per_second": 604657.507476,
+            "accepted_orders_per_second": 604657.507476,
+            "executions_per_second": 302328.753738,
+            "core_latency_ns": {
+              "p50": 781,
+              "p95": 1312,
+              "p99": 4478
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1302,
+              "p95": 2094,
+              "p99": 5380
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.198483,
+              "peak_rss_bytes": 38662144,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.218681625,
+            "commands_per_second": 548742.949939,
+            "accepted_orders_per_second": 548742.949939,
+            "executions_per_second": 274371.47497,
+            "core_latency_ns": {
+              "p50": 862,
+              "p95": 1463,
+              "p99": 4859
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1373,
+              "p95": 2245,
+              "p99": 5840
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.218704,
+              "peak_rss_bytes": 38621184,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.217875003,
+            "commands_per_second": 550774.519094,
+            "accepted_orders_per_second": 550774.519094,
+            "executions_per_second": 275387.259547,
+            "core_latency_ns": {
+              "p50": 892,
+              "p95": 1573,
+              "p99": 5310
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1423,
+              "p95": 2434,
+              "p99": 6522
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.217896,
+              "peak_rss_bytes": 38666240,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.201995995,
+            "commands_per_second": 594071.184431,
+            "accepted_orders_per_second": 594071.184431,
+            "executions_per_second": 297035.592216,
+            "core_latency_ns": {
+              "p50": 822,
+              "p95": 1373,
+              "p99": 4829
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1342,
+              "p95": 2154,
+              "p99": 5821
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.202,
+              "peak_rss_bytes": 38760448,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 120000,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 60000,
+            "elapsed_seconds": 0.203076547,
+            "commands_per_second": 590910.185212,
+            "accepted_orders_per_second": 590910.185212,
+            "executions_per_second": 295455.092606,
+            "core_latency_ns": {
+              "p50": 841,
+              "p95": 1413,
+              "p99": 4950
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1362,
+              "p95": 2184,
+              "p99": 5881
+            },
+            "trace_digest": "babda3b97b496231",
+            "state_digest": "c02a847543a47daf",
+            "resources": {
+              "process_cpu_seconds": 0.203095,
+              "peak_rss_bytes": 38760448,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          }
+        ]
+      },
+      "summaries": {
+        "baseline": {
+          "accepted_commands": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "accepted_orders": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "accepted_orders_per_second": {
+            "samples": 10,
+            "mean": 604374.4892109,
+            "min": 558464.899131,
+            "max": 626355.210842,
+            "population_stdev": 19197.29261479147
+          },
+          "commands": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "commands_per_second": {
+            "samples": 10,
+            "mean": 604374.4892109,
+            "min": 558464.899131,
+            "max": 626355.210842,
+            "population_stdev": 19197.29261479147
+          },
+          "core_latency_ns.p50": {
+            "samples": 10,
+            "mean": 803.6,
+            "min": 772.0,
+            "max": 832.0,
+            "population_stdev": 17.3735431043872
+          },
+          "core_latency_ns.p95": {
+            "samples": 10,
+            "mean": 1416.6,
+            "min": 1342.0,
+            "max": 1493.0,
+            "population_stdev": 51.89836220922583
+          },
+          "core_latency_ns.p99": {
+            "samples": 10,
+            "mean": 4613.6,
+            "min": 4228.0,
+            "max": 5470.0,
+            "population_stdev": 328.8973092015196
+          },
+          "elapsed_seconds": {
+            "samples": 10,
+            "mean": 0.1987600618,
+            "min": 0.19158458,
+            "max": 0.21487474,
+            "population_stdev": 0.006543589257980316
+          },
+          "end_to_end_latency_ns.p50": {
+            "samples": 10,
+            "mean": 1320.5,
+            "min": 1283.0,
+            "max": 1363.0,
+            "population_stdev": 26.158172719056658
+          },
+          "end_to_end_latency_ns.p95": {
+            "samples": 10,
+            "mean": 2221.2,
+            "min": 2134.0,
+            "max": 2305.0,
+            "population_stdev": 64.84103638900291
+          },
+          "end_to_end_latency_ns.p99": {
+            "samples": 10,
+            "mean": 5563.3,
+            "min": 5089.0,
+            "max": 6672.0,
+            "population_stdev": 420.1640274940252
+          },
+          "environment.hardware_threads": {
+            "samples": 10,
+            "mean": 16.0,
+            "min": 16.0,
+            "max": 16.0,
+            "population_stdev": 0.0
+          },
+          "environment.warmup_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "executions": {
+            "samples": 10,
+            "mean": 60000.0,
+            "min": 60000.0,
+            "max": 60000.0,
+            "population_stdev": 0.0
+          },
+          "executions_per_second": {
+            "samples": 10,
+            "mean": 302187.2446056,
+            "min": 279232.449566,
+            "max": 313177.605421,
+            "population_stdev": 9598.646307177394
+          },
+          "queue.capacity": {
+            "samples": 10,
+            "mean": 256.0,
+            "min": 256.0,
+            "max": 256.0,
+            "population_stdev": 0.0
+          },
+          "queue.dropped_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.input_full_waits": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.input_high_water": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.output_full_waits": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.output_high_water": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "rejected_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "resources.peak_rss_bytes": {
+            "samples": 10,
+            "mean": 38678528.0,
+            "min": 38662144.0,
+            "max": 38731776.0,
+            "population_stdev": 25840.53398829057
+          },
+          "resources.process_cpu_seconds": {
+            "samples": 10,
+            "mean": 0.1984463,
+            "min": 0.191602,
+            "max": 0.214894,
+            "population_stdev": 0.006655974459836814
+          },
+          "schema_version": {
+            "samples": 10,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "population_stdev": 0.0
+          }
+        },
+        "candidate": {
+          "accepted_commands": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "accepted_orders": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "accepted_orders_per_second": {
+            "samples": 10,
+            "mean": 608075.7154064,
+            "min": 548742.949939,
+            "max": 678457.979897,
+            "population_stdev": 47182.96433024939
+          },
+          "commands": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "commands_per_second": {
+            "samples": 10,
+            "mean": 608075.7154064,
+            "min": 548742.949939,
+            "max": 678457.979897,
+            "population_stdev": 47182.96433024939
+          },
+          "core_latency_ns.p50": {
+            "samples": 10,
+            "mean": 801.4,
+            "min": 741.0,
+            "max": 892.0,
+            "population_stdev": 51.01215541417555
+          },
+          "core_latency_ns.p95": {
+            "samples": 10,
+            "mean": 1389.6,
+            "min": 1282.0,
+            "max": 1573.0,
+            "population_stdev": 89.480947692791
+          },
+          "core_latency_ns.p99": {
+            "samples": 10,
+            "mean": 4501.5,
+            "min": 3807.0,
+            "max": 5310.0,
+            "population_stdev": 504.5443984427931
+          },
+          "elapsed_seconds": {
+            "samples": 10,
+            "mean": 0.1985344744,
+            "min": 0.176871676,
+            "max": 0.218681625,
+            "population_stdev": 0.015369200322178712
+          },
+          "end_to_end_latency_ns.p50": {
+            "samples": 10,
+            "mean": 1316.3,
+            "min": 1242.0,
+            "max": 1423.0,
+            "population_stdev": 58.170525182432385
+          },
+          "end_to_end_latency_ns.p95": {
+            "samples": 10,
+            "mean": 2177.1,
+            "min": 2054.0,
+            "max": 2434.0,
+            "population_stdev": 114.60580264541582
+          },
+          "end_to_end_latency_ns.p99": {
+            "samples": 10,
+            "mean": 5444.0,
+            "min": 4538.0,
+            "max": 6522.0,
+            "population_stdev": 624.2863125201449
+          },
+          "environment.hardware_threads": {
+            "samples": 10,
+            "mean": 16.0,
+            "min": 16.0,
+            "max": 16.0,
+            "population_stdev": 0.0
+          },
+          "environment.warmup_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "executions": {
+            "samples": 10,
+            "mean": 60000.0,
+            "min": 60000.0,
+            "max": 60000.0,
+            "population_stdev": 0.0
+          },
+          "executions_per_second": {
+            "samples": 10,
+            "mean": 304037.8577033,
+            "min": 274371.47497,
+            "max": 339228.989949,
+            "population_stdev": 23591.482165100835
+          },
+          "queue.capacity": {
+            "samples": 10,
+            "mean": 256.0,
+            "min": 256.0,
+            "max": 256.0,
+            "population_stdev": 0.0
+          },
+          "queue.dropped_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.input_full_waits": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.input_high_water": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.output_full_waits": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.output_high_water": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "rejected_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "resources.peak_rss_bytes": {
+            "samples": 10,
+            "mean": 38672384.0,
+            "min": 38584320.0,
+            "max": 38760448.0,
+            "population_stdev": 58481.069429346106
+          },
+          "resources.process_cpu_seconds": {
+            "samples": 10,
+            "mean": 0.1982,
+            "min": 0.176891,
+            "max": 0.218704,
+            "population_stdev": 0.014967068610786822
+          },
+          "schema_version": {
+            "samples": 10,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "population_stdev": 0.0
+          }
+        }
+      },
+      "candidate_to_baseline_throughput_ratio": 1.006124060928403
+    },
+    "mixed": {
+      "manifest": {
+        "generator_version": 1,
+        "profile": "mixed",
+        "seed": 42,
+        "command_count": 120000,
+        "queue_capacity": 256,
+        "synthetic": true,
+        "arrival_model": "unpaced file; burst profile changes command ordering only",
+        "python_version": "3.14.4",
+        "config_sha256": "6f5b74530411790711e021456acb02f5df20ba423309cb065f3bc9b3489737b4",
+        "commands_sha256": "a52675ce3e2c2d247c3a45c93926b519322f14d4683655b64e9643bf5ece4888"
+      },
+      "exact_event_state_journal_equality": true,
+      "candidate_replayed_baseline": true,
+      "verified_run_digests": {
+        "state_digest": "05517b99fb713ab9",
+        "trace_digest": "99e8088737707205"
+      },
+      "warmup_digests_checked": true,
+      "samples": {
+        "baseline": [
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.144477891,
+            "commands_per_second": 830576.908131,
+            "accepted_orders_per_second": 454083.317149,
+            "executions_per_second": 152071.710404,
+            "core_latency_ns": {
+              "p50": 511,
+              "p95": 1042,
+              "p99": 3517
+            },
+            "end_to_end_latency_ns": {
+              "p50": 932,
+              "p95": 1783,
+              "p99": 4258
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.144495,
+              "peak_rss_bytes": 34729984,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.134197235,
+            "commands_per_second": 894206.20328,
+            "accepted_orders_per_second": 488869.983051,
+            "executions_per_second": 163721.704102,
+            "core_latency_ns": {
+              "p50": 451,
+              "p95": 992,
+              "p99": 3146
+            },
+            "end_to_end_latency_ns": {
+              "p50": 841,
+              "p95": 1723,
+              "p99": 3917
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.134215,
+              "peak_rss_bytes": 34734080,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.151977517,
+            "commands_per_second": 789590.47607,
+            "accepted_orders_per_second": 431675.693188,
+            "executions_per_second": 144567.436248,
+            "core_latency_ns": {
+              "p50": 501,
+              "p95": 1203,
+              "p99": 3717
+            },
+            "end_to_end_latency_ns": {
+              "p50": 961,
+              "p95": 1944,
+              "p99": 4759
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.151994,
+              "peak_rss_bytes": 34799616,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.15416822,
+            "commands_per_second": 778370.535769,
+            "accepted_orders_per_second": 425541.658326,
+            "executions_per_second": 142513.158678,
+            "core_latency_ns": {
+              "p50": 511,
+              "p95": 1152,
+              "p99": 3777
+            },
+            "end_to_end_latency_ns": {
+              "p50": 972,
+              "p95": 1933,
+              "p99": 4719
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.154184,
+              "peak_rss_bytes": 34742272,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.135902191,
+            "commands_per_second": 882987.971842,
+            "accepted_orders_per_second": 482736.882439,
+            "executions_per_second": 161667.739411,
+            "core_latency_ns": {
+              "p50": 451,
+              "p95": 1052,
+              "p99": 3306
+            },
+            "end_to_end_latency_ns": {
+              "p50": 851,
+              "p95": 1813,
+              "p99": 4178
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.135921,
+              "peak_rss_bytes": 34725888,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.142686323,
+            "commands_per_second": 841005.623223,
+            "accepted_orders_per_second": 459784.782596,
+            "executions_per_second": 153981.121232,
+            "core_latency_ns": {
+              "p50": 461,
+              "p95": 1072,
+              "p99": 3567
+            },
+            "end_to_end_latency_ns": {
+              "p50": 891,
+              "p95": 1834,
+              "p99": 4439
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.142705,
+              "peak_rss_bytes": 34738176,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.193361304,
+            "commands_per_second": 620599.869351,
+            "accepted_orders_per_second": 339287.12024,
+            "executions_per_second": 113626.664413,
+            "core_latency_ns": {
+              "p50": 591,
+              "p95": 1242,
+              "p99": 4579
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1202,
+              "p95": 2114,
+              "p99": 5881
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.193353,
+              "peak_rss_bytes": 34734080,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.140229659,
+            "commands_per_second": 855739.084412,
+            "accepted_orders_per_second": 467839.688607,
+            "executions_per_second": 156678.695197,
+            "core_latency_ns": {
+              "p50": 471,
+              "p95": 1102,
+              "p99": 3466
+            },
+            "end_to_end_latency_ns": {
+              "p50": 882,
+              "p95": 1874,
+              "p99": 4348
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.140234,
+              "peak_rss_bytes": 34684928,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.143484138,
+            "commands_per_second": 836329.378792,
+            "accepted_orders_per_second": 457228.240797,
+            "executions_per_second": 153124.939845,
+            "core_latency_ns": {
+              "p50": 470,
+              "p95": 1082,
+              "p99": 3587
+            },
+            "end_to_end_latency_ns": {
+              "p50": 892,
+              "p95": 1864,
+              "p99": 4459
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.143504,
+              "peak_rss_bytes": 34734080,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.139639927,
+            "commands_per_second": 859353.070272,
+            "accepted_orders_per_second": 469815.484793,
+            "executions_per_second": 157340.385891,
+            "core_latency_ns": {
+              "p50": 451,
+              "p95": 1072,
+              "p99": 3206
+            },
+            "end_to_end_latency_ns": {
+              "p50": 842,
+              "p95": 1814,
+              "p99": 4007
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.13966,
+              "peak_rss_bytes": 34623488,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.14669179,
+            "commands_per_second": 818041.691358,
+            "accepted_orders_per_second": 447230.20968,
+            "executions_per_second": 149776.616674,
+            "core_latency_ns": {
+              "p50": 461,
+              "p95": 1052,
+              "p99": 3647
+            },
+            "end_to_end_latency_ns": {
+              "p50": 881,
+              "p95": 1794,
+              "p99": 4549
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.146712,
+              "peak_rss_bytes": 34734080,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.146896744,
+            "commands_per_second": 816900.339193,
+            "accepted_orders_per_second": 446606.22294,
+            "executions_per_second": 149567.644603,
+            "core_latency_ns": {
+              "p50": 471,
+              "p95": 1102,
+              "p99": 3677
+            },
+            "end_to_end_latency_ns": {
+              "p50": 921,
+              "p95": 1864,
+              "p99": 4568
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.146894,
+              "peak_rss_bytes": 34680832,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.14165508,
+            "commands_per_second": 847128.108642,
+            "accepted_orders_per_second": 463131.996396,
+            "executions_per_second": 155102.097292,
+            "core_latency_ns": {
+              "p50": 491,
+              "p95": 1112,
+              "p99": 3507
+            },
+            "end_to_end_latency_ns": {
+              "p50": 921,
+              "p95": 1803,
+              "p99": 4278
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.141676,
+              "peak_rss_bytes": 34762752,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.157907291,
+            "commands_per_second": 759939.577458,
+            "accepted_orders_per_second": 415465.299826,
+            "executions_per_second": 139138.603803,
+            "core_latency_ns": {
+              "p50": 562,
+              "p95": 1253,
+              "p99": 4047
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1002,
+              "p95": 1963,
+              "p99": 4970
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.157926,
+              "peak_rss_bytes": 34734080,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.151740341,
+            "commands_per_second": 790824.63641,
+            "accepted_orders_per_second": 432350.41893,
+            "executions_per_second": 144793.400721,
+            "core_latency_ns": {
+              "p50": 491,
+              "p95": 1172,
+              "p99": 3677
+            },
+            "end_to_end_latency_ns": {
+              "p50": 992,
+              "p95": 1974,
+              "p99": 4538
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.151766,
+              "peak_rss_bytes": 34729984,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.13394536,
+            "commands_per_second": 895887.696296,
+            "accepted_orders_per_second": 489789.269296,
+            "executions_per_second": 164029.571461,
+            "core_latency_ns": {
+              "p50": 451,
+              "p95": 1032,
+              "p99": 3247
+            },
+            "end_to_end_latency_ns": {
+              "p50": 832,
+              "p95": 1723,
+              "p99": 3907
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.133979,
+              "peak_rss_bytes": 34742272,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.155253945,
+            "commands_per_second": 772927.219337,
+            "accepted_orders_per_second": 422565.751872,
+            "executions_per_second": 141516.532801,
+            "core_latency_ns": {
+              "p50": 541,
+              "p95": 1152,
+              "p99": 4008
+            },
+            "end_to_end_latency_ns": {
+              "p50": 1042,
+              "p95": 1914,
+              "p99": 4819
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.155261,
+              "peak_rss_bytes": 34799616,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.14775384,
+            "commands_per_second": 812161.63316,
+            "accepted_orders_per_second": 444015.532862,
+            "executions_per_second": 148700.027018,
+            "core_latency_ns": {
+              "p50": 481,
+              "p95": 1142,
+              "p99": 3677
+            },
+            "end_to_end_latency_ns": {
+              "p50": 952,
+              "p95": 1914,
+              "p99": 4538
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.147763,
+              "peak_rss_bytes": 34693120,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.144936883,
+            "commands_per_second": 827946.603488,
+            "accepted_orders_per_second": 452645.307682,
+            "executions_per_second": 151590.123544,
+            "core_latency_ns": {
+              "p50": 491,
+              "p95": 1052,
+              "p99": 3647
+            },
+            "end_to_end_latency_ns": {
+              "p50": 962,
+              "p95": 1793,
+              "p99": 4489
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.144961,
+              "peak_rss_bytes": 34799616,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          },
+          {
+            "schema_version": 1,
+            "mode": "direct",
+            "commands": 120000,
+            "accepted_orders": 65605,
+            "accepted_commands": 120000,
+            "rejected_commands": 0,
+            "executions": 21971,
+            "elapsed_seconds": 0.152562534,
+            "commands_per_second": 786562.708771,
+            "accepted_orders_per_second": 430020.387574,
+            "executions_per_second": 144013.077287,
+            "core_latency_ns": {
+              "p50": 491,
+              "p95": 1092,
+              "p99": 3857
+            },
+            "end_to_end_latency_ns": {
+              "p50": 971,
+              "p95": 1843,
+              "p99": 4789
+            },
+            "trace_digest": "99e8088737707205",
+            "state_digest": "05517b99fb713ab9",
+            "resources": {
+              "process_cpu_seconds": 0.152581,
+              "peak_rss_bytes": 34705408,
+              "allocations_per_command": null
+            },
+            "queue": {
+              "capacity": 256,
+              "input_high_water": 0,
+              "input_full_waits": 0,
+              "output_high_water": 0,
+              "output_full_waits": 0,
+              "dropped_commands": 0
+            },
+            "environment": {
+              "compiler": "15.2.0",
+              "hardware_threads": 16,
+              "platform": "POSIX",
+              "assertions": false,
+              "warmup_commands": 0
+            },
+            "latency_boundaries": {
+              "core": "process call",
+              "end_to_end": "before queue admission through canonical serialization and trace digest; in-process"
+            }
+          }
+        ]
+      },
+      "summaries": {
+        "baseline": {
+          "accepted_commands": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "accepted_orders": {
+            "samples": 10,
+            "mean": 65605.0,
+            "min": 65605.0,
+            "max": 65605.0,
+            "population_stdev": 0.0
+          },
+          "accepted_orders_per_second": {
+            "samples": 10,
+            "mean": 447686.2851186,
+            "min": 339287.12024,
+            "max": 488869.983051,
+            "population_stdev": 40738.12658015403
+          },
+          "commands": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "commands_per_second": {
+            "samples": 10,
+            "mean": 818875.9121142,
+            "min": 620599.869351,
+            "max": 894206.20328,
+            "population_stdev": 74515.28373808342
+          },
+          "core_latency_ns.p50": {
+            "samples": 10,
+            "mean": 486.9,
+            "min": 451.0,
+            "max": 591.0,
+            "population_stdev": 41.56067853151582
+          },
+          "core_latency_ns.p95": {
+            "samples": 10,
+            "mean": 1101.1,
+            "min": 992.0,
+            "max": 1242.0,
+            "population_stdev": 72.58987532707299
+          },
+          "core_latency_ns.p99": {
+            "samples": 10,
+            "mean": 3586.8,
+            "min": 3146.0,
+            "max": 4579.0,
+            "population_stdev": 384.1363820311739
+          },
+          "elapsed_seconds": {
+            "samples": 10,
+            "mean": 0.1480124405,
+            "min": 0.134197235,
+            "max": 0.193361304,
+            "population_stdev": 0.016247121840843915
+          },
+          "end_to_end_latency_ns.p50": {
+            "samples": 10,
+            "mean": 926.6,
+            "min": 841.0,
+            "max": 1202.0,
+            "population_stdev": 101.86873907141484
+          },
+          "end_to_end_latency_ns.p95": {
+            "samples": 10,
+            "mean": 1869.6,
+            "min": 1723.0,
+            "max": 2114.0,
+            "population_stdev": 102.9030611789562
+          },
+          "end_to_end_latency_ns.p99": {
+            "samples": 10,
+            "mean": 4496.5,
+            "min": 3917.0,
+            "max": 5881.0,
+            "population_stdev": 528.7506501178036
+          },
+          "environment.hardware_threads": {
+            "samples": 10,
+            "mean": 16.0,
+            "min": 16.0,
+            "max": 16.0,
+            "population_stdev": 0.0
+          },
+          "environment.warmup_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "executions": {
+            "samples": 10,
+            "mean": 21971.0,
+            "min": 21971.0,
+            "max": 21971.0,
+            "population_stdev": 0.0
+          },
+          "executions_per_second": {
+            "samples": 10,
+            "mean": 149929.3555421,
+            "min": 113626.664413,
+            "max": 163721.704102,
+            "population_stdev": 13643.127491584954
+          },
+          "queue.capacity": {
+            "samples": 10,
+            "mean": 256.0,
+            "min": 256.0,
+            "max": 256.0,
+            "population_stdev": 0.0
+          },
+          "queue.dropped_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.input_full_waits": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.input_high_water": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.output_full_waits": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.output_high_water": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "rejected_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "resources.peak_rss_bytes": {
+            "samples": 10,
+            "mean": 34724659.2,
+            "min": 34623488.0,
+            "max": 34799616.0,
+            "population_stdev": 42686.92340471494
+          },
+          "resources.process_cpu_seconds": {
+            "samples": 10,
+            "mean": 0.1480265,
+            "min": 0.134215,
+            "max": 0.193353,
+            "population_stdev": 0.016240111965439154
+          },
+          "schema_version": {
+            "samples": 10,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "population_stdev": 0.0
+          }
+        },
+        "candidate": {
+          "accepted_commands": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "accepted_orders": {
+            "samples": 10,
+            "mean": 65605.0,
+            "min": 65605.0,
+            "max": 65605.0,
+            "population_stdev": 0.0
+          },
+          "accepted_orders_per_second": {
+            "samples": 10,
+            "mean": 444382.0397058,
+            "min": 415465.299826,
+            "max": 489789.269296,
+            "population_stdev": 20391.168612138223
+          },
+          "commands": {
+            "samples": 10,
+            "mean": 120000.0,
+            "min": 120000.0,
+            "max": 120000.0,
+            "population_stdev": 0.0
+          },
+          "commands_per_second": {
+            "samples": 10,
+            "mean": 812832.0214113,
+            "min": 759939.577458,
+            "max": 895887.696296,
+            "population_stdev": 37298.07535156111
+          },
+          "core_latency_ns.p50": {
+            "samples": 10,
+            "mean": 493.1,
+            "min": 451.0,
+            "max": 562.0,
+            "population_stdev": 32.39891973507759
+          },
+          "core_latency_ns.p95": {
+            "samples": 10,
+            "mean": 1116.1,
+            "min": 1032.0,
+            "max": 1253.0,
+            "population_stdev": 63.17665708155189
+          },
+          "core_latency_ns.p99": {
+            "samples": 10,
+            "mean": 3699.1,
+            "min": 3247.0,
+            "max": 4047.0,
+            "population_stdev": 221.2638470243162
+          },
+          "elapsed_seconds": {
+            "samples": 10,
+            "mean": 0.1479343808,
+            "min": 0.13394536,
+            "max": 0.157907291,
+            "population_stdev": 0.006600763020802835
+          },
+          "end_to_end_latency_ns.p50": {
+            "samples": 10,
+            "mean": 947.6,
+            "min": 832.0,
+            "max": 1042.0,
+            "population_stdev": 58.16390633373931
+          },
+          "end_to_end_latency_ns.p95": {
+            "samples": 10,
+            "mean": 1858.5,
+            "min": 1723.0,
+            "max": 1974.0,
+            "population_stdev": 77.83476087199087
+          },
+          "end_to_end_latency_ns.p99": {
+            "samples": 10,
+            "mean": 4544.5,
+            "min": 3907.0,
+            "max": 4970.0,
+            "population_stdev": 282.3732458998196
+          },
+          "environment.hardware_threads": {
+            "samples": 10,
+            "mean": 16.0,
+            "min": 16.0,
+            "max": 16.0,
+            "population_stdev": 0.0
+          },
+          "environment.warmup_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "executions": {
+            "samples": 10,
+            "mean": 21971.0,
+            "min": 21971.0,
+            "max": 21971.0,
+            "population_stdev": 0.0
+          },
+          "executions_per_second": {
+            "samples": 10,
+            "mean": 148822.7695204,
+            "min": 139138.603803,
+            "max": 164029.571461,
+            "population_stdev": 6828.966779552699
+          },
+          "queue.capacity": {
+            "samples": 10,
+            "mean": 256.0,
+            "min": 256.0,
+            "max": 256.0,
+            "population_stdev": 0.0
+          },
+          "queue.dropped_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.input_full_waits": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.input_high_water": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.output_full_waits": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "queue.output_high_water": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "rejected_commands": {
+            "samples": 10,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "population_stdev": 0.0
+          },
+          "resources.peak_rss_bytes": {
+            "samples": 10,
+            "mean": 34738176.0,
+            "min": 34680832.0,
+            "max": 34799616.0,
+            "population_stdev": 38292.67134061033
+          },
+          "resources.process_cpu_seconds": {
+            "samples": 10,
+            "mean": 0.1479519,
+            "min": 0.133979,
+            "max": 0.157926,
+            "population_stdev": 0.0065965753607459135
+          },
+          "schema_version": {
+            "samples": 10,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "population_stdev": 0.0
+          }
+        }
+      },
+      "candidate_to_baseline_throughput_ratio": 0.9926192838090748
+    }
+  }
+}
