@@ -34,7 +34,9 @@ impl Prices {
             mark: 0,
             index: 0,
             sequence: self.sequence,
-            observed: now,
+            // A feed outage has a receipt time but no new source time. Keep
+            // the source watermark so delayed, fresh recovery quotes can pass.
+            observed: m.price.map_or(0, |previous| previous.observed),
         };
         if let (Some(a), Some(b), Some(mid)) =
             (&self.reference_a, &self.reference_b, &self.midpoint)

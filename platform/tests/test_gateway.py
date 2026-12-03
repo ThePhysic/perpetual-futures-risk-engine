@@ -132,6 +132,33 @@ class Gateway(unittest.TestCase):
         cancel = self.request({"Cancel":dict(account=1,market=1,order=maker["action"]["Limit"]["order"])})
         self.assertTrue(self.submit(cancel)[0]["accepted"])
 
+    def test_feed_outage_preserves_sequence_without_advancing_source_time(self):
+        self.setup_market()
+        def batch(seq, source_time, receipt_time, missing=False):
+            q = dict(asset_market=1,price=1000,observed=source_time,confidence_bps=0)
+            return self.request({"Observe":dict(market=1,sequence=seq,reference_a=q,
+                reference_b=None if missing else q,midpoint=q)},at=receipt_time)
+        first = batch(2,98,99)
+        outage = batch(3,100,100,missing=True)
+        self.assertTrue(all(r["accepted"] for r in self.submit(first,outage)))
+        market = self.state()["markets"]["1"]
+        self.assertFalse(market["valid"])
+        self.assertEqual((market["price"]["observed"],market["price"]["sequence"]),(98,3))
+        old_sequence = batch(2,100,101)
+        old_source = batch(4,97,101)
+        recovery = batch(4,99,101)
+        self.assertEqual([r["accepted"] for r in self.submit(old_sequence,old_source,recovery)],
+                         [False,False,True])
+        market = self.state()["markets"]["1"]
+        self.assertTrue(market["valid"])
+        self.assertEqual(market["price"]["observed"],99)
+        expired = batch(5,99,200)
+        self.assertTrue(self.submit(expired)[0]["accepted"])
+        self.assertFalse(self.state()["markets"]["1"]["valid"])
+        self.assertFalse(self.submit(batch(5,199,201))[0]["accepted"])
+        self.assertTrue(self.submit(batch(6,199,201))[0]["accepted"])
+        self.assertTrue(self.state()["markets"]["1"]["valid"])
+
     def test_lost_ack_and_failure_before_commit(self):
         self.setup_market()
         row = self.request({"State":{"Withdraw":dict(account=1,asset=0,amount=300)}})
