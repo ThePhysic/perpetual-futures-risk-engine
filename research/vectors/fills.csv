@@ -1,0 +1,15 @@
+name,old_qty,old_basis,delta_qty,price,multiplier,new_qty,new_basis,realized
+open_long,0,0,3,100,5,3,1500,0
+open_short,0,0,-3,100,5,-3,1500,0
+average_long,3,1500,2,105,5,5,2550,0
+average_short,-3,1500,-2,105,5,-5,2550,0
+partial_long,3,302,-1,106,1,2,202,6
+partial_short,-3,302,1,106,1,-2,202,-6
+close_long,2,202,-2,95,1,0,0,-12
+close_short,-2,202,2,95,1,0,0,12
+reverse_short,-2,202,5,103,1,3,309,-4
+reverse_long,2,202,-5,95,1,-3,285,-12
+large_valid,0,0,1000000,1000000000,1000,1000000,1000000000000000000,0
+zero_price,0,0,1,0,1,ERR,ERR,ERR
+overflow_basis,0,0,2,9223372036854775807,1,ERR,ERR,ERR
+overflow_qty,9223372036854775807,9223372036854775807,1,1,1,ERR,ERR,ERR

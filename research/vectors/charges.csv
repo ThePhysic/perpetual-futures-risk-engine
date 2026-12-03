@@ -1,0 +1,8 @@
+name,amount,rate_bps,charge
+positive_dust,1,1,1
+whole,10000,99,99
+rounded_up,10001,99,100
+zero,9,0,0
+unit_rate,9223372036854775807,10000,9223372036854775807
+signed_liability,-1,10,ERR
+bad_rate,10000,10001,ERR
