@@ -3,6 +3,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 impl Policy {
     pub fn validate(&self) -> Result<()> {
+        self.validate_for(AdmissionRules::V2)
+    }
+    pub(crate) fn validate_for(&self, rules: AdmissionRules) -> Result<()> {
         for value in [
             self.multiplier,
             self.tick,
@@ -17,6 +20,8 @@ impl Policy {
             || self.max_age == 0
             || self.funding_interval == 0
             || self.max_order > self.max_position
+            || (rules == AdmissionRules::V2
+                && (self.max_order < self.lot || self.max_open_interest < self.lot))
             || self.tiers.last().map(|t| t.upper) != Some(i64::MAX)
         {
             return Err(Error::Invalid);
@@ -105,7 +110,7 @@ impl Asset {
         Ok((marked, adjusted))
     }
 }
-pub(crate) fn worst_lots(account: &Account, market: Id) -> Result<i64> {
+pub(crate) fn directional_lots(account: &Account, market: Id) -> Result<(i64, i64)> {
     let qty = account.positions.get(&market).map_or(0, |p| p.qty);
     let mut upside = qty;
     let mut downside = qty;
@@ -116,7 +121,11 @@ pub(crate) fn worst_lots(account: &Account, market: Id) -> Result<i64> {
             downside = add(downside, order.qty)?;
         }
     }
-    Ok(abs(upside)?.max(abs(downside)?))
+    Ok((upside.max(0), abs(downside.min(0))?))
+}
+pub(crate) fn worst_lots(account: &Account, market: Id) -> Result<i64> {
+    let (long, short) = directional_lots(account, market)?;
+    Ok(long.max(short))
 }
 pub(crate) fn contribution(
     account: &Account,

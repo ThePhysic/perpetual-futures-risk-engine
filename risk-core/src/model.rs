@@ -256,6 +256,21 @@ pub struct Posting {
     pub asset: Id,
     pub amount: i64,
 }
+/// A historical decision must be reproduced under its original admission rules.
+/// Before rule versions were recorded, all financial events used V1.
+#[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AdmissionRules {
+    #[default]
+    V1,
+    V2,
+}
+
+#[cfg(feature = "serde")]
+fn legacy_event(rules: &AdmissionRules) -> bool {
+    *rules == AdmissionRules::V1
+}
+
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Event {
@@ -264,4 +279,9 @@ pub struct Event {
     pub now: u64,
     pub command: Command,
     pub postings: Vec<Posting>,
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "legacy_event")
+    )]
+    pub rules: AdmissionRules,
 }

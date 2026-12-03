@@ -1,4 +1,4 @@
-use crate::risk::{evaluate, worst_lots};
+use crate::risk::{directional_lots, evaluate, worst_lots};
 use crate::*;
 use std::collections::BTreeMap;
 
@@ -78,7 +78,8 @@ impl Engine {
     pub fn replay(&mut self, events: &[Event]) -> Result<()> {
         let mut staged = self.clone();
         for event in events {
-            staged.apply(event.id, event.now, event.command.clone())?;
+            staged
+                .apply_with_rules(&[(event.id, event.now, event.command.clone())], event.rules)?;
             let i = *staged.by_id.get(&event.id).ok_or(Error::Missing)?;
             if &staged.journal[i] != event {
                 return Err(Error::Conflict);
@@ -105,7 +106,13 @@ impl Engine {
         if now < self.now() {
             return Err(Error::OutOfOrder);
         }
-        if order_id == 0 || order.qty == 0 || order.limit <= 0 {
+        let policy = &self.market(order.market)?.policy;
+        if order_id == 0
+            || order.qty == 0
+            || order.limit <= 0
+            || order.qty % policy.lot != 0
+            || order.limit % policy.tick != 0
+        {
             return Err(Error::Invalid);
         }
         let mut proposed = self.account(account)?.clone();
@@ -123,6 +130,17 @@ impl Engine {
     }
     /// Single-writer command boundary. All financial effects and journal records publish together.
     pub fn apply_batch(&mut self, operations: &[(Id, u64, Command)]) -> Result<()> {
+        self.apply_with_rules(operations, AdmissionRules::V2)
+    }
+    /// Reconstruct an already committed V1 journal prefix. New admissions use apply_batch.
+    pub fn apply_batch_v1(&mut self, operations: &[(Id, u64, Command)]) -> Result<()> {
+        self.apply_with_rules(operations, AdmissionRules::V1)
+    }
+    fn apply_with_rules(
+        &mut self,
+        operations: &[(Id, u64, Command)],
+        rules: AdmissionRules,
+    ) -> Result<()> {
         // A single observation validates every fallible condition before updating its one market.
         // It cannot post money or affect any other account. Avoid copying the portfolio population.
         if let [(id, now, command @ Command::Price { .. })] = operations {
@@ -141,13 +159,15 @@ impl Engine {
             }
             let revision = self.revision().checked_add(1).ok_or(Error::Overflow)?;
             let mut postings = Vec::new();
-            self.state.execute(command, *now, revision, &mut postings)?;
+            self.state
+                .execute(command, *now, revision, &mut postings, rules)?;
             self.append(Event {
                 id: *id,
                 now: *now,
                 command: command.clone(),
                 revision,
                 postings,
+                rules,
             });
             return Ok(());
         }
@@ -177,7 +197,7 @@ impl Engine {
             time = *now;
             revision = revision.checked_add(1).ok_or(Error::Overflow)?;
             let mut postings = Vec::new();
-            state.execute(command, *now, revision, &mut postings)?;
+            state.execute(command, *now, revision, &mut postings, rules)?;
             seen.insert(*id, pending.len());
             pending.push(Event {
                 id: *id,
@@ -185,6 +205,7 @@ impl Engine {
                 revision,
                 command: command.clone(),
                 postings,
+                rules,
             });
         }
         for event in pending {
@@ -280,6 +301,7 @@ impl State {
         now: u64,
         revision: u64,
         out: &mut Vec<Posting>,
+        rules: AdmissionRules,
     ) -> Result<()> {
         use Command::*;
         match *cmd {
@@ -306,7 +328,7 @@ impl State {
                 if market == 0 {
                     return Err(Error::Invalid);
                 }
-                policy.validate()?;
+                policy.validate_for(rules)?;
                 if let Some(m) = self.markets.get_mut(&market) {
                     if m.policy.version.checked_add(1) != Some(policy.version)
                         || (
@@ -494,6 +516,7 @@ impl State {
                         reduce_only,
                     },
                     now,
+                    rules,
                 )?;
                 self.account_mut(account)?.revision = revision;
             }
@@ -553,6 +576,7 @@ impl State {
                     now,
                     revision,
                     out,
+                    rules,
                 )?;
             }
             StartLiquidation { account } => {
@@ -594,7 +618,15 @@ impl State {
         }
         Ok(())
     }
-    fn reserve(&mut self, account: Id, id: Id, order: Id, o: Order, now: u64) -> Result<()> {
+    fn reserve(
+        &mut self,
+        account: Id,
+        id: Id,
+        order: Id,
+        o: Order,
+        now: u64,
+        rules: AdmissionRules,
+    ) -> Result<()> {
         let m = self.market(id)?;
         m.observation(now)?;
         let p = &m.policy;
@@ -633,16 +665,44 @@ impl State {
         let max_position = p.max_position;
         let oi_limit = p.max_open_interest;
         let oi = m.open_interest;
-        let previous = worst_lots(a, id)?;
+        let previous = if rules == AdmissionRules::V1 {
+            worst_lots(a, id)?
+        } else {
+            0
+        };
+        let buy = o.qty > 0;
         let reduce_only = o.reduce_only;
         self.account_mut(account)?.orders.insert(order, o);
         let a = self.account(account)?;
-        let peak = worst_lots(a, id)?;
-        if !reduce_only
-            && (peak > max_position || add(oi, peak.saturating_sub(abs(pos)?).max(0))? > oi_limit)
-            && peak > previous
-        {
-            return Err(Error::Limit);
+        match rules {
+            AdmissionRules::V1 => {
+                let peak = worst_lots(a, id)?;
+                if !reduce_only
+                    && (peak > max_position
+                        || add(oi, peak.saturating_sub(abs(pos)?).max(0))? > oi_limit)
+                    && peak > previous
+                {
+                    return Err(Error::Limit);
+                }
+            }
+            AdmissionRules::V2 if !reduce_only => {
+                let (long, short) = directional_lots(a, id)?;
+                let (endpoint, existing) = if buy {
+                    (long, pos.max(0))
+                } else {
+                    (short, (-pos).max(0))
+                };
+                // Counterparties can open throughout this path. The portion that
+                // crosses flat creates new OI even when gross account size falls.
+                let opening = endpoint - existing;
+                if opening > 0
+                    && (endpoint > max_position
+                        || i128::from(oi) + i128::from(opening) > i128::from(oi_limit))
+                {
+                    return Err(Error::Limit);
+                }
+            }
+            AdmissionRules::V2 => {}
         }
         let h = self.health(account, now)?;
         if !reduce_only && h.initial_headroom < 0 {
@@ -716,6 +776,7 @@ impl State {
         now: u64,
         revision: u64,
         out: &mut Vec<Posting>,
+        rules: AdmissionRules,
     ) -> Result<()> {
         let m = self.market(id)?;
         let mark = m.observation(now)?.mark;
@@ -730,7 +791,7 @@ impl State {
         }
         let policy = m.policy.clone();
         let index = m.funding_index;
-        let mut oi = m.open_interest;
+        let mut oi = i128::from(m.open_interest);
         let mut both_reducing = true;
         for (j, (account, order)) in sides.into_iter().enumerate() {
             let delta = if j == 0 { qty } else { -qty };
@@ -739,7 +800,12 @@ impl State {
             let a = self.account_mut(account)?;
             let old = a.positions.get(&id).copied().unwrap_or_default();
             let (position, realized, funding) = old.fill(delta, price, policy.multiplier, index)?;
-            oi = add(oi, sub(position.qty.max(0), old.qty.max(0))?)?;
+            // A transfer can move a long between accounts while OI is already
+            // at the representation limit. Bound the result after both legs.
+            oi += i128::from(position.qty.max(0)) - i128::from(old.qty.max(0));
+            if rules == AdmissionRules::V1 {
+                narrow(oi)?;
+            }
             if !reduces && abs(position.qty)? > policy.max_position {
                 return Err(Error::Limit);
             }
@@ -792,10 +858,14 @@ impl State {
             }
         }
         let m = self.market_mut(id)?;
-        if oi < 0 || (oi > policy.max_open_interest && oi > m.open_interest && !both_reducing) {
+        if oi < 0
+            || (oi > i128::from(policy.max_open_interest)
+                && oi > i128::from(m.open_interest)
+                && !both_reducing)
+        {
             return Err(Error::Limit);
         }
-        m.open_interest = oi;
+        m.open_interest = narrow(oi)?;
         Ok(())
     }
     fn finish(

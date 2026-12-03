@@ -26,6 +26,8 @@ Per market, the initial reservation uses the largest absolute quantity after buy
 
 An ordinary reducing fill that leaves the account below initial margin must preserve or improve maintenance headroom after execution costs. Eligible liquidation fills may realize worse prices and resulting deficits.
 
+For a new bid, the entry check computes the long position reachable by filling that account's bids. For a new offer it computes the short position reachable by filling its offers. The directional endpoint must respect the position limit whenever the order can open lots. The increase in that side of the position, added to current market open interest, must fit the market cap. For example, selling twelve against a ten-lot long can open two short lots. The order consumes two lots of potential open interest even though the final absolute position is smaller. Other accounts' queued orders can change actual open interest before execution. The paired fill rechecks the cap using the aggregate change from both counterparties.
+
 ## Valuation, configuration and lifecycle
 
 
@@ -40,6 +42,8 @@ The coordinator cancels the distressed account's orders and starts liquidation a
 ## Replay and failure boundaries
 
 A repeated operation ID with an identical command has no extra financial effect. Reuse with a different payload fails. A batch commits ordered changes to all affected counterparties, reservations and financial postings together. Time plus state revision orders equal-time events. Snapshot restoration independently replays and checks the journal against the saved materialization. Reconciliation detects corrupt or inconsistent derived snapshots. This authenticated-input assumption requires the caller to control the authoritative source and persist financial requests. The platform gateway supplies durable storage, request sequencing and synchronization with C++ execution.
+
+An event's admission-rule version is independent of the market's risk-parameter version. Financial journals written before versioning use V1. Fresh admissions use V2, which accounts for the opening leg of a reversal, requires each market's limits to accommodate one minimum lot, and checks the representable open interest after both sides of a fill. Historical replay retains the original policy decisions and error boundaries.
 
 ## Reproduction
 

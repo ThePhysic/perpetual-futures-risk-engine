@@ -162,6 +162,180 @@ fn exact_margin_reservation_and_rollback() {
     );
     assert_eq!(e.health(1, 0).unwrap().withdrawable_cash, 100);
 }
+
+#[test]
+fn reserve_counts_opening_lots_on_a_reversal_in_either_direction() {
+    let mut e = setup(1000);
+    trade(&mut e);
+    let mut p = policy();
+    p.version = 2;
+    p.max_open_interest = 11;
+    run(
+        &mut e,
+        Configure {
+            market: 1,
+            policy: p,
+        },
+    );
+    for (account, side) in [(1, -1), (2, 1)] {
+        // Closing ten and opening one just fits the remaining OI. The next
+        // order consumes another lot even though both endpoints remain <=10.
+        run(&mut e, book(1, account, 4, 11 * side, 100, false));
+        check_rejected(&mut e, book(1, account, 5, side, 100, false), Error::Limit);
+        run(&mut e, Cancel { account, order: 4 });
+        check_rejected(
+            &mut e,
+            book(1, account, 6, 12 * side, 100, false),
+            Error::Limit,
+        );
+    }
+    // Old receipts and snapshots retain the historical, less strict check.
+    let legacy_order = book(1, 1, 7, -12, 100, false);
+    let id = e.revision() + 1;
+    e.apply_batch_v1(&[(id, 0, legacy_order)]).unwrap();
+    assert_eq!(e.events().last().unwrap().rules, AdmissionRules::V1);
+    assert_eq!(Engine::restore(e.snapshot()).unwrap(), e);
+
+    let mut tightened = policy();
+    tightened.version = 3;
+    tightened.max_order = 5;
+    tightened.max_position = 5;
+    run(
+        &mut e,
+        Configure {
+            market: 1,
+            policy: tightened,
+        },
+    );
+    // A grandfathered long can close. Its resting offers can only open
+    // five short lots under the newly tightened account position limit.
+    run(&mut e, book(1, 1, 8, -3, 100, false));
+    check_rejected(&mut e, book(1, 1, 9, -1, 100, false), Error::Limit);
+}
+
+#[test]
+fn reject_market_policy_that_cannot_admit_one_lot() {
+    let mut p = policy();
+    p.lot = 2;
+    p.max_order = 1;
+    assert_eq!(p.validate(), Err(Error::Invalid));
+    let mut e = Engine::default();
+    let config = Configure {
+        market: 1,
+        policy: p.clone(),
+    };
+    check_rejected(&mut e, config.clone(), Error::Invalid);
+    e.apply_batch_v1(&[(1, 0, config)]).unwrap();
+    assert_eq!(Engine::restore(e.snapshot()).unwrap(), e);
+    p.max_order = 2;
+    p.max_open_interest = 1;
+    assert_eq!(p.validate(), Err(Error::Invalid));
+    p.max_open_interest = 2;
+    assert!(p.validate().is_ok());
+
+    // A fractional minimum fill cannot be priced by the reservation formula,
+    // whose execution fee is rounded once per whole minimum lot.
+    let mut e = setup(1000);
+    p.tick = 2;
+    run(
+        &mut e,
+        Configure {
+            market: 2,
+            policy: p,
+        },
+    );
+    run(
+        &mut e,
+        Price {
+            market: 2,
+            observation: Observation {
+                mark: 100,
+                index: 100,
+                observed: 0,
+                sequence: 1,
+            },
+        },
+    );
+    let mut order = Order {
+        market: 2,
+        qty: 1,
+        limit: 100,
+        reduce_only: false,
+    };
+    assert_eq!(
+        e.projected_order(1, 1, order.clone(), 0),
+        Err(Error::Invalid)
+    );
+    order.qty = 2;
+    order.limit = 101;
+    assert_eq!(
+        e.projected_order(1, 1, order.clone(), 0),
+        Err(Error::Invalid)
+    );
+    order.limit = 100;
+    assert!(e.projected_order(1, 1, order, 0).is_ok());
+}
+
+#[test]
+fn matched_transfer_at_maximum_open_interest() {
+    let mut e = setup(i64::MAX / 8);
+    let mut p = policy();
+    p.version = 2;
+    p.max_position = i64::MAX;
+    p.max_open_interest = i64::MAX;
+    p.max_order = i64::MAX;
+    run(
+        &mut e,
+        Configure {
+            market: 1,
+            policy: p,
+        },
+    );
+    run(&mut e, price(1, 0, 2));
+    run(
+        &mut e,
+        Deposit {
+            account: 2,
+            asset: CASH,
+            amount: i64::MAX / 8,
+        },
+    );
+    run(&mut e, book(1, 3, 30, 1, 1, false)); // rests before OI reaches the cap
+    run(&mut e, book(1, 1, 31, i64::MAX, 1, false));
+    run(&mut e, book(1, 2, 32, -i64::MAX, 1, false));
+    run(
+        &mut e,
+        Fill {
+            market: 1,
+            buyer: 1,
+            seller: 2,
+            buy_order: 31,
+            sell_order: 32,
+            qty: i64::MAX,
+            price: 1,
+        },
+    );
+    run(&mut e, book(1, 1, 33, -1, 1, true));
+    let transfer = Fill {
+        market: 1,
+        buyer: 3,
+        seller: 1,
+        buy_order: 30,
+        sell_order: 33,
+        qty: 1,
+        price: 1,
+    };
+    let before = e.clone();
+    assert_eq!(
+        e.apply_batch_v1(&[(e.revision() + 1, 0, transfer.clone())]),
+        Err(Error::Overflow)
+    );
+    assert_eq!(e, before);
+    run(&mut e, transfer);
+    assert_eq!(e.market(1).unwrap().open_interest, i64::MAX);
+    assert_eq!(e.account(1).unwrap().positions[&1].qty, i64::MAX - 1);
+    assert_eq!(e.account(3).unwrap().positions[&1].qty, 1);
+}
 #[test]
 fn marks_and_exactly_once_funding() {
     let mut e = setup(1000);
