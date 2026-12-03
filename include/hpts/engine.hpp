@@ -23,6 +23,8 @@ struct Command {
     // Replacement quantity is the desired NEW REMAINING quantity, not lifetime quantity.
     std::int64_t quantity = 0;
     bool enabled = false;
+    // Derivatives liquidation orders may take available liquidity and expire the rest.
+    bool immediate_or_cancel = false;
 };
 
 struct AccountConfig {
@@ -102,11 +104,21 @@ struct Snapshot {
     [[nodiscard]] std::string digest() const;
 };
 
+// The single-writer matching engine owns FIFO priority. In derivatives mode the
+// caller supplies the portfolio accounting authority. Its decision is requested
+// after staging all allocations, immediately before the no-allocation book commit.
+class DerivativesSettlement {
+public:
+    virtual ~DerivativesSettlement() = default;
+    virtual bool accept(const Command&, const std::vector<Event>&) = 0;
+};
+
 class Engine {
 public:
     // Accounts need nonnegative cash with a representable total cash sum. Cash is
     // conserved, so no later seller credit can exceed the representable total.
     explicit Engine(EngineConfig config);
+    explicit Engine(DerivativesSettlement& settlement);
     ~Engine();
     Engine(Engine&&) noexcept;
     Engine& operator=(Engine&&) noexcept;

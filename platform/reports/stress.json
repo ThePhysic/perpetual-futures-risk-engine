@@ -1,0 +1,139 @@
+[
+  {
+    "policy": "baseline",
+    "initial_bps": 1000,
+    "entry_lots": 10,
+    "entry_margin": 1000,
+    "funded_equity": 1580,
+    "maintenance": 600,
+    "fills": [
+      {
+        "maker": 4,
+        "order": 133,
+        "price": 790,
+        "quantity": 3
+      },
+      {
+        "maker": 4,
+        "order": 136,
+        "price": 760,
+        "quantity": 7
+      }
+    ],
+    "slippage_cost": 310,
+    "final_health": {
+      "Ok": {
+        "adjusted_collateral": -689,
+        "collateral": -689,
+        "contributions": [],
+        "gross": 0,
+        "initial": 0,
+        "initial_headroom": -689,
+        "maintenance": 0,
+        "maintenance_headroom": -689,
+        "marked_equity": -689,
+        "net": 0,
+        "reserved": 0,
+        "risk_equity": -689,
+        "withdrawable_cash": 0
+      }
+    },
+    "status": "Resolved",
+    "fund_remaining": 0,
+    "uncovered": 689,
+    "rejections": [
+      {
+        "id": 26,
+        "reason": "Margin"
+      },
+      {
+        "id": 27,
+        "reason": "Margin"
+      },
+      {
+        "id": 36,
+        "reason": "no executable liquidation liquidity"
+      }
+    ]
+  },
+  {
+    "policy": "higher_initial",
+    "initial_bps": 2200,
+    "entry_lots": 5,
+    "entry_margin": 1100,
+    "funded_equity": 1590,
+    "maintenance": 300,
+    "fills": [],
+    "slippage_cost": 0,
+    "final_health": {
+      "Ok": {
+        "adjusted_collateral": 1590,
+        "collateral": 1590,
+        "contributions": [
+          {
+            "funding": 0,
+            "initial": 880,
+            "maintenance": 240,
+            "mark": 800,
+            "market": 1,
+            "notional": 4000,
+            "reserved": 0,
+            "upnl": -1000,
+            "version": 1
+          }
+        ],
+        "gross": 4000,
+        "initial": 880,
+        "initial_headroom": -290,
+        "maintenance": 240,
+        "maintenance_headroom": 350,
+        "marked_equity": 590,
+        "net": 4000,
+        "reserved": 0,
+        "risk_equity": 590,
+        "withdrawable_cash": 0
+      }
+    },
+    "status": "Healthy",
+    "fund_remaining": 50,
+    "uncovered": 0,
+    "rejections": [
+      {
+        "id": 21,
+        "reason": "Margin"
+      },
+      {
+        "id": 26,
+        "reason": "Margin"
+      },
+      {
+        "id": 27,
+        "reason": "Margin"
+      },
+      {
+        "id": 33,
+        "reason": "Ineligible"
+      },
+      {
+        "id": 35,
+        "reason": "ineligible liquidation quantity or account"
+      },
+      {
+        "id": 36,
+        "reason": "ineligible liquidation quantity or account"
+      },
+      {
+        "id": 38,
+        "reason": "ineligible liquidation quantity or account"
+      },
+      {
+        "id": 39,
+        "reason": "Ineligible"
+      },
+      {
+        "id": 40,
+        "reason": "Ineligible"
+      }
+    ]
+  }
+]

@@ -291,6 +291,7 @@ struct Engine::Impl {
     struct Fill { Id maker; Integer price; Integer quantity; };
 
     EngineConfig configuration;
+    DerivativesSettlement* derivatives;
     Id sequence = 0;
     bool kill_switch = false;
     Integer total_cash = 0;
@@ -301,9 +302,10 @@ struct Engine::Impl {
     std::set<Id> commands;
     std::set<Id> used_orders;
 
-    explicit Impl(EngineConfig config) : configuration(std::move(config)) {
+    explicit Impl(EngineConfig config, DerivativesSettlement* settlement = nullptr)
+        : configuration(std::move(config)), derivatives(settlement) {
         const auto& c = configuration;
-        if (c.accounts.empty() || c.accounts.size() > c.max_accounts || c.max_active_orders == 0 ||
+        if ((!derivatives && c.accounts.empty()) || c.accounts.size() > c.max_accounts || c.max_active_orders == 0 ||
             c.max_order_ids == 0 || c.max_commands == 0 || c.max_account_id_length == 0 ||
             c.max_price <= 0 || c.max_quantity <= 0) throw std::invalid_argument("invalid engine resource limits");
         for (const auto& initial : c.accounts) {
@@ -346,7 +348,7 @@ struct Engine::Impl {
 
     template <typename Book>
     bool plan_fills(const Book& book, const OrderSnapshot& incoming, std::vector<Fill>& plan,
-                    Integer& remaining, std::size_t& terminal_makers) const {
+                    Integer& remaining, std::size_t& terminal_makers, bool single_maker) const {
         for (const auto& [price, queue] : book) {
             if ((incoming.side == Side::Buy && price > incoming.price) ||
                 (incoming.side == Side::Sell && price < incoming.price)) break;
@@ -358,6 +360,7 @@ struct Engine::Impl {
                 plan.push_back({maker.id, maker.price, quantity});
                 remaining -= quantity;
                 if (quantity == maker.remaining) ++terminal_makers;
+                if (single_maker) return true;
             }
         }
         return true;
@@ -385,7 +388,7 @@ struct Engine::Impl {
             command.type != CommandType::Replace) return fail("INVALID_COMMAND_TYPE");
         if (!valid_identifier(command.account_id, configuration.max_account_id_length)) return fail("INVALID_ACCOUNT_ID");
         const auto account_it = accounts.find(command.account_id);
-        if (account_it == accounts.end()) return fail("UNKNOWN_ACCOUNT");
+        if (!derivatives && account_it == accounts.end()) return fail("UNKNOWN_ACCOUNT");
         if (command.order_id == 0) return fail("INVALID_ORDER_ID");
         const bool replacing = command.type == CommandType::Replace;
         const auto old = orders.find(command.order_id);
@@ -394,14 +397,18 @@ struct Engine::Impl {
             if (old->second.state.account_id != command.account_id) return fail("NOT_OWNER");
         }
         if (command.type == CommandType::Cancel) {
-            auto updated = account_it->second;
             const auto original = old->second.state;
-            unreserve(updated, original.side, original.price, original.remaining);
             Outcome output{sequence, command.command_id, true, "OK", {}};
             output.events.reserve(2);
             output.events.push_back(order_event(EventType::Cancelled, original));
             output.events.emplace_back();
-            assign_account_numbers(account_it->second, updated);
+            if (derivatives) {
+                if (!derivatives->accept(command, output.events)) return fail("PORTFOLIO_RISK");
+            } else {
+                auto updated = account_it->second;
+                unreserve(updated, original.side, original.price, original.remaining);
+                assign_account_numbers(account_it->second, updated);
+            }
             erase_order(command.order_id);
             output.events.back() = book_event();
             return output;
@@ -420,21 +427,26 @@ struct Engine::Impl {
         OrderSnapshot incoming{command.order_id, command.account_id, side, command.price,
                                command.quantity, keeps_priority ? old->second.state.priority : sequence};
         std::map<std::string, AccountSnapshot> account_updates;
-        account_updates.emplace(command.account_id, account_it->second);
-        auto& incoming_account = account_updates.at(command.account_id);
-        if (replacing) {
-            const auto& original = old->second.state;
-            unreserve(incoming_account, original.side, original.price, original.remaining);
+        if (!derivatives) {
+            auto& incoming_account = account_updates.emplace(command.account_id, account_it->second).first->second;
+            if (replacing) {
+                const auto& original = old->second.state;
+                unreserve(incoming_account, original.side, original.price, original.remaining);
+            }
+            if (!reserve(incoming_account, side, incoming.price, incoming.remaining)) return fail("ARITHMETIC_OVERFLOW");
+            if (const auto error = risk_error(incoming_account); !error.empty()) return fail(error);
         }
-        if (!reserve(incoming_account, side, incoming.price, incoming.remaining)) return fail("ARITHMETIC_OVERFLOW");
-        if (const auto error = risk_error(incoming_account); !error.empty()) return fail(error);
 
         std::vector<Fill> plan;
         Integer remaining = incoming.remaining;
         std::size_t terminal_makers = 0;
-        const bool safe = side == Side::Buy ? plan_fills(asks, incoming, plan, remaining, terminal_makers)
-                                           : plan_fills(bids, incoming, plan, remaining, terminal_makers);
+        // Reevaluate a liquidation after each maker, including partial recovery
+        // that would make a second fill financially ineligible.
+        const bool single_maker = derivatives && command.immediate_or_cancel;
+        const bool safe = side == Side::Buy ? plan_fills(asks, incoming, plan, remaining, terminal_makers, single_maker)
+                                           : plan_fills(bids, incoming, plan, remaining, terminal_makers, single_maker);
         if (!safe) return fail("SELF_TRADE");
+        if (derivatives && command.immediate_or_cancel) remaining = 0;
         const std::size_t final_count = orders.size() - (replacing ? 1U : 0U) - terminal_makers + (remaining > 0 ? 1U : 0U);
         if (final_count > configuration.max_active_orders) return fail("ORDER_CAPACITY");
 
@@ -444,16 +456,18 @@ struct Engine::Impl {
         output.events.push_back(order_event(replacing ? EventType::Replaced : EventType::Accepted, incoming));
         for (const auto& fill : plan) {
             const auto& maker = orders.at(fill.maker).state;
-            account_updates.try_emplace(maker.account_id, accounts.at(maker.account_id));
-            auto& maker_account = account_updates.at(maker.account_id);
-            auto& buyer = side == Side::Buy ? incoming_account : maker_account;
-            auto& seller = side == Side::Sell ? incoming_account : maker_account;
-            Integer notional = 0;
-            if (!multiply(fill.price, fill.quantity, notional) || !subtract(buyer.cash, notional, buyer.cash) ||
-                !add(seller.cash, notional, seller.cash) || !add(buyer.position, fill.quantity, buyer.position) ||
-                !subtract(seller.position, fill.quantity, seller.position)) return fail("ARITHMETIC_OVERFLOW");
-            unreserve(incoming_account, side, incoming.price, fill.quantity);
-            unreserve(maker_account, maker.side, maker.price, fill.quantity);
+            if (!derivatives) {
+                auto& incoming_account = account_updates.at(command.account_id);
+                auto& maker_account = account_updates.try_emplace(maker.account_id, accounts.at(maker.account_id)).first->second;
+                auto& buyer = side == Side::Buy ? incoming_account : maker_account;
+                auto& seller = side == Side::Sell ? incoming_account : maker_account;
+                Integer notional = 0;
+                if (!multiply(fill.price, fill.quantity, notional) || !subtract(buyer.cash, notional, buyer.cash) ||
+                    !add(seller.cash, notional, seller.cash) || !add(buyer.position, fill.quantity, buyer.position) ||
+                    !subtract(seller.position, fill.quantity, seller.position)) return fail("ARITHMETIC_OVERFLOW");
+                unreserve(incoming_account, side, incoming.price, fill.quantity);
+                unreserve(maker_account, maker.side, maker.price, fill.quantity);
+            }
             Event trade = order_event(EventType::Trade, incoming);
             trade.maker_order_id = maker.id;
             trade.maker_account_id = maker.account_id;
@@ -484,6 +498,7 @@ struct Engine::Impl {
             else staged_ask_level.try_emplace(incoming.price);
         }
 
+        if (derivatives && !derivatives->accept(command, output.events)) return fail("PORTFOLIO_RISK");
         for (const auto& [id, account] : account_updates) assign_account_numbers(accounts.at(id), account);
         if (keeps_priority) {
             old->second.state.remaining = remaining;
@@ -515,6 +530,7 @@ struct Engine::Impl {
 };
 
 Engine::Engine(EngineConfig config) : impl_(std::make_unique<Impl>(std::move(config))) {}
+Engine::Engine(DerivativesSettlement& settlement) : impl_(std::make_unique<Impl>(EngineConfig{}, &settlement)) {}
 Engine::~Engine() = default;
 Engine::Engine(Engine&&) noexcept = default;
 Engine& Engine::operator=(Engine&&) noexcept = default;
@@ -571,6 +587,7 @@ std::vector<std::string> Engine::invariant_errors() const {
             order.price > impl_->configuration.max_price || order.remaining > impl_->configuration.max_quantity ||
             order.priority == 0 || order.priority > impl_->sequence || !impl_->used_orders.contains(id)) report("invalid active order");
         if (memberships[id] != 1) report("active order membership count");
+        if (impl_->derivatives) continue;
         const auto account = computed.find(order.account_id);
         if (account == computed.end()) report("unknown active owner");
         else if (!reserve(account->second, order.side, order.price, order.remaining)) report("reservation recomputation overflow");

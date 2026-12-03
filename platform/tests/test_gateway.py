@@ -1,0 +1,163 @@
+"""Integration contracts through the real C++ book, Rust authority and SQLite gateway."""
+import csv
+import json
+import sqlite3
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "platform/examples"))
+from stress import tape
+
+EXE = Path(sys.argv.pop(1)).resolve()
+
+
+class Gateway(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.db = Path(self.tmp.name) / "test.sqlite"
+        self.key = 0
+
+    def request(self, action, at=0):
+        self.key += 1
+        return dict(id=self.key, at=at, action=action)
+
+    def submit(self, *rows):
+        stdout = subprocess.check_output([EXE, "run", self.db], text=True,
+            input="".join(json.dumps(row) + "\n" for row in rows))
+        return [json.loads(line) for line in stdout.splitlines()]
+
+    def state(self):
+        return json.loads(subprocess.check_output([EXE, "inspect", self.db]))
+
+    def setup_market(self, multiplier=1):
+        rows, _ = tape(1000)
+        rows = rows[:18]
+        for row in rows:
+            if cfg := row["action"]["State"].get("Configure"):
+                cfg["policy"].update(multiplier=multiplier, fee_bps=0)
+        self.key = len(rows)
+        self.assertTrue(all(x["accepted"] for x in self.submit(*rows)))
+
+    def order(self, account, qty, limit, **kw):
+        return self.request({"Limit":dict(account=account, qty=qty, limit=limit,
+                                          market=1, order=self.key+100, **kw)})
+
+    def trade(self, qty, price):
+        return [self.order(2,-qty,price), self.order(4,qty,price)]
+
+    def test_python_financial_vectors_through_fifo(self):
+        # Seed weighted average entry basis with adjacent integer execution prices.
+        with (ROOT / "research/vectors/fills.csv").open() as f:
+            vectors = [v for v in csv.DictReader(f) if v["new_qty"] != "ERR"
+                       and abs(int(v["delta_qty"])) <= 100]
+        for vector in vectors:
+            with self.subTest(vector=vector["name"]):
+                self.db = Path(self.tmp.name) / (vector["name"] + ".sqlite")
+                multiplier = int(vector["multiplier"])
+                self.setup_market(multiplier)
+                old = int(vector["old_qty"])
+                rows = []
+                if old:
+                    cost = int(vector["old_basis"]) // multiplier
+                    price, premium_lots = divmod(cost,abs(old))
+                    sign = 1 if old>0 else -1
+                    rows.extend(self.trade(sign*(abs(old)-premium_lots),price))
+                    if premium_lots:
+                        rows.extend(self.trade(sign*premium_lots,price+1))
+                rows.extend(self.trade(int(vector["delta_qty"]),int(vector["price"])))
+                # Mark individual test batches to the matching economic price scale.
+                quote = self.request({"State":{"Price":{"market":1,"observation":{
+                    "sequence":2,"observed":0,"mark":100,"index":100}}}})
+                receipts = self.submit(quote,*rows)
+                self.assertTrue(all(r["accepted"] for r in receipts),receipts)
+                account = self.state()["accounts"]["4"]
+                pos = account["positions"].get("1",dict(qty=0,basis=0))
+                self.assertEqual((pos["qty"],pos["basis"],account["balances"]["0"]-20000),
+                    tuple(int(vector[key]) for key in ("new_qty","new_basis","realized")))
+
+    def test_concurrent_withdrawals_and_ambiguous_ack(self):
+        self.setup_market()
+        rows = [self.request({"State":{"Withdraw":dict(account=1,asset=0,amount=1000)}})
+                for _ in range(2)]
+        children = [subprocess.Popen([EXE,"run",self.db], text=True, stdin=subprocess.PIPE,
+                                     stdout=subprocess.PIPE) for _ in rows]
+        for p,row in zip(children,rows):
+            p.stdin.write(json.dumps(row)+"\n")
+            p.stdin.flush()
+        receipts = [json.loads(p.stdout.readline()) for p in children]
+        for p in children:
+            p.kill()
+            p.communicate()
+        self.assertEqual(sum(r["accepted"] for r in receipts),1)
+        self.assertEqual(self.submit(*rows),receipts)
+        self.assertEqual(self.state()["accounts"]["1"]["balances"]["0"],600)
+        altered = dict(rows[0],at=1)
+        p = subprocess.run([EXE,"run",self.db],input=json.dumps(altered),text=True,capture_output=True)
+        self.assertNotEqual(p.returncode,0)
+        self.assertIn("conflicting payload",p.stderr)
+
+    def test_oracle_loss_and_recovery_keeps_cancellation_available(self):
+        self.setup_market()
+        resting = self.order(1,1,990)
+        quote = dict(asset_market=1,price=1000,confidence_bps=1,observed=0)
+        feed = dict(market=1,sequence=2,reference_a=quote,reference_b=None,midpoint=quote)
+        rejected = self.order(1,1,995)
+        rows = [resting,self.request({"Observe":feed}),rejected,
+                self.request({"Cancel":{"market":1,"account":1,"order":resting["action"]["Limit"]["order"]}}),
+                self.request({"Observe":dict(feed,sequence=3,reference_b=quote)}),
+                self.order(1,1,995)]
+        self.assertEqual([r["accepted"] for r in self.submit(*rows)],[True,True,False,True,True,True])
+        # The next unrelated event advances the clock past expiry.
+        self.submit(self.request({"State":{"FundInsurance":{"amount":1}}},at=101))
+        self.assertEqual(self.state()["health"]["1"],{"Err":"StalePrice"})
+        subprocess.run([EXE,"verify",self.db],check=True,stdout=subprocess.DEVNULL)
+
+    def test_financial_rejection_retains_fifo_maker_and_releases_taker(self):
+        self.setup_market()
+        maker = self.order(1,10,1000)
+        move = self.request({"State":{"Price":{"market":1,"observation":{
+            "sequence":2,"observed":0,"mark":500,"index":500}}}})
+        taker = self.order(2,-10,1000)
+        receipts = self.submit(maker,move,taker)
+        self.assertEqual([r["accepted"] for r in receipts],[True,True,False])
+        state = self.state()["accounts"]
+        self.assertIn(str(maker["action"]["Limit"]["order"]),state["1"]["orders"])
+        self.assertEqual(state["2"]["orders"],{})
+        cancel = self.request({"Cancel":dict(account=1,market=1,order=maker["action"]["Limit"]["order"])})
+        self.assertTrue(self.submit(cancel)[0]["accepted"])
+
+    def test_lost_ack_and_failure_before_commit(self):
+        self.setup_market()
+        row = self.request({"State":{"Withdraw":dict(account=1,asset=0,amount=300)}})
+        db = sqlite3.connect(self.db, isolation_level=None)
+        self.addCleanup(db.close)
+        db.execute("CREATE TRIGGER interrupt BEFORE INSERT ON requests BEGIN SELECT RAISE(ABORT,'fault'); END")
+        failure = subprocess.run([EXE,"run",self.db],text=True,input=json.dumps(row),capture_output=True)
+        self.assertNotEqual(failure.returncode,0)
+        self.assertEqual(self.state()["accounts"]["1"]["balances"]["0"],1600)
+        db.execute("DROP TRIGGER interrupt")
+        # The client deliberately loses its response stream. Only the journal can
+        # distinguish an applied withdrawal from an uncommitted one on restart.
+        p = subprocess.Popen([EXE,"run",self.db],text=True,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL)
+        try:
+            p.stdin.write(json.dumps(row)+"\n")
+            p.stdin.flush()
+            deadline = time.monotonic()+10
+            while not db.execute("SELECT 1 FROM requests WHERE id=?",(str(row["id"]),)).fetchone():
+                self.assertLess(time.monotonic(),deadline)
+                time.sleep(.01)
+        finally:
+            p.kill()
+            p.communicate()
+        self.assertTrue(self.submit(row)[0]["accepted"])
+        self.assertEqual(self.state()["accounts"]["1"]["balances"]["0"],1300)
+
+
+if __name__ == "__main__":
+    unittest.main()

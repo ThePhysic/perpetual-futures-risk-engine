@@ -1,0 +1,15 @@
+[package]
+name = "perp-platform"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+default-run = "perp-platform"
+
+[dependencies]
+perp-risk-core = { path = "../risk-core", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+
+[build-dependencies]
+cc = "1"
