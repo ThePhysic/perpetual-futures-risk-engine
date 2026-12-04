@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore liquidation, portfolio margin, calibration, and local Solana evidence from the Perpetual Futures Risk Engine.">
+  <title>Risk Explorer · Perpetual Futures Risk Engine</title>
+  <link rel="canonical" href="https://thephysic.github.io/perpetual-futures-risk-engine/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Risk Explorer · Perpetual Futures Risk Engine">
+  <meta property="og:description" content="Inspect a recorded liquidation, historical risk policies, native benchmarks, and local Solana transactions.">
+  <meta property="og:url" content="https://thephysic.github.io/perpetual-futures-risk-engine/">
+  <meta property="og:image" content="https://thephysic.github.io/perpetual-futures-risk-engine/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">Skip to explorer</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="wordmark" href="#top"><span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i></span>Perpetual Futures Risk Engine</a>
+      <a href="https://github.com/ThePhysic/perpetual-futures-risk-engine">GitHub repository</a>
+    </div>
+  </header>
+  <main id="top">
+    <div class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Derivatives infrastructure research</p>
+        <h1>Risk Explorer</h1>
+        <p class="dek">Follow a leveraged account through a price shock, partial liquidation and an empty order book. Inspect the recorded fills, margin decisions and insurance movements at each step.</p>
+        <a class="start" href="#timeline">Explore the liquidation</a>
+      </div>
+    </div>
+    <nav class="section-nav" aria-label="Evidence sections">
+      <div class="container nav-links">
+        <a href="#timeline">Liquidation timeline</a>
+        <a href="#margin">Margin modes</a>
+        <a href="#policy">Policy calibration</a>
+        <a href="#historical">BTC drawdown</a>
+        <a href="#performance">Native performance</a>
+        <a href="#solana">Local Solana</a>
+      </div>
+    </nav>
+    <noscript><p class="container notice">JavaScript displays the recorded evidence. The reports and reproducibility commands are available in the <a href="https://github.com/ThePhysic/perpetual-futures-risk-engine">repository</a>.</p></noscript>
+    <p id="load-status" class="container notice" role="status">Loading recorded evidence…</p>
+    <div id="explorer" class="container evidence" hidden>
+      <section id="timeline" aria-labelledby="timeline-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Recorded native simulation</p><h2 id="timeline-title">Liquidation under limited depth</h2></div>
+          <a class="source" id="timeline-source">Operator report</a>
+        </div>
+        <p class="section-intro">Both policies receive the same sequence of price and order requests. Raising initial margin changes which entries the venue admits and therefore changes exposure before the shock. Amounts in this scenario are in integer quote atoms.</p>
+        <div id="scenario-stats" class="stats" aria-label="Selected scenario summary"></div>
+        <div class="panel timeline-panel">
+          <div class="controls">
+            <label>Policy <select id="scenario"></select></label>
+            <label>Trader <select id="trader"></select></label>
+            <label class="request-control">Journal request <select id="request"></select></label>
+          </div>
+          <div class="chart-title">
+            <h3>Equity and maintenance</h3>
+            <div class="chart-key" aria-hidden="true"><span class="equity-key">Risk-adjusted equity</span><span class="maintenance-key">Maintenance requirement</span></div>
+          </div>
+          <div class="chart-frame"><canvas id="timeline-chart" role="img" aria-label="Risk-adjusted equity and maintenance requirement by request. Select a journal request for the exact values."></canvas></div>
+          <div class="timeline-control">
+            <button type="button" id="previous">Previous</button>
+            <label class="slider-label" for="step">Timeline position <span id="position"></span></label>
+            <input id="step" type="range" min="0" max="0" value="0">
+            <button type="button" id="next">Next</button>
+          </div>
+          <details id="chart-table"><summary>Chart values</summary><div id="timeline-values"></div></details>
+        </div>
+        <p id="request-caption" class="request-caption" aria-live="polite"></p>
+        <div id="account-metrics" class="stats" aria-label="Selected account at the chosen request"></div>
+        <div class="split">
+          <div class="panel detail"><h3>Risk contributions</h3><div id="risk-detail"></div></div>
+          <div class="panel detail"><h3>Collateral and insurance</h3><div id="collateral-detail"></div></div>
+        </div>
+        <div class="panel detail fills-panel"><h3>Simulated executions</h3><div id="fills"></div></div>
+        <div class="panel detail fills-panel"><h3>Ledger postings</h3><div id="postings"></div></div>
+      </section>
+      <section id="margin" aria-labelledby="margin-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Recorded native simulation</p><h2 id="margin-title">Cross versus isolated margin</h2></div>
+          <a class="source" id="margin-source">Margin mode report</a>
+        </div>
+        <p class="section-intro">Two independent journals begin with the same portfolio and total collateral. Cross margin shares the deposit across both markets. Isolated margin allocates 800 quote atoms to each market.</p>
+        <div id="margin-results" class="panel detail"></div>
+        <div class="panel detail fills-panel">
+          <div class="controls"><label>Portfolio stage <select id="margin-stage"><option value="entry">At entry</option><option value="shocked">After price shock</option><option value="final" selected>After liquidation attempt</option></select></label></div>
+          <div id="margin-detail"></div>
+        </div>
+      </section>
+      <section id="policy" aria-labelledby="policy-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Historical marks · modeled exits</p><h2 id="policy-title">Capital and loss protection</h2></div>
+          <a class="source" id="policy-source">Calibration report</a>
+        </div>
+        <p class="section-intro">The evaluation compares frozen asset-specific policies with flat margin over overlapping hypothetical episodes. Each episode has its own account and replenished insurance. Capital requirements, breaches and losses are modeled outcomes.</p>
+        <div class="panel detail">
+          <div class="controls"><label>Market <select id="asset"></select></label></div>
+          <p id="policy-period" class="muted"></p>
+          <div id="policy-detail"></div>
+        </div>
+      </section>
+      <section id="historical" aria-labelledby="historical-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Historical closes · constructed order book</p><h2 id="historical-title">November 2022 BTC drawdown</h2></div>
+          <a class="source" id="historical-source">Replay report</a>
+        </div>
+        <p class="section-intro">Held-out Maketo BTC/USD daily spot closes supply the reference marks. The replay submits simulated entry and exit quotes. The first close-out attempt has no executable liquidity and the next attempt fills against a constructed bid.</p>
+        <div id="historical-stats" class="stats" aria-label="Historical replay accounting"></div>
+        <div class="panel detail">
+          <div class="chart-title"><h3>Marked equity and maintenance in USD</h3><div class="chart-key" aria-hidden="true"><span class="equity-key">Marked equity</span><span class="maintenance-key">Maintenance requirement</span></div></div>
+          <div class="chart-frame historical-chart"><canvas id="history-chart" role="img" aria-label="Marked equity and maintenance over the three drawdown observations. Exact values follow in the table."></canvas></div>
+          <div id="historical-detail"></div>
+        </div>
+      </section>
+      <section id="performance" aria-labelledby="performance-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Native benchmark measurements</p><h2 id="performance-title">Timing by execution boundary</h2></div>
+          <a class="source" id="performance-source">Benchmark methodology</a>
+        </div>
+        <p class="section-intro">Price commit, portfolio repricing and the match-to-settlement path have separate timing boundaries. Durable admission adds SQLite transaction and sync costs. Network transport and validator execution are outside the native timings.</p>
+        <div class="panel detail">
+          <div class="controls"><label>Measured revision <select id="benchmark"></select></label></div>
+          <p id="bench-context" class="muted"></p>
+          <div id="benchmark-detail"></div>
+        </div>
+      </section>
+      <section id="solana" aria-labelledby="solana-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Recorded signed local transactions</p><h2 id="solana-title">Local Solana enforcement</h2></div>
+          <a class="source" id="solana-source">Solana architecture and reproduction</a>
+        </div>
+        <p class="section-intro">A controlled signing authority submits trades and oracle updates. The program verifies the financial constraints. The transaction receipts and compute units come from one local validator using test tokens.</p>
+        <div id="solana-stats" class="stats" aria-label="Local validator summary"></div>
+        <div class="panel detail">
+          <div class="controls"><label>Transaction outcome <select id="transaction-filter"><option value="all">All transactions</option><option value="accepted">Committed</option><option value="rejected">Expected rejections</option></select></label></div>
+          <div id="transactions"></div>
+        </div>
+        <div id="reconciliation" class="panel detail fills-panel"></div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <strong>Perpetual Futures Risk Engine</strong>
+      <a href="https://github.com/ThePhysic/perpetual-futures-risk-engine/blob/main/research/README.md">Research methodology and data rights</a>
+      <a href="https://github.com/ThePhysic/perpetual-futures-risk-engine/blob/main/risk-core/SPECIFICATION.md">Financial specification</a>
+      <a href="evidence.json" download>Download explorer evidence</a>
+      <a href="https://github.com/ThePhysic/perpetual-futures-risk-engine/releases">Versioned releases</a>
+    </div>
+  </footer>
+</body>
+</html>
