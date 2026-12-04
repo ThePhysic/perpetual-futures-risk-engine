@@ -1,8 +1,8 @@
 # Continuous integration
 
-[Hosted runs and current status](https://github.com/ThePhysic/high-performance-trading-simulator/actions/workflows/ci.yml) · [Workflow source](../.github/workflows/ci.yml)
+[Spot CI](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/ci.yml) · [Derivatives CI](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/derivatives.yml) · [Explorer deployment](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/pages.yml)
 
-The [first confirmed hosted run](https://github.com/ThePhysic/high-performance-trading-simulator/actions/runs/41390129509), at revision `b742dcf7f8c34533529a4ec32b2d4a100917c272`, passed all five jobs and all three CTest targets in each job. Later revisions must be assessed from their own runs; the README badge follows current `main`.
+The [upstream simulator's first confirmed hosted run](https://github.com/ThePhysic/high-performance-trading-simulator/actions/runs/41390129509), at revision `b742dcf7f8c34533529a4ec32b2d4a100917c272`, passed all five jobs and all three CTest targets in each job. The README badges track this repository's current `main`.
 
 The workflow runs on pushes, pull requests, and manual dispatch. Every job builds the C++20 application with `BUILD_TESTING=ON`, Python 3.12, and the existing `engine_contract`, `queue_contract`, and `cli_contract` targets. CTest failures fail the job; each test has a 180-second limit and each job a 15-minute limit.
 
@@ -31,6 +31,10 @@ ctest --test-dir build/release --output-on-failure --timeout 180
 
 For local sanitizer/profiling commands and their runtime requirements, see [Performance](PERFORMANCE.md). The [validation record](../reports/VALIDATION.md) preserves historical source identity and platform-specific results. Current hosted success must be checked on the linked run; it cannot be inferred from these commands or an older test log.
 
-## Licensing
+## Derivatives and explorer checks
 
-No software license is specified. Selecting one requires the repository owner's decision; CI and public visibility do not make that decision.
+The derivatives workflow runs Rust formatting, Clippy with warnings denied, financial property and exact-vector tests, no-default-features compilation, native gateway integration, out-of-sample research replay and local SBF transactions. Checked-in Cargo lockfiles pin resolved dependencies. The RustSec audit denies advisories and warnings for each of the four lockfiles. The C++ workflow exercises ASan, UBSan and TSan separately from release builds. These checks report scenario and invariant outcomes. There is no line-coverage threshold.
+
+Each successful derivatives run keeps two downloadable artifacts for 30 days. `native-replay-validation` contains the synthetic request, receipt, ledger and account JSON, rendered risk reports and simulated listing outcomes. `local-validator-validation` contains public test addresses, signatures, receipts and checkpoint reconciliation from a fresh validator. Both upload steps use explicit paths and exclude SQLite files, local validator ledgers, keys and market archives. Release assets preserve selected run evidence beyond CI retention.
+
+The Pages workflow stages the static explorer from allowlisted files and a projection of recorded evidence. The build can run on pull requests. Only the `main` deployment job receives Pages and identity-token write permissions. [Pages workflow](../.github/workflows/pages.yml) · [Software terms and data attribution](../NOTICE.md)

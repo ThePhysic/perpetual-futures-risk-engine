@@ -1,26 +1,64 @@
-# Perpetual Futures Trading & Portfolio Risk Engine
+# Perpetual Futures Risk Engine
 
-A local derivatives exchange simulator that matches orders in C++20, settles both counterparties in Rust, and explains account risk at each financial revision. A separate Solana program enforces a bounded version of the rules against real local-validator accounts and SPL test collateral.
+[![Spot CI](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/ci.yml)
+[![Derivatives CI](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/derivatives.yml/badge.svg?branch=main)](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/derivatives.yml)
+[![Risk explorer](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/ThePhysic/perpetual-futures-risk-engine/actions/workflows/pages.yml)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C)
+![Rust](https://img.shields.io/badge/Rust-risk%20core-963C21)
+![Solana](https://img.shields.io/badge/Solana-local%20SBF-6845C5)
 
-In the flagship replay, an isolated trader deposited 1,600 quote atoms and bought ten contracts at 1,000. Funding and fees reduced equity to 1,580 before the mark fell to 800. The book offered only three lots at 790. The next liquidation attempt found no bid. Seven lots eventually executed at 760. After liquidation fees and insurance coverage, the ledger retained a 689-atom uncovered loss. Replaying the same requests with 22% initial margin admitted five lots and left 350 atoms of maintenance headroom after the shock. [Recorded decisions and fills](platform/reports/stress.json)
+A C++20 matching engine and a deterministic Rust financial ledger model how a perpetual futures venue admits exposure, settles paired fills and manages losses when the book runs out of liquidity. A separate local Solana program enforces a bounded margin policy against signed transactions and SPL test collateral.
 
-## Run the demonstration
+**[Open the interactive risk explorer](https://thephysic.github.io/perpetual-futures-risk-engine/)** · [Reproduce the flagship replay](#reproduce-the-flagship-replay) · [Download release evidence](https://github.com/ThePhysic/perpetual-futures-risk-engine/releases/latest)
 
-From the repository root on Linux or WSL, use Rust with Cargo, a C++20 compiler and Python 3.11 or newer. The output directory must be fresh so each experiment starts from its specified genesis.
+## Liquidation with an empty book
 
-```sh
-cargo build --release --locked --manifest-path platform/Cargo.toml --bin perp-platform
-venue=platform/target/release/perp-platform
-run=$(mktemp -d)
-python3 platform/examples/stress.py "$venue" "$run/stress"
-python3 platform/report.py "$run/stress"
-python3 platform/examples/margin_modes.py "$venue"
-"$venue" inspect "$run/stress/baseline/venue.sqlite"
-"$venue" ledger "$run/stress/baseline/venue.sqlite"
-"$venue" verify "$run/stress/baseline/venue.sqlite"
-```
+An isolated trader deposits 1,600 quote atoms and buys ten lots at 1,000. Fees and funding leave 1,580 atoms of equity. The mark falls to 800, but only three lots execute at 790. The next liquidation attempt finds an empty bid book. The remaining seven lots eventually execute at 760. After insurance pays 128 atoms, the ledger still records a **689-atom uncovered loss**.
 
-The run writes requests, receipts, journal snapshots, positions, health breakdowns and insurance outcomes for both policies. It restarts each scenario from its pre-shock snapshot, compares final account state, and retries every request to check idempotency. For hypothetical orders and withdrawals, use `preview` with a new request ID. [Operator commands and recovery model](platform/OPERATIONS.md)
+| Isolated-account policy | Lots admitted | Entry IM | Lots liquidated | Insurance paid | Uncovered loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 10% initial margin | 10 | 1,000 | 10 | 128 | 689 |
+| 22% initial margin | 5 | 1,100 | 0 | 0 | 0 |
+
+The same submitted orders and shock under the tighter policy leave 350 atoms of maintenance headroom. Both paths use a constructed order book, with all amounts in integer quote atoms. The replay records each rejected request, execution price, fee, funding payment and insurance transfer. [Flagship replay and operator report](platform/reports/margin-modes-operator.md) · [Machine-readable outcomes](platform/reports/stress.json)
+
+### Cross versus isolated margin
+
+A second native replay starts both configurations with five lots in each of two markets, 1,600 cash atoms and a combined initial margin requirement of 1,000 atoms. Market 1 falls 20%. Shared collateral keeps both positions open under cross margin and leaves no capacity for a withdrawal. The isolated allocation for market 1 liquidates five lots at 790, exhausts its insurance and records 209 atoms of uncovered loss. Market 2 keeps its 295 atoms of withdrawal capacity. [Matched fills and account breakdowns](platform/reports/margin-modes.md)
+
+## Historical observations and calibrated policies
+
+The research estimates dated margin tiers and lot limits from BTC, EUR and CHF reference prices. It compares frozen policies on 2022–2025 mark paths with modeled execution costs. Each maintenance breach triggers a modeled liquidation at the following reference mark. The hypothetical episodes overlap in time and reset collateral and insurance between episodes.
+
+| Market | Episodes per policy | Collateral per $100 gross, flat → calibrated | Breaches | Insolvencies | Uncovered USD |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BTC | 5,836 | $10.00 → $21.05 | 194 → 266 | 41 → 4 | $31,690.29 → $330.28 |
+| EUR | 3,992 | $2.00 → $3.18 | 124 → 132 | 26 → 2 | $690.92 → $0.00 |
+| CHF | 3,992 | $2.00 → $3.91 | 106 → 56 | 30 → 2 | $3,176.51 → $47.13 |
+
+The BTC calibration raises collateral and narrows the entry-to-maintenance buffer for small positions. The resulting policy triggers more liquidations and leaves fewer modeled insolvencies. The study uses two pre-calibration BTC sessions for best-bid summaries and an assumed execution book for FX. [Research methodology and data attribution](research/README.md) · [Policy results and listing dispositions](research/results/REPORT.md)
+
+**Through the matching engine.** A separate replay follows the November 7–9, 2022 BTC drawdown with the frozen BTC policy. A stale-price order is rejected. The first attempt to liquidate a 100-lot position finds no bid, and the next day a constructed bid closes it at a USD 15,858.760 BTC-equivalent price. The reference closes are historical observations. Opening liquidity, the exit bid and the fills are simulated. Two independent journals match all 19 receipts and 18 financial events, ending with $18.909488 of uncovered loss. [Historical replay, marks and journal digest](research/results/historical-replay.md)
+
+## Financial and systems evidence
+
+| Boundary | What was verified |
+| --- | --- |
+| Deterministic settlement | Checked integer arithmetic, independent Python reference vectors, balanced postings, explicit fee and funding treatment, and versioned replay of legacy financial decisions. [Financial specification](risk-core/SPECIFICATION.md) |
+| Durable admission | SQLite commits request, receipt and postings together. Integration tests exercise simultaneous withdrawals, a failed append, a lost acknowledgment and deterministic retries. [Transaction sequence and recovery model](platform/OPERATIONS.md#simulator-authority-pricing-and-recovery) · [Gateway tests](platform/tests/test_gateway.py) |
+| Local Solana validator | Agave 2.3.13 processed 39 signed transactions, including 14 expected rejections with verified application-state rollback. A recorded paired open consumed 6,792 compute units. The residual liquidation consumed 7,790. An indexer interruption recovered missed changes from finalized account snapshots, and a lost submission reply was resolved by signature. [Measured transactions and trust model](blockchain/README.md#recorded-run) |
+
+The local Solana run uses a controlled price publisher, authorized paired settlements and SPL test tokens. Its compute units measure individual transactions on one local validator. The simulator and local validator own independent financial states.
+
+### Native performance
+
+![Recorded native benchmark timings grouped by execution boundary](docs/media/native-benchmark.png)
+
+The original profile-guided optimization reduced median single-market mark commit from **48.641 µs to 0.741 µs** at 256 accounts between revisions **bd3f747 and 10683cc**. That phase includes checked price admission and publication to the in-memory journal. Portfolio repricing is measured separately. In the same 256-account benchmark, indexed repricing performed 7,168 account evaluations versus 32,768 for full recomputation over 128 measured updates, with the risk maps compared throughout.
+
+Nine paired runs refreshed the native timings at the final financial implementation revision **60ede04**. The median run's p50 statistic was **0.300 µs** for an account's full margin breakdown in a 256-account venue, **0.501 µs** for a crossing order with a counted C++/Rust fill callback, and **2.294 µs** for a crossing order with complete in-memory financial settlement. In the paired comparison the earlier full-settlement p50 statistic was 2.164 µs. The current path includes request and receipt retention for retry correctness, alongside other changes between the measured revisions.
+
+The C++/Rust measurements separate matching with a counted fill callback from matching with full in-memory financial settlement. Full settlement includes reservation, both sides of the fill, fees and receipt construction. Durable SQLite admission and network I/O sit outside these intervals. Spot timing, historical replay results and Solana compute units each have their own measurement boundary. [Revision-specific results, correctness costs and methodology](platform/reports/performance.md) · [Spot performance and profiling](docs/PERFORMANCE.md)
 
 ## Architecture
 
@@ -38,32 +76,25 @@ flowchart LR
     L -->|Finalized account snapshots| I[Rust reconciliation service]
 ```
 
-The simulator journal is authoritative for simulated portfolios. Committed Solana accounts are authoritative for the local protocol. Shared arithmetic and independent financial test vectors connect the two environments. Each can run independently.
+Follow one order from the durable writer through FIFO planning, paired financial settlement and the final acknowledgment in the [transaction sequence diagram](platform/OPERATIONS.md#simulator-authority-pricing-and-recovery).
 
-| Engineering question | Implementation and evidence |
-|---|---|
-| Can a trader increase exposure or withdraw? | Initial and maintenance headroom, cross and isolated allocations, multi-asset haircuts, open-order reservations, progressive tiers, market limits and stale-price restrictions. [Accounting and margin specification](risk-core/SPECIFICATION.md) |
-| What survives a crash or a racing request? | Serialized, idempotent admission with durable receipts and postings. Fault tests exercise simultaneous withdrawals, a failed append, an unseen acknowledgment and a stale maker. [Gateway integration tests](platform/tests/test_gateway.py) |
-| Where does a cross-market loss go? | With identical fills and 1,600 collateral atoms, the cross portfolio retained both positions. Isolation preserved the other market's 295 atoms of withdrawal capacity while the distressed allocation exhausted its collateral. [Same-portfolio comparison](platform/reports/margin-modes.md) · [Liquidation investigation](platform/reports/margin-modes-operator.md) |
-| How should a new market be configured? | Historical BTC, EUR and CHF observations, tail loss and liquidity estimates, frozen policies, held-out evaluation and listing dispositions. [Calibration and data provenance](research/README.md) |
-| Can a frozen policy be replayed through the real book? | Dated held-out BTC marks drive limit orders, a maintenance breach and liquidation with explicit scenario liquidity. Independent runs agree on receipts, ledger entries and ending state. [Historical execution replay](research/results/historical-replay.md) |
-| What does stronger margin buy? | In 5,836 modeled BTC episodes, collateral per $100 gross rose from $10.00 to $21.05. Maintenance breaches rose from 194 to 266 while uncovered loss fell from $31,690 to $330. Execution costs and fills in this study are modeled. [Policy comparison and limitations](research/results/REPORT.md) |
-| Does the chain independently enforce risk? | Signed paired fills, margin-gated test-token withdrawals, funding and liquidation. The local validator exercised rollback on rejected instructions. A stopped indexer recovered missed observations from finalized accounts. [Solana architecture and measured transactions](blockchain/README.md) |
-| Where is computation spent? | Timed pre-trade checks, paired fills, C++ integration and exposure-indexed repricing, with full recomputation as the correctness reference. [Native performance measurements](platform/reports/performance.md) |
+## Reproduce the flagship replay
 
-## Verify and reproduce
+Use Linux or WSL2 with Cargo and Rust, a C++20 compiler and Python 3.11+. A cold Cargo build downloads locked dependencies. The explorer and research scripts use the Python standard library. [Toolchains, resource sizing and troubleshooting](docs/REPRODUCE.md)
 
 ```sh
-bash tools/validate_perpetuals.sh
-cmake -S . -B build/spot -DCMAKE_BUILD_TYPE=Release
-cmake --build build/spot --parallel
-ctest --test-dir build/spot --output-on-failure
+cargo build --release --locked --manifest-path platform/Cargo.toml --bin perp-platform
+venue=platform/target/release/perp-platform
+run=$(mktemp -d)
+python3 platform/examples/stress.py "$venue" "$run/stress" > "$run/stress.json"
+python3 platform/report.py "$run/stress"
+"$venue" verify "$run/stress/baseline/venue.sqlite"
 ```
 
-The native validation runs financial invariants and reference vectors, C++/Rust gateway and crash-recovery cases, both policy replays and the calibration study. It imports the research configurations through the simulator API. For the local chain demonstration, install the pinned Agave tools and run `bash blockchain/run-local.sh`. The validator creates fresh local accounts and reports transaction signatures, compute units, fees and finalized state. [Local chain reproduction](blockchain/README.md)
+The baseline report shows `3 @ 790`, a rejected attempt with `no executable liquidation liquidity`, `7 @ 760`, `128` atoms of insurance paid and `689` uncovered. The replay verifies snapshot recovery and identical receipts when every request is retried. The verification guide also covers the historical BTC replay, local validator, spot executable and explorer build.
 
-## Existing trading simulator
+## Project lineage and further reading
 
-The original `hpts` binary remains the spot execution and replay entry point. Its price-time matching, self-trade checks, order identities and bounded queues underlie the derivatives extension. Existing spot benchmarks measure a different workload from the portfolio risk benchmarks. [CLI and replay format](docs/USAGE.md) · [Execution design](docs/DESIGN.md) · [Original serialization experiment](reports/linux/SERIALIZATION_EXPERIMENT.md) · [Spot validation](reports/VALIDATION.md)
-
-All evidence comes from local simulation, historical observations or labeled synthetic experiments. Calibration depends on the observed regime and the stated liquidity assumptions. The on-chain demonstration trusts a local pricing and matching authority and uses test tokens. Security and economic validation for real funds are outside the project scope.
+- **High-Performance Trading Simulator** supplies the C++ price-time engine, order identity, replay tools and standalone spot executable. The extension reuses matching and preserves the spot account rules. [Upstream simulator](https://github.com/ThePhysic/high-performance-trading-simulator) · [Spot CLI and replay format](docs/USAGE.md)
+- **Quantitative Research Lab** supplies pinned H.10 input and sampled BTC best-bid summaries. This repository maps the observations into enforceable configurations, validates frozen policies out of sample and retains a standalone research run. [Upstream research lab](https://github.com/ThePhysic/quantitative-research-lab) · [Source manifests and optional compatibility interface](research/README.md#data-rights-and-lineage)
+- **The derivatives extension** adds the Rust perpetual ledger, portfolio reservations and margin, priced liquidation and insolvency, versioned gateway recovery, an SBF risk program and a Rust indexer. [Financial specification](risk-core/SPECIFICATION.md) · [Operations](platform/OPERATIONS.md) · [Validation](docs/CI.md) · [Software and data terms](NOTICE.md)
