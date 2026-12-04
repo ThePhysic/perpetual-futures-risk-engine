@@ -9,7 +9,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: bash tools/validate_perpetuals.sh
+      - run: bash tools/validate_perpetuals.sh "$RUNNER_TEMP/perpetual-validation"
+      - name: Retain replay evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-replay-validation
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/perpetual-validation/*.md
+            ${{ runner.temp }}/perpetual-validation/stress.json
+            ${{ runner.temp }}/perpetual-validation/listings.ndjson
+            ${{ runner.temp }}/perpetual-validation/stress/*/*.json
   local-chain:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -25,7 +36,20 @@ jobs:
           tar xjf agave.tar.bz2
           echo "$RUNNER_TEMP/solana-release/bin" >> "$GITHUB_PATH"
       - run: cargo test --locked --manifest-path blockchain/program/Cargo.toml
-      - run: bash blockchain/run-local.sh
+      - name: Check Rust formatting and lints
+        run: |
+          for crate in blockchain/program blockchain/indexer; do
+            cargo fmt --manifest-path "$crate/Cargo.toml" --check
+            cargo clippy --locked --manifest-path "$crate/Cargo.toml" --all-features --all-targets -- -D warnings
+          done
+      - run: bash blockchain/run-local.sh "$RUNNER_TEMP/local-validator.json"
+      - name: Retain local transaction and reconciliation evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: local-validator-validation
+          path: ${{ runner.temp }}/local-validator.json
+          if-no-files-found: error
+          retention-days: 30
   dependencies:
     runs-on: ubuntu-24.04
     steps:

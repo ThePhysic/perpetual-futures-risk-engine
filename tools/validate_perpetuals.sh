@@ -15,7 +15,16 @@ python3 research/reference.py --check
 python3 research/study.py --check
 python3 research/historical_replay.py "$binary" --check
 python3 -m unittest discover -s research -p test_research.py
-work=$(mktemp -d)
+if [[ $# -gt 1 ]]; then
+    echo "usage: $0 [new-output-directory]" >&2
+    exit 2
+fi
+if [[ $# -eq 1 ]]; then
+    work=$1
+    mkdir -- "$work"
+else
+    work=$(mktemp -d)
+fi
 python3 platform/examples/stress.py "$binary" "$work/stress" > "$work/stress.json"
 python3 platform/report.py "$work/stress" > "$work/operator.md"
 python3 platform/examples/margin_modes.py "$binary" > "$work/modes.md"
